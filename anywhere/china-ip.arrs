@@ -1,7 +1,7 @@
 # NAME: China IP
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China IP CIDR routing overlay based on SukkaW China IP rules
-# RULES: 3889
+# RULES: 3890
 # SKIPPED: 0
 # SOURCES:
 # - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/china_ip.conf
@@ -853,6 +853,7 @@ routing = 1
 0, 103.31.200.0/22
 0, 103.35.104.0/22
 0, 103.35.254.0/24
+0, 103.36.28.0/22
 0, 103.36.36.0/22
 0, 103.36.63.0/24
 0, 103.36.96.0/22
