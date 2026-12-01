@@ -1,7 +1,7 @@
 # NAME: Download
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Download and large file hosting overlay based on SukkaW Download rules
-# RULES: 1963
+# RULES: 1964
 # SKIPPED: 0
 # SOURCES:
 # - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/download.conf
@@ -876,6 +876,7 @@ name = Download
 2, pkgs.tailscale.com
 2, registry.npmjs.com
 2, registry.npmjs.org
+2, releases.astral.sh
 2, repo.ialab.dsu.edu
 2, repo.sleeping.town
 2, repo2.shinjiru.com

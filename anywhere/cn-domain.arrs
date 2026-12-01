@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14026
+# RULES: 14025
 # SKIPPED: 100018
 # SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=100011, USER-AGENT=3
 # SOURCES:
@@ -171,6 +171,7 @@ routing = 1
 2, jinglingbiaozhu.com
 2, gitee.com
 2, gitee.io
+2, giteeusercontent.com
 2, oschina.net
 2, pgyer.com
 2, tracup.com
@@ -2814,6 +2815,8 @@ routing = 1
 2, hailuoai.com
 2, minimaxi.com
 2, xingyeai.com
+2, chatterflycdn.com
+2, workbuddy.host
 2, baichuan-ai.com
 2, nia-teams.com
 2, namiso.com
@@ -5179,8 +5182,6 @@ routing = 1
 2, 114piaowu.com
 2, 114shouji.com
 2, 119you.com
-2, 123juzi.com
-2, 123juzi.net
 2, 123u.com
 2, 1637.com
 2, 16888.com
@@ -9219,7 +9220,6 @@ routing = 1
 2, giiso.com
 2, gionee.com
 2, giordano.com
-2, giteeusercontent.com
 2, gizwits.com
 2, gk99.com
 2, gkket.com
@@ -13073,7 +13073,6 @@ routing = 1
 2, wood168.net
 2, wopaiyi.com
 2, workbuddy.ai
-2, workbuddy.host
 2, workbuddy.link
 2, workec.com
 2, workerman.net

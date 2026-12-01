@@ -158,6 +158,7 @@ DOMAIN-SUFFIX,houyicaiji.com
 DOMAIN-SUFFIX,jinglingbiaozhu.com
 DOMAIN-SUFFIX,gitee.com
 DOMAIN-SUFFIX,gitee.io
+DOMAIN-SUFFIX,giteeusercontent.com
 DOMAIN-SUFFIX,oschina.net
 DOMAIN-SUFFIX,pgyer.com
 DOMAIN-SUFFIX,tracup.com
@@ -2801,6 +2802,8 @@ DOMAIN-SUFFIX,kimi.com
 DOMAIN-SUFFIX,hailuoai.com
 DOMAIN-SUFFIX,minimaxi.com
 DOMAIN-SUFFIX,xingyeai.com
+DOMAIN-SUFFIX,chatterflycdn.com
+DOMAIN-SUFFIX,workbuddy.host
 DOMAIN-SUFFIX,baichuan-ai.com
 DOMAIN-SUFFIX,nia-teams.com
 DOMAIN-SUFFIX,namiso.com
@@ -5166,8 +5169,6 @@ DOMAIN-SUFFIX,114chn.com
 DOMAIN-SUFFIX,114piaowu.com
 DOMAIN-SUFFIX,114shouji.com
 DOMAIN-SUFFIX,119you.com
-DOMAIN-SUFFIX,123juzi.com
-DOMAIN-SUFFIX,123juzi.net
 DOMAIN-SUFFIX,123u.com
 DOMAIN-SUFFIX,1637.com
 DOMAIN-SUFFIX,16888.com
@@ -9206,7 +9207,6 @@ DOMAIN-SUFFIX,giikin.com
 DOMAIN-SUFFIX,giiso.com
 DOMAIN-SUFFIX,gionee.com
 DOMAIN-SUFFIX,giordano.com
-DOMAIN-SUFFIX,giteeusercontent.com
 DOMAIN-SUFFIX,gizwits.com
 DOMAIN-SUFFIX,gk99.com
 DOMAIN-SUFFIX,gkket.com
@@ -13060,7 +13060,6 @@ DOMAIN-SUFFIX,woniu.com
 DOMAIN-SUFFIX,wood168.net
 DOMAIN-SUFFIX,wopaiyi.com
 DOMAIN-SUFFIX,workbuddy.ai
-DOMAIN-SUFFIX,workbuddy.host
 DOMAIN-SUFFIX,workbuddy.link
 DOMAIN-SUFFIX,workec.com
 DOMAIN-SUFFIX,workerman.net
