@@ -1,7 +1,7 @@
 # NAME: AI
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: AI services routing overlay based on v2fly domain-list-community with Claude and Google AI additions
-# RULES: 234
+# RULES: 238
 # SKIPPED: 1
 # SKIPPED-TYPES: REGEXP=1
 # SOURCES:
@@ -114,6 +114,14 @@ name = AI
 2, jetbrains.ai
 2, manus.im
 2, manuscdn.com
+2, ai.meta.com
+2, aidemos.meta.com
+2, llama.com
+2, meta.ai
+2, metaaiusercontent.com
+2, metaaivm.com
+2, muse.ai
+2, vibes.ai
 2, chat.com
 2, chatgpt.com
 2, chatgpt.site
@@ -172,10 +180,6 @@ name = AI
 2, typesafe.ai
 2, kimi.ai
 2, moonshot.ai
-2, meta.ai
-2, metaaivm.com
-2, metaaiusercontent.com
-2, muse.ai
 2, agentclientprotocol.com
 2, anythingllm.com
 2, arena.ai
