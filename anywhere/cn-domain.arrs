@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14068
-# SKIPPED: 100024
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=100017, USER-AGENT=3
+# RULES: 14081
+# SKIPPED: 100028
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=100021, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -25,7 +25,6 @@ routing = 1
 2, tmall
 2, unicom
 2, weibo
-2, xihuan
 2, yun
 2, xn--9krt00a
 2, xn--fiqs8s
@@ -1744,6 +1743,7 @@ routing = 1
 2, dulupay.com
 2, heepay.com
 2, helipay.com
+2, hmhpay.com
 2, hnapay.com
 2, hsqh.net
 2, iboxpay.com
@@ -2498,6 +2498,7 @@ routing = 1
 2, xyxy.net
 2, yayi360.com
 2, zhongliujie.com
+2, 96225.com
 2, acftu.org
 2, bigdatacq.com
 2, cqdcg.com
@@ -2533,19 +2534,30 @@ routing = 1
 2, urumqi-air.com
 2, xiamenair.com
 2, bjsubway.com
+2, fmetro.net
+2, fzmtr.com
 2, gzmtr.cc
 2, gzmtr.com
 2, gzmtrticket.com
 2, yoyoticket.com
+2, hzmetro.com
+2, hzmetro.net
+2, xn--ces58mzziik1c.com
+2, i-amtr.com
+2, xmgdjt.net
 2, shmetro.com
 2, shenzhenmc.com
 2, szmc.net
+2, szlhtram.com
+2, cyctapp.com
+2, gzyct.com
 2, gdpass.com
 2, lingnanpass.com
 2, ruubypay.com
 2, sctcd.com
 2, sptcc.com
 2, shenzhentong.com
+2, xmecard.com
 2, snowballtech.com
 2, umetrip.com
 2, variflight.com
@@ -14073,6 +14085,7 @@ routing = 1
 2, 4008823823.com
 2, air-matters.io
 2, onlinedown.com
+2, shangri-la.com
 2, steamserver.net
 2, www.layuicdn.com
 2, dl.pinyuncloud.com
