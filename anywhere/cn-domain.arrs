@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14081
-# SKIPPED: 100028
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=100021, USER-AGENT=3
+# RULES: 14079
+# SKIPPED: 99935
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=99928, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -9617,6 +9617,7 @@ routing = 1
 2, hello-algo.com
 2, hellocq.net
 2, hellogithub.com
+2, hellogroup.com
 2, hellogroup.vip
 2, hellogslb.com
 2, hellorf.com
@@ -10681,7 +10682,6 @@ routing = 1
 2, lfdjex.com
 2, lgmi.com
 2, lgwy.net
-2, lhjol.com
 2, liangle.com
 2, lianglunshijie.com
 2, liankenet.com
@@ -12813,7 +12813,6 @@ routing = 1
 2, use-tencentclb.com
 2, use-tencentclb.net
 2, usensejn.com
-2, usitour.com
 2, usitrip.com
 2, usjticketing.com
 2, usunhome.com
@@ -12894,7 +12893,6 @@ routing = 1
 2, vipkidcdn.com
 2, vipkidstatic.com
 2, vipshop.com
-2, vipsinaapp.com
 2, vipxdns.com
 2, vipxdns.info
 2, vipxdns.net

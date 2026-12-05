@@ -1,7 +1,7 @@
 # NAME: AI
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: AI services routing overlay based on v2fly domain-list-community with Claude and Google AI additions
-# RULES: 238
+# RULES: 242
 # SKIPPED: 1
 # SKIPPED-TYPES: REGEXP=1
 # SOURCES:
@@ -131,6 +131,8 @@ name = AI
 2, oaiusercontent.com
 2, openai.com
 2, openai.org
+2, openaimerge.com
+2, searchgpt.com
 2, sora.com
 2, openai.com.cdn.cloudflare.net
 2, openaiapi-site.azureedge.net
@@ -140,6 +142,8 @@ name = AI
 2, openaicomproductionae4b.blob.core.windows.net
 2, production-openaicom-storage.azureedge.net
 2, browser-intake-datadoghq.com
+2, o207216.ingest.sentry.io
+2, o207216.ingest.us.sentry.io
 2, o33249.ingest.sentry.io
 2, o33249.ingest.us.sentry.io
 2, openai.qualtrics.com
