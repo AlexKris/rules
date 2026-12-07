@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14079
-# SKIPPED: 99935
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=99928, USER-AGENT=3
+# RULES: 14062
+# SKIPPED: 99268
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=99261, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -6574,7 +6574,6 @@ routing = 1
 2, 2980.com
 2, 2bulu.com
 2, 2cshop.com
-2, 2cycd.com
 2, 2cycomic.com
 2, 2fa.vip
 2, 2heng.xin
@@ -6589,7 +6588,6 @@ routing = 1
 2, 31huiyi.com
 2, 32kan.com
 2, 3322.net
-2, 3331.com
 2, 333cn.com
 2, 3366.com
 2, 33map.net
@@ -7603,7 +7601,6 @@ routing = 1
 2, bhccn.com
 2, bhdata.com
 2, bhgcdn.com
-2, bi-sage.site
 2, bianfeng.com
 2, bianzhirensheng.com
 2, biaozhaozhao.com
@@ -7823,7 +7820,6 @@ routing = 1
 2, cbmexpo.com
 2, cbndata.com
 2, cbxs.net
-2, ccamc.co
 2, ccedisp.com
 2, ccedpw.com
 2, ccement.com
@@ -9914,7 +9910,6 @@ routing = 1
 2, hzyidc.com
 2, hzyoka.com
 2, hzzfcm.com
-2, i-bei.com
 2, i-ktv.com
 2, i-now.com
 2, i-shunxi.com
@@ -10052,7 +10047,6 @@ routing = 1
 2, imile.com
 2, imkevinyang.com
 2, immotors.com
-2, imnks.com
 2, imolive.tv
 2, imoo.com
 2, imop.com
@@ -10300,7 +10294,6 @@ routing = 1
 2, jinkosolar.com
 2, jinku.com
 2, jinlaijinwang.com
-2, jinmalvyou.com
 2, jinshuju.com
 2, jintiankansha.me
 2, jinxianglian.net
@@ -10532,7 +10525,6 @@ routing = 1
 2, kpfans.com
 2, kpzip.com
 2, kq36.com
-2, kq88.com
 2, kqw.com
 2, kqzp.net
 2, krones-group.com
@@ -10742,7 +10734,6 @@ routing = 1
 2, liveme.com
 2, living.ai
 2, lixiangoa.com
-2, lizhi.io
 2, lizhiweike.com
 2, lizihang.com
 2, liziqiche.com
@@ -10997,7 +10988,6 @@ routing = 1
 2, mirmzhy.com
 2, mistfront.com
 2, mitai-link.com
-2, mixdesk.net
 2, miyanlife.com
 2, mjyx.com
 2, mjzj.com
@@ -12518,13 +12508,11 @@ routing = 1
 2, tengzhihh.com
 2, tenorshare.com
 2, tenorshare.tw
-2, tensant.hk
 2, teo-rum.com
 2, teoacc.com
 2, teoacc.net
 2, teodns.com
 2, terra-master.com
-2, tesery.com
 2, testerhome.com
 2, testrust.com
 2, tetegu.com
@@ -12538,7 +12526,6 @@ routing = 1
 2, thatsmags.com
 2, thclouds.com
 2, the9.com
-2, thebeijinger.com
 2, thebeijingnews.com
 2, thefastcdns.com
 2, thefastmake.com
@@ -12819,7 +12806,6 @@ routing = 1
 2, usw-tencentclb.cloud
 2, usw-tencentclb.com
 2, usw-tencentclb.net
-2, uszcn.com
 2, utsource.net
 2, uu.cc
 2, uu11.com
@@ -12871,7 +12857,6 @@ routing = 1
 2, vgabc.com
 2, vgjump.com
 2, vglook.com
-2, vgover.com
 2, vhall.com
 2, vhallyun.com
 2, vhostgo.com
@@ -12999,7 +12984,6 @@ routing = 1
 2, weatherol.com
 2, web3gate.cc
 2, web3gate.io
-2, web3radio.com
 2, webfreecounter.com
 2, webkdcdn.com
 2, webnovel.com
@@ -13965,7 +13949,6 @@ routing = 1
 2, zoomeye.org
 2, zoomlion.com
 2, zoosnet.net
-2, zorocloud.com
 2, zovps.com
 2, zp365.com
 2, zqids.com
