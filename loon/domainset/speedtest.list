@@ -188,6 +188,7 @@ DOMAIN,iad-rtr1.guwin.us
 DOMAIN,iperf.gakijken.nl
 DOMAIN,kami.smartone.com
 DOMAIN,lon-rtr1.guwin.us
+DOMAIN,mci-rtr1.guwin.us
 DOMAIN,mirror.nforce.com
 DOMAIN,mns.i-systems.com
 DOMAIN,nico2004canada.de
@@ -1882,6 +1883,7 @@ DOMAIN,ookla-ks.mercuryfiber.com
 DOMAIN-SUFFIX,ookla-speedtests.e2ro.com
 DOMAIN,ookla.la.ca.sharktech.net
 DOMAIN,ookla.oriontelecom.com.br
+DOMAIN,ookla.services.proxad.net
 DOMAIN,ookla1.1und1-mobilfunk.de
 DOMAIN,ookla2.1und1-mobilfunk.de
 DOMAIN,ookla3.1und1-mobilfunk.de
@@ -2463,6 +2465,7 @@ DOMAIN,speedtesthost.sasknet.sk.ca
 DOMAIN,speedtestla.gethotwired.com
 DOMAIN,speedtestlon.telefonica.com
 DOMAIN,srv12.mtlcx03.fibrenoire.ca
+DOMAIN,st02.speedtest.techminds.ca
 DOMAIN,stbarriewireless.rogers.com
 DOMAIN,stbowmanville.netcrawler.ca
 DOMAIN,stguelphwireless.rogers.com
