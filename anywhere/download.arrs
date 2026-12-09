@@ -1,7 +1,7 @@
 # NAME: Download
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Download and large file hosting overlay based on SukkaW Download rules
-# RULES: 1965
+# RULES: 1966
 # SKIPPED: 0
 # SOURCES:
 # - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/download.conf
@@ -375,6 +375,7 @@ name = Download
 2, dyn.riotcdn.net
 2, edge.kernel.org
 2, fdisk.5play.app
+2, files.vmpal.com
 2, finkmirrors.net
 2, fr2.rpmfind.net
 2, ftp.corbina.net
