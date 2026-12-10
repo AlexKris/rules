@@ -1,0 +1,98 @@
+{
+  "domain_anchors": [
+    {"domain": "mirrors.aliyun.com", "expect": "direct-extra"},
+    {"domain": "dl.wechat.com", "expect": "direct-extra"},
+    {"domain": "bn.d.miui.com", "expect": "direct-extra"},
+    {"domain": "cn.download.nvidia.com", "expect": "direct-extra"},
+    {"domain": "cache.video.iqiyi.com", "expect": "direct-extra"},
+    {"domain": "ocsp.digicert.com", "expect": "direct-extra"},
+    {"domain": "msftconnecttest.com", "expect": "direct-extra"},
+    {"domain": "speedtest.bmcc.com.cn", "expect": "direct-extra"},
+    {"domain": "idms-apple.com.akadns.net", "expect": "direct-extra"},
+
+    {"domain": "www.speedtest.net", "expect": "speedtest", "anywhere": "final"},
+
+    {"domain": "claude.ai", "expect": "ai"},
+    {"domain": "downloads.claude.ai", "expect": "ai"},
+    {"domain": "api.openai.com", "expect": "ai"},
+    {"domain": "gemini.google.com", "expect": "ai"},
+    {"domain": "antigravity.google.com", "expect": "ai"},
+    {"domain": "huggingface.co", "expect": "ai"},
+    {"domain": "g.ai", "expect": "ai"},
+    {"domain": "kimi.ai", "expect": "ai"},
+    {"domain": "moonshot.ai", "expect": "ai"},
+    {"domain": "minimax.io", "expect": "ai"},
+    {"domain": "qoder.com", "expect": "ai"},
+
+    {"domain": "www.paypal.com", "expect": "paypal"},
+
+    {"domain": "abema.tv", "expect": "stream-jp"},
+    {"domain": "tver.jp", "expect": "stream-jp"},
+
+    {"domain": "www.youtube.com", "expect": "stream"},
+    {"domain": "i.ytimg.com", "expect": "stream"},
+    {"domain": "youtu.be", "expect": "stream"},
+    {"domain": "tv.apple.com", "expect": "stream"},
+    {"domain": "hls-svod.itunes.apple.com", "expect": "stream"},
+    {"domain": "analytics.tiktok.com", "expect": "stream"},
+    {"domain": "tiktokrow-cdn.com", "expect": "stream"},
+    {"domain": "www.netflix.com", "expect": "stream"},
+
+    {"domain": "t.me", "expect": "telegram"},
+    {"domain": "api.telegram.org", "expect": "telegram"},
+
+    {"domain": "mask.icloud.com", "expect": "apple-proxy"},
+    {"domain": "developer.apple.com", "expect": "apple-proxy"},
+    {"domain": "apple.news", "expect": "apple-proxy"},
+    {"domain": "news-assets.apple.com", "expect": "apple-proxy"},
+    {"domain": "adcdownload.apple.com", "expect": "apple-proxy"},
+
+    {"domain": "www.apple.com", "expect": "apple"},
+    {"domain": "time.apple.com", "expect": "apple"},
+    {"domain": "statici.icloud.com", "expect": "apple"},
+    {"domain": "is1-ssl.mzstatic.com", "expect": "apple"},
+    {"domain": "gs-loc.apple.com", "expect": "apple"},
+    {"domain": "albert.apple.com", "expect": "apple"},
+
+    {"domain": "officecdn.microsoft.com", "expect": "microsoft-cdn", "anywhere": "final"},
+    {"domain": "ctldl.windowsupdate.com", "expect": "microsoft-cdn", "anywhere": "download"},
+
+    {"domain": "steamcontent.com", "expect": "game-download"},
+    {"domain": "cdn.blizzard.com", "expect": "game-download"},
+
+    {"domain": "cdn.hf.co", "expect": "download"},
+    {"domain": "cas-bridge.xethub.hf.co", "expect": "download"},
+    {"domain": "allawnofs.com", "expect": "download"},
+    {"domain": "download123.mediafire.com", "expect": "download", "anywhere": "final"},
+
+    {"domain": "www.google.com", "expect": "google"},
+    {"domain": "accounts.google.com", "expect": "google"},
+    {"domain": "drive.google.com", "expect": "google"},
+
+    {"domain": "hdsky.me", "expect": "direct", "anywhere": "final"},
+    {"domain": "acm.org", "expect": "direct", "anywhere": "final"},
+
+    {"domain": "www.baidu.com", "expect": "cn-domain"},
+    {"domain": "www.taobao.com", "expect": "cn-domain"},
+    {"domain": "cm.steampowered.com", "expect": "cn-domain"},
+    {"domain": "example.cn", "expect": "cn-domain"},
+
+    {"domain": "futunn.com", "expect": "final"},
+    {"domain": "longbridgeapp.com", "expect": "final"},
+    {"domain": "appsto.re", "expect": "final"},
+    {"domain": "envato.com", "expect": "final"},
+    {"domain": "themeforest.net", "expect": "final"},
+    {"domain": "liveperson.net", "expect": "final"},
+    {"domain": "api.github.com", "expect": "final"},
+    {"domain": "www.binance.com", "expect": "final"},
+    {"domain": "abercrombie.com", "expect": "final"},
+    {"domain": "example.org", "expect": "final"}
+  ],
+  "ip_anchors": [
+    {"ip": "91.108.4.1", "expect": "telegram-ip", "anywhere": "telegram"},
+    {"ip": "192.168.1.1", "expect": "lan-ip", "anywhere": "lan"},
+    {"ip": "10.0.0.1", "expect": "lan-ip", "anywhere": "lan"},
+    {"ip": "223.5.5.5", "expect": "china-ip"},
+    {"ip": "1.1.1.1", "expect": "final"}
+  ]
+}

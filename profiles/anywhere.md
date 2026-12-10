@@ -20,6 +20,7 @@ https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/stream.arrs
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/telegram.arrs
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/apple-proxy.arrs
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/apple.arrs
+https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/game-download.arrs
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/download.arrs
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/google.arrs
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/cn-domain.arrs
@@ -55,6 +56,7 @@ Stream          -> Stream chain
 Telegram        -> Telegram chain
 Apple Proxy     -> PROXY
 Apple           -> DIRECT
+Game Download   -> GameDownload
 Download        -> Download
 Google          -> Google chain
 CN Domain       -> DIRECT

@@ -86,6 +86,7 @@ https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/stream.arrs      
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/telegram.arrs         -> Telegram chain
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/apple-proxy.arrs      -> PROXY
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/apple.arrs            -> DIRECT
+https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/game-download.arrs    -> GameDownload
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/download.arrs         -> Download
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/google.arrs           -> Google chain
 https://raw.githubusercontent.com/AlexKris/rules/main/anywhere/cn-domain.arrs        -> DIRECT
@@ -171,6 +172,7 @@ RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/tele
 RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/apple-proxy.conf,Proxy,extended-matching
 RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/apple.conf,DIRECT,extended-matching
 RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/microsoft-cdn.conf,DIRECT,extended-matching
+DOMAIN-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/domainset/game-download.conf,GameDownload,extended-matching
 DOMAIN-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/domainset/download.conf,Download,extended-matching
 RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/download.conf,Download,extended-matching
 RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/google.conf,Google,extended-matching
@@ -178,8 +180,8 @@ RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/dire
 RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/cn-domain.conf,DIRECT,extended-matching
 IP-CIDR,17.0.0.0/8,DIRECT,no-resolve
 RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/telegram-ip.conf,Telegram,no-resolve
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/lan-ip.conf,DIRECT
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/china-ip.conf,DIRECT
+RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/lan-ip.conf,DIRECT,no-resolve
+RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/china-ip.conf,DIRECT,no-resolve
 ```
 
 `direct` and `cn-domain` are non-IP direct rule sets and stay before the IP
@@ -208,6 +210,7 @@ https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/telegram.list,
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/apple-proxy.list,policy=Proxy,enabled=true
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/apple.list,policy=DIRECT,enabled=true
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/microsoft-cdn.list,policy=DIRECT,enabled=true
+https://raw.githubusercontent.com/AlexKris/rules/main/loon/domainset/game-download.list,policy=GameDownload,enabled=true
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/domainset/download.list,policy=Download,enabled=true
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/download.list,policy=Download,enabled=true
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/google.list,policy=Google,enabled=true
@@ -239,13 +242,13 @@ url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/direct-
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/domainset/speedtest.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/ai.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/paypal.mrs
-url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream-hk.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream-tw.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream-jp.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream-us.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream-kr.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream-eu.mrs
+url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/stream.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/telegram.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/apple-proxy.mrs
 url: https://raw.githubusercontent.com/AlexKris/rules/main/mihomo/non-ip/apple.mrs
@@ -286,13 +289,13 @@ https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/direct-ext
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/domainset/speedtest.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/ai.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/paypal.srs
-https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream-hk.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream-tw.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream-jp.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream-us.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream-kr.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream-eu.srs
+https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/stream.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/telegram.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/apple-proxy.srs
 https://raw.githubusercontent.com/AlexKris/rules/main/sing-box/non-ip/apple.srs

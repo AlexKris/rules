@@ -57,6 +57,7 @@ Microsoft CDN / Download:
 
 ```ini
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/microsoft-cdn.list,policy=DIRECT,enabled=true
+https://raw.githubusercontent.com/AlexKris/rules/main/loon/domainset/game-download.list,policy=GameDownload,enabled=true
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/domainset/download.list,policy=Download,enabled=true
 https://raw.githubusercontent.com/AlexKris/rules/main/loon/non-ip/download.list,policy=Download,enabled=true
 ```
