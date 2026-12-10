@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14065
+# RULES: 14066
 # SKIPPED: 98589
 # SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98582, USER-AGENT=3
 # SOURCES:
@@ -765,6 +765,7 @@ routing = 1
 2, quehu.com
 2, wtzw.com
 2, qingting.fm
+2, qingtingfm.com
 2, 13a.com
 2, natfrp.com
 2, frp-air.com
@@ -2862,8 +2863,6 @@ routing = 1
 2, tapnow.top
 2, qianwen.com
 2, qianwenai.com
-2, qwen.ai
-2, qwenlm.ai
 2, tongyi.com
 2, antafu.com
 2, antaq.com
@@ -11788,6 +11787,8 @@ routing = 1
 2, quwan.com
 2, quword.com
 2, quxiu.com
+2, qwen.ai
+2, qwenlm.ai
 2, qwerdns.com
 2, qxkp.net
 2, qxteacher.com

@@ -752,6 +752,7 @@ DOMAIN-SUFFIX,qmniu.com
 DOMAIN-SUFFIX,quehu.com
 DOMAIN-SUFFIX,wtzw.com
 DOMAIN-SUFFIX,qingting.fm
+DOMAIN-SUFFIX,qingtingfm.com
 DOMAIN-SUFFIX,13a.com
 DOMAIN-SUFFIX,natfrp.com
 DOMAIN-SUFFIX,frp-air.com
@@ -2849,8 +2850,6 @@ DOMAIN-SUFFIX,rwkv.com
 DOMAIN-SUFFIX,tapnow.top
 DOMAIN-SUFFIX,qianwen.com
 DOMAIN-SUFFIX,qianwenai.com
-DOMAIN-SUFFIX,qwen.ai
-DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,tongyi.com
 DOMAIN-SUFFIX,antafu.com
 DOMAIN-SUFFIX,antaq.com
@@ -11775,6 +11774,8 @@ DOMAIN-SUFFIX,quthing.com
 DOMAIN-SUFFIX,quwan.com
 DOMAIN-SUFFIX,quword.com
 DOMAIN-SUFFIX,quxiu.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,qwerdns.com
 DOMAIN-SUFFIX,qxkp.net
 DOMAIN-SUFFIX,qxteacher.com
