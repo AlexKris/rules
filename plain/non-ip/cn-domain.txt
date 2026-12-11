@@ -6933,7 +6933,6 @@ DOMAIN-SUFFIX,96weixin.com
 DOMAIN-SUFFIX,9800.com
 DOMAIN-SUFFIX,98187411.com
 DOMAIN-SUFFIX,987dns.com
-DOMAIN-SUFFIX,988dns.com
 DOMAIN-SUFFIX,98zhibo.com
 DOMAIN-SUFFIX,99.com
 DOMAIN-SUFFIX,99114.com
@@ -8933,7 +8932,6 @@ DOMAIN-SUFFIX,evyy.net
 DOMAIN-SUFFIX,eweiqi.com
 DOMAIN-SUFFIX,ewin007.com
 DOMAIN-SUFFIX,eworldship.com
-DOMAIN-SUFFIX,ewzqsyuc.link
 DOMAIN-SUFFIX,exam8.com
 DOMAIN-SUFFIX,examcoo.com
 DOMAIN-SUFFIX,examda.com
@@ -12079,7 +12077,6 @@ DOMAIN-SUFFIX,shewang.net
 DOMAIN-SUFFIX,shfq.com
 DOMAIN-SUFFIX,shgjj.com
 DOMAIN-SUFFIX,shhugong.com
-DOMAIN-SUFFIX,shiabank.com
 DOMAIN-SUFFIX,shiciyun.com
 DOMAIN-SUFFIX,shifair.com
 DOMAIN-SUFFIX,shijicloud.com
@@ -13132,7 +13129,6 @@ DOMAIN-SUFFIX,wsglb0.com
 DOMAIN-SUFFIX,wsglb0.info
 DOMAIN-SUFFIX,wsglb0.org
 DOMAIN-SUFFIX,wsgph.com
-DOMAIN-SUFFIX,wshifen.com
 DOMAIN-SUFFIX,wshtgame.com
 DOMAIN-SUFFIX,wshttpdns.com
 DOMAIN-SUFFIX,wsipv6.com

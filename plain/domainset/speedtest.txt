@@ -2416,6 +2416,7 @@ DOMAIN,speedtest.lax01.xfernet.net
 DOMAIN,speedtest.lax1.nitelusa.net
 DOMAIN,speedtest.linkselect.com.br
 DOMAIN,speedtest.logonbroadband.in
+DOMAIN,speedtest.lsan.ca.ogital.ai
 DOMAIN,speedtest.miam.fl.wtsky.net
 DOMAIN,speedtest.milaninternet.com
 DOMAIN,speedtest.mobtelecom.com.br
@@ -2494,6 +2495,7 @@ DOMAIN,st33.speedtest.techminds.ca
 DOMAIN,st35.speedtest.techminds.ca
 DOMAIN,st36.speedtest.techminds.ca
 DOMAIN,st37.speedtest.techminds.ca
+DOMAIN,st38.speedtest.techminds.ca
 DOMAIN,stbarriewireless.rogers.com
 DOMAIN,stbowmanville.netcrawler.ca
 DOMAIN,stguelphwireless.rogers.com
