@@ -2395,6 +2395,7 @@ DOMAIN,speedtest.buzzbroadband.com
 DOMAIN,speedtest.cenosnetworks.net
 DOMAIN,speedtest.chi.sharktech.net
 DOMAIN,speedtest.chi1.nitelusa.net
+DOMAIN,speedtest.chicago.xiber.net
 DOMAIN,speedtest.coliseunet.com.br
 DOMAIN,speedtest.connectbv8.com.br
 DOMAIN,speedtest.connectjasper.com

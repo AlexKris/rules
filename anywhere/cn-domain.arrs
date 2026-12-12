@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14062
-# SKIPPED: 98523
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98516, USER-AGENT=3
+# RULES: 14059
+# SKIPPED: 98475
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98468, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -7794,7 +7794,6 @@ routing = 1
 2, camoryapps.com
 2, campuschina.org
 2, campushoy.com
-2, canaan-creative.com
 2, candou.com
 2, cangshui.net
 2, cangxiaoer.com
@@ -10006,7 +10005,6 @@ routing = 1
 2, ijjnews.com
 2, ijq.tv
 2, ijuzhong.com
-2, ik123.com
 2, ik3cloud.com
 2, ikaka.com
 2, ikang.com
@@ -11420,7 +11418,6 @@ routing = 1
 2, palm.tech
 2, palmpay-inc.com
 2, palmpay.com
-2, pan131.com
 2, panabit.com
 2, pandaremit.com
 2, panghuasheng.com
