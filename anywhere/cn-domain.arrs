@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14059
-# SKIPPED: 98475
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98468, USER-AGENT=3
+# RULES: 14056
+# SKIPPED: 98442
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98435, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -6635,7 +6635,6 @@ routing = 1
 2, 36hjob.com
 2, 3761.com
 2, 37wan.com
-2, 38hot.net
 2, 38xs.com
 2, 3975ad.com
 2, 3987.com
@@ -8625,7 +8624,6 @@ routing = 1
 2, dnsbbzj.com
 2, dnsbubu.com
 2, dnsfamily.com
-2, dnshe.com
 2, dnsidentity.com
 2, dnsinside.net
 2, dnsip.com
@@ -12734,7 +12732,6 @@ routing = 1
 2, tzgamepkg.com
 2, tzrl.com
 2, u17.com
-2, u69cn.com
 2, u7u9.com
 2, ubeethiesemo.com
 2, ubits.club
