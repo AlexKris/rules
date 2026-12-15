@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14056
+# RULES: 14055
 # SKIPPED: 98404
 # SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98397, USER-AGENT=3
 # SOURCES:
@@ -3006,7 +3006,6 @@ routing = 1
 2, 116cd.net
 2, anxia.com
 2, sq.cc
-2, alicloudccp.com
 2, alipan.com
 2, aliyundrive.cloud
 2, aliyundrive.com
@@ -3322,6 +3321,7 @@ routing = 1
 2, alibabadns.com
 2, alicdn.com
 2, alicloudapi.com
+2, alicloudccp.com
 2, alidayu.com
 2, alidns.com
 2, aligfwaf.com
@@ -5362,7 +5362,6 @@ routing = 1
 2, 84399.com
 2, 885.com
 2, 8m2.net
-2, 900.la
 2, 900cha.com
 2, 917.com
 2, 91danji.com

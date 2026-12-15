@@ -1,7 +1,7 @@
 # NAME: Google
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Google services routing overlay based on v2fly google, including YouTube; keep Stream above Google
-# RULES: 848
+# RULES: 851
 # SKIPPED: 2
 # SKIPPED-TYPES: REGEXP=2
 # SOURCES:
@@ -111,6 +111,7 @@ name = Google
 2, deepmind.com
 2, ai.studio
 2, gemma.ai
+2, g.ai
 2, googleplay.com
 2, xn--ngstr-lra8j.com
 2, charlestonroadregistry.com
@@ -143,6 +144,7 @@ name = Google
 2, googlevideo.com
 2, withyoutube.com
 2, youtu.be
+2, youtube-3rd-party.com
 2, youtube-nocookie.com
 2, youtube.ae
 2, youtube.al
@@ -814,6 +816,7 @@ name = Google
 2, doubleclick.cn
 2, doubleclick.com
 2, doubleclick.net
+2, doubleclick.ne.jp
 2, google-analytics-cn.com
 2, google-analytics.com
 2, googleadapis.com

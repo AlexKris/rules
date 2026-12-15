@@ -103,6 +103,7 @@ DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,groq.com
 DOMAIN-SUFFIX,hf.space
 DOMAIN-SUFFIX,huggingface.co
@@ -228,13 +229,13 @@ DOMAIN-SUFFIX,syntx.ai
 DOMAIN-SUFFIX,talkai.info
 DOMAIN-SUFFIX,tapnow.ai
 DOMAIN-SUFFIX,tripo3d.ai
+DOMAIN-SUFFIX,undetectable.ai
 DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN-KEYWORD,openai
 DOMAIN-KEYWORD,chatgpt-async-webps-prod
 DOMAIN-SUFFIX,ai.com
-DOMAIN-SUFFIX,g.ai
 DOMAIN,businessaicode.googleapis.com
 DOMAIN,businessaicode.us.rep.googleapis.com
 DOMAIN,businessaicode.eu.rep.googleapis.com
