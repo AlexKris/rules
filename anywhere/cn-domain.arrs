@@ -2,8 +2,8 @@
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
 # RULES: 14055
-# SKIPPED: 98404
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98397, USER-AGENT=3
+# SKIPPED: 98360
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98353, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -8317,7 +8317,6 @@ routing = 1
 2, cootekservice.com
 2, coovee.com
 2, coovee.net
-2, coowor.com
 2, corp-email.com
 2, corpease.net
 2, cosco.com
@@ -9731,6 +9730,7 @@ routing = 1
 2, hoopchina.com
 2, hoorahgo.com
 2, hooyoo.com
+2, hopegoo.com
 2, horion.com
 2, horionsw.com
 2, horizon.ai

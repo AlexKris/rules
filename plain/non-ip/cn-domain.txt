@@ -8304,7 +8304,6 @@ DOMAIN-SUFFIX,cootek.com
 DOMAIN-SUFFIX,cootekservice.com
 DOMAIN-SUFFIX,coovee.com
 DOMAIN-SUFFIX,coovee.net
-DOMAIN-SUFFIX,coowor.com
 DOMAIN-SUFFIX,corp-email.com
 DOMAIN-SUFFIX,corpease.net
 DOMAIN-SUFFIX,cosco.com
@@ -9718,6 +9717,7 @@ DOMAIN-SUFFIX,hoolai.com
 DOMAIN-SUFFIX,hoopchina.com
 DOMAIN-SUFFIX,hoorahgo.com
 DOMAIN-SUFFIX,hooyoo.com
+DOMAIN-SUFFIX,hopegoo.com
 DOMAIN-SUFFIX,horion.com
 DOMAIN-SUFFIX,horionsw.com
 DOMAIN-SUFFIX,horizon.ai
