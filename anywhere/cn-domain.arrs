@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14064
-# SKIPPED: 98442
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98435, USER-AGENT=3
+# RULES: 14027
+# SKIPPED: 98116
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98109, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -3075,6 +3075,7 @@ routing = 1
 2, share123.top
 2, weiyun.com
 2, yunpan.com
+2, time.izatcloud.net
 2, time.xtracloud.net
 2, izattime.qcomgeo2.com
 2, xtratime.qcomgeo2.com
@@ -6347,27 +6348,6 @@ routing = 1
 2, vxhcm.com
 2, yebinnet.com
 2, sjfls6.com
-2, 2mdn.net
-2, app-analytics-services.com
-2, app-measurement.com
-2, doubleclick-cn.net
-2, doubleclick.net
-2, gonglchuangl.net
-2, google-analytics.com
-2, googleadservices-cn.com
-2, googleadservices.com
-2, googleanalytics.com
-2, googleapis-cn.com
-2, googleoptimize.com
-2, googlesyndication-cn.com
-2, googlesyndication.com
-2, googletagmanager.com
-2, googletagservices-cn.com
-2, googletagservices.com
-2, googletraveladservices.com
-2, gstatic-cn.com
-2, recaptcha.net
-2, www.recaptcha.net
 2, 00.net
 2, 000000.net
 2, 000pc.net
@@ -6565,7 +6545,6 @@ routing = 1
 2, 263.com
 2, 263idc.net
 2, 263xmail.com
-2, 265.com
 2, 265g.com
 2, 277t.com
 2, 2850.com
@@ -7110,9 +7089,6 @@ routing = 1
 2, ajupf.com
 2, ak005.com
 2, aka700.net
-2, akadns88.net
-2, akadns99.net
-2, akamai.com
 2, akbing.com
 2, aki-game.net
 2, aki-game2.net
@@ -7209,7 +7185,6 @@ routing = 1
 2, allweyes.com
 2, allwinso.com
 2, allyvn.com
-2, alphassl.com
 2, altxw.com
 2, alwindoor.com
 2, alyasset.com
@@ -7468,9 +7443,6 @@ routing = 1
 2, ayfy.com
 2, ayunlian.com
 2, azchcdnc.com
-2, azchcdne.com
-2, azchcdnf.com
-2, azchcdni.com
 2, b2b.biz
 2, b2b168.com
 2, b2b168.net
@@ -7559,7 +7531,6 @@ routing = 1
 2, bdtic.com
 2, bdwork.com
 2, bdysite.com
-2, beatsbydre.com
 2, beckwai.com
 2, becukwai.com
 2, bee-link.com
@@ -8833,7 +8804,6 @@ routing = 1
 2, edatahome.com
 2, edge-cluster-hk-pre.com
 2, edgegslb.com
-2, edgekey88.net
 2, edgeone.ai
 2, edgeone.app
 2, edgeone.site
@@ -9296,7 +9266,6 @@ routing = 1
 2, globalbuy.cc
 2, globalchangan.com
 2, globalimporter.net
-2, globalsign.com
 2, globalsigncdn.com
 2, globalslb.net
 2, globalso.com
@@ -9382,7 +9351,6 @@ routing = 1
 2, goweb3.net
 2, gpai.net
 2, gpd.hk
-2, gpsonextra.net
 2, gpsuu.com
 2, gpubgm.com
 2, gqsoso.com
@@ -9457,7 +9425,6 @@ routing = 1
 2, guwendao.net
 2, guzwiayz.com
 2, gvoiceplat.com
-2, gvt1-cn.com
 2, gw-dv.vip
 2, gwm-global.com
 2, gwmapp-h.com
@@ -10178,7 +10145,6 @@ routing = 1
 2, iyunbiao.com
 2, iyunmai.com
 2, iyz168.com
-2, izatcloud.net
 2, izihun.com
 2, jabpark.com
 2, jasolar.com
@@ -10797,7 +10763,6 @@ routing = 1
 2, lusongsong.com
 2, luxshare-ict.com
 2, luyouxia.net
-2, lvcampaign.com
 2, lvchicar.com
 2, lvye.org
 2, lvyouw.net
@@ -11099,7 +11064,6 @@ routing = 1
 2, mybjx.net
 2, mycar58.com
 2, mychery.com
-2, mycloudnas.com
 2, mycodes.net
 2, mydigi.net
 2, mydnns.com
@@ -11816,9 +11780,7 @@ routing = 1
 2, rauqa.net
 2, raylink.live
 2, raysync.cloud
-2, razerapi.com
 2, razersynapse.com
-2, razerzone.com
 2, rc114.com
 2, rccchina.com
 2, rcfans.com
@@ -12112,7 +12074,6 @@ routing = 1
 2, shiyuegame.com
 2, shjingmi.com
 2, shmet.com
-2, shopeesz.com
 2, shoplazza.com
 2, shopxo.net
 2, shortdramaop.com
@@ -12577,7 +12538,6 @@ routing = 1
 2, tjyun.com
 2, tkw.cc
 2, tkww.hk
-2, tl88.net
 2, tliveapp.com
 2, tlivedns.com
 2, tliveplay.com
@@ -12742,7 +12702,6 @@ routing = 1
 2, ubeethiesemo.com
 2, ubits.club
 2, ubixioe.com
-2, ubnt.com
 2, ubtrobot.com
 2, uc129.com
 2, udeskglobal.com
@@ -12763,6 +12722,7 @@ routing = 1
 2, uisdc.com
 2, ujakn.com
 2, uker.net
+2, ulanzistudio.com
 2, ulucu.com
 2, uni-ubi.com
 2, unifycarbon.com
@@ -12814,7 +12774,6 @@ routing = 1
 2, uuzuonline.com
 2, uuzuonline.net
 2, uwan.com
-2, uwn.com
 2, uyuncdn.com
 2, uzai.com
 2, uzhuangji.net
@@ -14046,6 +14005,7 @@ routing = 1
 2, qhimgs.com
 2, xiaote.net
 2, 52tesla.com
+2, dl.ubnt.com
 2, feiliao.com
 2, tnkjmec.com
 2, udqqimg.com
@@ -14069,9 +14029,12 @@ routing = 1
 2, air-matters.io
 2, onlinedown.com
 2, shangri-la.com
+2, config.ubnt.com
 2, steamserver.net
 2, www.layuicdn.com
 2, dl.pinyuncloud.com
 2, cm.steampowered.com
+2, ocsp.globalsign.com
+2, ocsp2.globalsign.com
 2, cn.download.nvidia.com
 2, dl.delivery.mp.microsoft.com
