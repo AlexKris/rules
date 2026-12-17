@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14055
-# SKIPPED: 98360
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98353, USER-AGENT=3
+# RULES: 14064
+# SKIPPED: 98442
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98435, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -171,6 +171,7 @@ routing = 1
 2, gitee.com
 2, gitee.io
 2, giteeusercontent.com
+2, moark.com
 2, oschina.net
 2, pgyer.com
 2, tracup.com
@@ -2866,6 +2867,7 @@ routing = 1
 2, tongyi.com
 2, antafu.com
 2, antaq.com
+2, appmiaoda.com
 2, mcpworld.com
 2, z.ai
 2, zhipucn.com
@@ -2883,6 +2885,7 @@ routing = 1
 2, kechuangai.com
 2, kling-ai.com
 2, klingai.com
+2, tabbit.com
 2, meta.law
 2, xiezuocat.com
 2, aispeech.com
@@ -7189,6 +7192,7 @@ routing = 1
 2, aliyunwaf3.com
 2, aliyunwaf4.com
 2, aliyunwaf5.com
+2, aliziku.com
 2, alizila.com
 2, all4seiya.net
 2, allapp.link
@@ -7273,7 +7277,6 @@ routing = 1
 2, apkzu.com
 2, app17.com
 2, appletuan.com
-2, appmiaoda.com
 2, appmifile.com
 2, appsflyer-cn.com
 2, apptaxi.net
@@ -8315,7 +8318,6 @@ routing = 1
 2, coolzcloud.com
 2, cootek.com
 2, cootekservice.com
-2, coovee.com
 2, coovee.net
 2, corp-email.com
 2, corpease.net
@@ -8622,7 +8624,6 @@ routing = 1
 2, dnsbbzj.com
 2, dnsbubu.com
 2, dnsfamily.com
-2, dnsidentity.com
 2, dnsinside.net
 2, dnsip.com
 2, dnsip.net
@@ -9206,6 +9207,7 @@ routing = 1
 2, gankang.com
 2, gankao.com
 2, gao7.com
+2, gaoding.art
 2, gaoding.com
 2, gaofangm.com
 2, gaofangz.com
@@ -9749,6 +9751,7 @@ routing = 1
 2, houfaka.com
 2, house365.com
 2, house510.com
+2, houwei-tech.com
 2, houxue.com
 2, howlapm.com
 2, howxm.com
@@ -11023,6 +11026,7 @@ routing = 1
 2, mogher.com
 2, mojiangshuyuan.com
 2, mojie.app
+2, mojuedu.com
 2, mokexapp.tv
 2, moko.cc
 2, molbase.com
@@ -11416,6 +11420,7 @@ routing = 1
 2, palmpay-inc.com
 2, palmpay.com
 2, panabit.com
+2, pancares.com
 2, pandaremit.com
 2, panghuasheng.com
 2, pangu.io
@@ -11589,6 +11594,7 @@ routing = 1
 2, qaxwzws.com
 2, qbaobei.com
 2, qbb6.com
+2, qbmfxs.com
 2, qcgq168.com
 2, qcloudcjgj.com
 2, qcloudmail.com
@@ -12704,6 +12710,7 @@ routing = 1
 2, tvcbook.com
 2, tventry.com
 2, tvfuwu.com
+2, tvustream.com
 2, tvzn.com
 2, tx009.com
 2, tx163.com
@@ -13198,6 +13205,7 @@ routing = 1
 2, xaonline.com
 2, xay.zone
 2, xbase.cloud
+2, xbiquwk.com
 2, xbmiaomu.com
 2, xcabc.com
 2, xcarimg.com
@@ -13938,6 +13946,7 @@ routing = 1
 2, zone.id
 2, zongtiku.com
 2, zongyigame.com
+2, zonlihome.com
 2, zookingsoft.com
 2, zoomeye.org
 2, zoomlion.com

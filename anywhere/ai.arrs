@@ -1,7 +1,7 @@
 # NAME: AI
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: AI services routing overlay based on v2fly domain-list-community with Claude and Google AI additions
-# RULES: 252
+# RULES: 254
 # SKIPPED: 1
 # SKIPPED-TYPES: REGEXP=1
 # SOURCES:
@@ -139,6 +139,7 @@ name = AI
 2, oaiusercontent.com
 2, openai.com
 2, openai.org
+2, openaifoundation.org
 2, openaimerge.com
 2, searchgpt.com
 2, sora.com
@@ -195,6 +196,7 @@ name = AI
 2, qwen.ai
 2, qwen.com
 2, qwenlm.ai
+2, tabbit.ai
 2, agentclientprotocol.com
 2, anythingllm.com
 2, arena.ai
