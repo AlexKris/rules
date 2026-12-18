@@ -2,8 +2,8 @@
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
 # RULES: 14027
-# SKIPPED: 98116
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98109, USER-AGENT=3
+# SKIPPED: 98088
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98081, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -9934,7 +9934,6 @@ routing = 1
 2, ieasytest.net
 2, iecity.com
 2, ieduchina.com
-2, iefans.net
 2, iegcom.com
 2, ieltsonlinetests.com
 2, iemailforce.com
@@ -13912,6 +13911,7 @@ routing = 1
 2, zoosnet.net
 2, zovps.com
 2, zp365.com
+2, zpath.vip
 2, zqids.com
 2, zqnf.com
 2, zqpj.com
