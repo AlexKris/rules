@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14027
+# RULES: 14028
 # SKIPPED: 98088
 # SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98081, USER-AGENT=3
 # SOURCES:
@@ -3234,6 +3234,8 @@ routing = 1
 2, megvii.com
 2, filmorigin.com
 2, finclip.com
+2, flashcat.cloud
+2, flashduty.com
 2, foundertype.com
 2, fxbaogao.com
 2, gongxiangjizhang.com
@@ -9051,7 +9053,6 @@ routing = 1
 2, fjxhfx.com
 2, fkw.com
 2, flash8.net
-2, flashcat.cloud
 2, fleetlogd.com
 2, flgame.net
 2, flightroutes24.com
