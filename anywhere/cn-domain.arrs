@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14028
-# SKIPPED: 98088
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=98081, USER-AGENT=3
+# RULES: 14027
+# SKIPPED: 97996
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=97989, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -2868,6 +2868,7 @@ routing = 1
 2, antafu.com
 2, antaq.com
 2, appmiaoda.com
+2, faxingbao.com
 2, mcpworld.com
 2, z.ai
 2, zhipucn.com
@@ -2881,7 +2882,6 @@ routing = 1
 2, nia-teams.com
 2, namiso.com
 2, miaoyanai.com
-2, faxingbao.com
 2, kechuangai.com
 2, kling-ai.com
 2, klingai.com
@@ -2904,6 +2904,8 @@ routing = 1
 2, favonis.com
 2, favonis.space
 2, ai-indeed.com
+2, stepfun.com
+2, unisound.com
 2, asklink.com
 2, feihengip.com
 2, oray.com
@@ -10867,7 +10869,6 @@ routing = 1
 2, meijiu.com
 2, meiling.com
 2, meimeiriji.com
-2, meinali.com
 2, meishanren.com
 2, meishesdk.com
 2, meitie.com
@@ -12286,7 +12287,6 @@ routing = 1
 2, steamchina.com
 2, steamdt.com
 2, steamproxy.net
-2, stepfun.com
 2, sthifi.com
 2, stkouyu.com
 2, stnn.cc
@@ -12728,7 +12728,6 @@ routing = 1
 2, unifycarbon.com
 2, unihertz.com
 2, unilumin.com
-2, unisound.com
 2, united-imaging.com
 2, unitree.com
 2, uniview.com
