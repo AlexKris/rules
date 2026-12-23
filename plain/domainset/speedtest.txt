@@ -556,6 +556,7 @@ DOMAIN,speedtest.theisp.in
 DOMAIN,speedtest.trined.nl
 DOMAIN,speedtest.tulix.com
 DOMAIN-SUFFIX,speedtest.vianet.ca
+DOMAIN,speedtest.vulut.com
 DOMAIN,speedtest.wccta.com
 DOMAIN-SUFFIX,speedtest.wobcom.de
 DOMAIN,speedtest.wolnet.it
@@ -1334,6 +1335,7 @@ DOMAIN,speedtestmi2.tilab.com
 DOMAIN,speedtestrm2.tilab.com
 DOMAIN,speedtestto2.tilab.com
 DOMAIN-SUFFIX,speedtestunonet.com.br
+DOMAIN,spt.ipnetbroadband.com
 DOMAIN,spx.max3telecom.com.br
 DOMAIN,srv1297868.hstgr.cloud
 DOMAIN,srv1297894.hstgr.cloud

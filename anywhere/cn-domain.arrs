@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14027
-# SKIPPED: 97996
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=97989, USER-AGENT=3
+# RULES: 14026
+# SKIPPED: 97951
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=97944, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -13259,7 +13259,6 @@ routing = 1
 2, xincache.com
 2, xincai.com
 2, xincailiao.com
-2, xincheping.com
 2, xindemarinenews.com
 2, xineurope.com
 2, xingefuwu.com
