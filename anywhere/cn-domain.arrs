@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14026
+# RULES: 14027
 # SKIPPED: 97951
 # SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=97944, USER-AGENT=3
 # SOURCES:
@@ -13993,6 +13993,7 @@ routing = 1
 2, webok.net
 2, wifi8.com
 2, yitao.com
+2, 71edge.net
 2, authing.co
 2, battle.net
 2, ccgslb.com
