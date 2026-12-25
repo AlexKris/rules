@@ -1,9 +1,9 @@
 # NAME: CN Domain
 # GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules
-# RULES: 14027
-# SKIPPED: 97951
-# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=97944, USER-AGENT=3
+# RULES: 14026
+# SKIPPED: 97890
+# SKIPPED-TYPES: DOMAIN-WILDCARD=1, REGEXP=3, UNRANKED=97883, USER-AGENT=3
 # SOURCES:
 # - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # - https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
@@ -6972,7 +6972,6 @@ routing = 1
 2, a0598.com
 2, a0bi.com
 2, a5xiazai.com
-2, a6api.com
 2, a8.com
 2, a9188.com
 2, a963.com
@@ -9516,6 +9515,7 @@ routing = 1
 2, hanweb.com
 2, hanyouwang.com
 2, hao184.com
+2, haobird.site
 2, haobtc.com
 2, haodanku.com
 2, haodns789.cc
@@ -11911,7 +11911,6 @@ routing = 1
 2, sao-tencentclb.net
 2, saolei123.com
 2, sat0.net
-2, satellitestress.st
 2, saxydc.com
 2, sayodevice.com
 2, sc518.com
