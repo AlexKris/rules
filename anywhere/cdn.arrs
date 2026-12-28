@@ -1,6 +1,6 @@
 # NAME: CDN
 # DESCRIPTION: Static asset and object storage CDN overlay for high-bandwidth IDC routing
-# COUNT: 4357
+# COUNT: 4364
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/cdn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf
 
@@ -787,6 +787,7 @@
 2, awsstatic.com
 2, badge.fury.io
 2, bbystatic.com
+2, bgbstatic.com
 2, bigcontent.io
 2, bitgetimg.com
 2, c1.newegg.com
@@ -1061,6 +1062,7 @@
 2, cdn.builder.io
 2, cdn.candid.org
 2, cdn.channel.io
+2, cdn.cnstrc.com
 2, cdn.concert.io
 2, cdn.cwinfo.net
 2, cdn.cxense.com
@@ -1074,6 +1076,7 @@
 2, cdn.inviter.co
 2, cdn.ipwhois.io
 2, cdn.jitbit.com
+2, cdn.jjdsn.site
 2, cdn.kinsta.com
 2, cdn.logbase.io
 2, cdn.masto.host
@@ -1449,6 +1452,7 @@
 2, dims.apnews.com
 2, divio-media.net
 2, dl.airdroid.com
+2, elfsightcdn.com
 2, es.pinkbike.org
 2, eu1.hamreus.com
 2, eu2.hamreus.com
@@ -1486,6 +1490,7 @@
 2, img.appledb.dev
 2, img.apponic.com
 2, img.freepik.com
+2, img.gurenla.com
 2, img.logokit.com
 2, img.perfops.net
 2, img.redbull.com
@@ -2765,6 +2770,7 @@
 2, media.amplience.net
 2, media.breitbart.com
 2, media.glassdoor.com
+2, media.jewelfeed.com
 2, media.karousell.com
 2, media.newyorker.com
 2, media.shopimind.com
@@ -2868,6 +2874,7 @@
 2, widget.usersnap.com
 2, wpmedia.tealium.com
 2, www-static.ripe.net
+2, wwwfile.realtek.com
 2, aayinltcs.arduino.cc
 2, appassets.mvtdev.com
 2, apps.bazaarvoice.com

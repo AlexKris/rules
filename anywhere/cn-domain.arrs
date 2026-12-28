@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # DESCRIPTION: Semantic mainland China domain direct set based on v2fly cn, cleaned dnsmasq-china-list, and SukkaW Domestic rules
 # ROUTING: 1
-# COUNT: 107945
+# COUNT: 107914
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # SOURCE: https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic.conf
@@ -3067,6 +3067,8 @@ routing = 1
 2, colorfulclouds.net
 2, xiaomengai.com
 2, geetest.com
+2, geevisit.com
+2, gsensebot.com
 2, hanyi.com
 2, hellowebfont.com
 2, intsig.com
@@ -6341,6 +6343,8 @@ routing = 1
 2, th.bing.com
 2, bj1.api.bing.com
 2, bluearchive-cn.com
+2, recaptcha-cn.net
+2, recaptcha.net
 2, fussengroup.com
 2, alibaba.cdn.steampipe.steamcontent.com
 2, chaip.me
@@ -6468,55 +6472,14 @@ routing = 1
 2, dcg.microsoft.com
 2, dl.delivery.mp.microsoft.com
 2, download.windowsupdate.com
-2, azuremigrate.download.prss.microsoft.com
-2, azuremigratetest.download.prss.microsoft.com
-2, azurestackhub.download.prss.microsoft.com
-2, azurestackhubuat.download.prss.microsoft.com
-2, b.c2r.ts.cdn.office.net
-2, cbdstest.download.prss.microsoft.com
 2, cn.windowssearch.com
-2, collaborate.download.prss.microsoft.com
-2, collaborateppe.download.prss.microsoft.com
 2, ctldl.windowsupdate.com
 2, developer.microsoft.com
 2, download.microsoft.com
-2, dreamspark.download.prss.microsoft.com
-2, dreamsparkuat.download.prss.microsoft.com
-2, f.c2r.ts.cdn.office.net
-2, itacademy.download.prss.microsoft.com
-2, itacademyuat.download.prss.microsoft.com
-2, lex.download.prss.microsoft.com
-2, lexuat.download.prss.microsoft.com
-2, mbs.download.prss.microsoft.com
-2, mpnbenefits.download.prss.microsoft.com
-2, mpnbenefitsrtl.download.prss.microsoft.com
-2, mpnbenefitsrtluat.download.prss.microsoft.com
-2, msdn.download.prss.microsoft.com
-2, msdprod-ad.download.prss.microsoft.com
-2, msproduct.download.prss.microsoft.com
-2, myvs.download.prss.microsoft.com
-2, oemsoc.download.prss.microsoft.com
-2, oemsocuat.download.prss.microsoft.com
-2, officecdn.microsoft.com
-2, officemkt.download.prss.microsoft.com
-2, officemktuat.download.prss.microsoft.com
-2, osrelease.download.prss.microsoft.com
-2, rsm.download.prss.microsoft.com
 2, sdx.microsoft.com
 2, shell.cdn.office.net
-2, software.download.prss.microsoft.com
 2, statics.teams.cdn.office.net
-2, storecorefulfillment.download.prss.microsoft.com
-2, storeedge.microsoft.com
 2, storeedgefd.dsx.mp.microsoft.com
-2, surface.download.prss.microsoft.com
-2, surface.downloads.prss.microsoft.com
-2, vlportal.download.prss.microsoft.com
-2, volic.download.prss.microsoft.com
-2, vz.download.prss.microsoft.com
-2, windbg.download.prss.microsoft.com
-2, download.visualstudio.microsoft.com
-2, vscode.download.prss.microsoft.com
 2, cn.download.nvidia.com
 2, zh.okaapps.com
 2, mycloudnas.com
@@ -39488,7 +39451,6 @@ routing = 1
 2, geeseteam.com
 2, geesic.com
 2, geespace.com
-2, geevisit.com
 2, geewaza.com
 2, geexek.com
 2, geezn.com
@@ -41113,7 +41075,6 @@ routing = 1
 2, gsdk.tv
 2, gsdtfx.com
 2, gsdyjsgs.com
-2, gsensebot.com
 2, gsfilter.net
 2, gsflcp.com
 2, gsfybjy.com
@@ -107952,6 +107913,14 @@ routing = 1
 2, steamserver.net
 2, dl.pinyuncloud.com
 2, cm.steampowered.com
+2, b.c2r.ts.cdn.office.net
+2, f.c2r.ts.cdn.office.net
+2, officecdn.microsoft.com
+2, storeedge.microsoft.com
+2, officecdnmac.microsoft.com
+2, download.prss.microsoft.com
+2, downloads.prss.microsoft.com
+2, download.visualstudio.microsoft.com
 2, qhimgs7.com
 2, qhimgs8.com
 2, qhimgs9.com

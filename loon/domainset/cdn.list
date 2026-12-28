@@ -781,6 +781,7 @@ DOMAIN,auth.split.io
 DOMAIN-SUFFIX,awsstatic.com
 DOMAIN,badge.fury.io
 DOMAIN-SUFFIX,bbystatic.com
+DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bigcontent.io
 DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN,c1.newegg.com
@@ -1055,6 +1056,7 @@ DOMAIN,cdn.arduino.cc
 DOMAIN,cdn.builder.io
 DOMAIN,cdn.candid.org
 DOMAIN,cdn.channel.io
+DOMAIN,cdn.cnstrc.com
 DOMAIN,cdn.concert.io
 DOMAIN-SUFFIX,cdn.cwinfo.net
 DOMAIN,cdn.cxense.com
@@ -1068,6 +1070,7 @@ DOMAIN-SUFFIX,cdn.ifixit.com
 DOMAIN,cdn.inviter.co
 DOMAIN,cdn.ipwhois.io
 DOMAIN,cdn.jitbit.com
+DOMAIN,cdn.jjdsn.site
 DOMAIN,cdn.kinsta.com
 DOMAIN,cdn.logbase.io
 DOMAIN,cdn.masto.host
@@ -1443,6 +1446,7 @@ DOMAIN,data.osmand.net
 DOMAIN,dims.apnews.com
 DOMAIN-SUFFIX,divio-media.net
 DOMAIN,dl.airdroid.com
+DOMAIN-SUFFIX,elfsightcdn.com
 DOMAIN,es.pinkbike.org
 DOMAIN,eu1.hamreus.com
 DOMAIN,eu2.hamreus.com
@@ -1480,6 +1484,7 @@ DOMAIN,img.177pica.com
 DOMAIN,img.appledb.dev
 DOMAIN,img.apponic.com
 DOMAIN,img.freepik.com
+DOMAIN,img.gurenla.com
 DOMAIN,img.logokit.com
 DOMAIN,img.perfops.net
 DOMAIN,img.redbull.com
@@ -2759,6 +2764,7 @@ DOMAIN,media-cdn.factba.se
 DOMAIN-SUFFIX,media.amplience.net
 DOMAIN,media.breitbart.com
 DOMAIN,media.glassdoor.com
+DOMAIN,media.jewelfeed.com
 DOMAIN,media.karousell.com
 DOMAIN,media.newyorker.com
 DOMAIN,media.shopimind.com
@@ -2862,6 +2868,7 @@ DOMAIN,widget.usepylon.com
 DOMAIN,widget.usersnap.com
 DOMAIN,wpmedia.tealium.com
 DOMAIN,www-static.ripe.net
+DOMAIN,wwwfile.realtek.com
 DOMAIN-SUFFIX,aayinltcs.arduino.cc
 DOMAIN,appassets.mvtdev.com
 DOMAIN,apps.bazaarvoice.com

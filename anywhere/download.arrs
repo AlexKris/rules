@@ -1,6 +1,6 @@
 # NAME: Download
 # DESCRIPTION: Download and large file hosting overlay based on SukkaW Download rules
-# COUNT: 1966
+# COUNT: 1965
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/download.conf
 
 2, gcr.io
@@ -853,7 +853,6 @@
 2, mirror.xtom.com.hk
 2, mirror.yuki.net.uk
 2, mirror2.krfoss.org
-2, mirrors.aliyun.com
 2, mirrors.bloomu.edu
 2, mirrors.coreix.net
 2, mirrors.dotsrc.org

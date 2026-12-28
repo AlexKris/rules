@@ -1,6 +1,6 @@
 # NAME: Global
 # DESCRIPTION: Overseas services and blocked domains overlay mutually exclusive with CN direct rules
-# COUNT: 21648
+# COUNT: 21660
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/geolocation-!cn
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-cryptocurrency
@@ -950,7 +950,6 @@
 2, pixelscan.net
 2, prometheus.io
 2, protonweb.com
-2, recaptcha.net
 2, spankbang.com
 2, speedtest.net
 2, startpage.com
@@ -1298,6 +1297,7 @@
 2, envato.com
 2, envatousercontent.com
 2, themeforest.net
+2, ai.dev
 2, groq.com
 2, hf.co
 2, hf.space
@@ -3090,6 +3090,7 @@
 2, binance.org
 2, binance.vision
 2, binancecnt.com
+2, binancefuture.com
 2, binancezh.biz
 2, binancezh.cc
 2, binancezh.co
@@ -4483,6 +4484,7 @@
 2, wink.am
 2, 24h.tv
 2, beeline.tv
+2, delta-dubbing.online
 2, ivi.tv
 2, ivicdn.tv
 2, smotreshka.tv
@@ -5756,6 +5758,8 @@
 2, youtube.co.hu
 2, youtube.co.ke
 2, youtube.co.ma
+2, youtube.co.me
+2, youtube.co.ni
 2, youtube.co.th
 2, youtube.co.tz
 2, youtube.co.ug
@@ -5778,6 +5782,7 @@
 2, youtube.com.hr
 2, youtube.com.jm
 2, youtube.com.jo
+2, youtube.com.kh
 2, youtube.com.kw
 2, youtube.com.lb
 2, youtube.com.lv
@@ -5799,12 +5804,14 @@
 2, youtube.ge
 2, youtube.gr
 2, youtube.gt
+2, youtube.hn
 2, youtube.hr
 2, youtube.hu
 2, youtube.iq
 2, youtube.jo
 2, youtube.kz
 2, youtube.la
+2, youtube.li
 2, youtube.lk
 2, youtube.lt
 2, youtube.lu
@@ -5826,6 +5833,7 @@
 2, youtube.ua
 2, youtube.ug
 2, youtube.uy
+2, youtubebrandcast.com
 2, youtubeeducation.com
 2, youtubefanfest.com
 2, youtubegaming.com
@@ -5833,6 +5841,8 @@
 2, youtubego.com.br
 2, youtubekids.com
 2, youtubemobilesupport.com
+2, youtubemusic.com
+2, youtubetv.com
 2, z5.app
 2, z5.com
 2, zee5.com
@@ -5985,6 +5995,7 @@
 2, reddithelp.com
 2, redditinc.com
 2, redditstatus.com
+2, reddituploads.com
 2, maintracker.org
 2, rutracker.cc
 2, rutracker.me
@@ -14263,6 +14274,7 @@
 2, static.fun
 2, turborepo.dev
 2, turborepo.org
+2, vercel-analytics.com
 2, vercel-dns.com
 2, vercel-insights.com
 2, vercel-status.com
@@ -14270,6 +14282,7 @@
 2, vercel.blog
 2, vercel.dev
 2, vercel.events
+2, vercel.link
 2, vercel.pub
 2, vercel.store
 2, zeit-world.com
@@ -19700,7 +19713,6 @@
 2, arweave.org
 2, akile.io
 2, anuneko.com
-2, ai.dev
 2, aoxvpn.com
 2, asianfanfics.com
 2, amuletmc.com
