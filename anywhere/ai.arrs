@@ -3,6 +3,7 @@
 # COUNT: 266
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ai-!cn
 # SKIPPED_REGEXP: 1
+name = AI
 
 2, ant.dev
 2, anthropic.com

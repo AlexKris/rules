@@ -2,6 +2,7 @@
 # DESCRIPTION: Download and large file hosting overlay based on SukkaW Download rules
 # COUNT: 1965
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/download.conf
+name = Download
 
 2, gcr.io
 2, ghp.ci

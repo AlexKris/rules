@@ -6,6 +6,7 @@
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cdn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf
+name = Apple
 routing = 1
 
 2, s.mzstatic.com

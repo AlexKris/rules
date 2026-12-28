@@ -3,6 +3,7 @@
 # COUNT: 27
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/telegram.conf
 # SOURCE: https://core.telegram.org/resources/cidr.txt
+name = Telegram
 
 2, t.me
 2, tx.me

@@ -743,6 +743,7 @@
     },
     "paypal": {
       "name": "PayPal",
+      "routing": 1,
       "description": "PayPal routing overlay based on v2fly domain-list-community",
       "sources": [
         "paypal"
@@ -886,6 +887,7 @@
     },
     "game-download": {
       "name": "Game Download",
+      "routing": 1,
       "description": "Game download CDN overlay based on SukkaW game-download rules",
       "sources": [
         "game-download-domainset"

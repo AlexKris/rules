@@ -2,6 +2,7 @@
 # DESCRIPTION: Cryptocurrency exchanges and Web3 services based on v2fly category-cryptocurrency
 # COUNT: 248
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-cryptocurrency
+name = Crypto
 
 2, asproex.com
 2, asproexapi.com

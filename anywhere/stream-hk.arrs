@@ -2,6 +2,7 @@
 # DESCRIPTION: Hong Kong stream services routing overlay based on SukkaW Stream rules
 # COUNT: 29
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_hk.conf
+name = Stream HK
 
 2, viu.tv
 2, tvb.com

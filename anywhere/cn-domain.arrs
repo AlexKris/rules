@@ -8,6 +8,7 @@
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic_cdn.conf
 # SKIPPED_FOREIGN_SUBDOMAIN: 427
 # SKIPPED_REGEXP: 3
+name = CN Domain
 routing = 1
 
 2, alibaba

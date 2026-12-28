@@ -336,5 +336,39 @@ class DirectProcessDecouplingTests(unittest.TestCase):
             self.assertIsNone(pattern.search(win_miss), win_miss)
 
 
+class AnywhereHeaderTests(unittest.TestCase):
+    def test_anywhere_arrs_files_emit_name_and_direct_routing_headers(self) -> None:
+        import json
+
+        config = json.loads((ROOT / "config/rules.json").read_text(encoding="utf-8"))
+        expected_direct = {
+            "direct-extra",
+            "lan",
+            "lan-ip",
+            "china-ip",
+            "apple",
+            "cn-domain",
+            "paypal",
+            "game-download",
+        }
+        actual_direct = set()
+        for key, output_cfg in config["outputs"].items():
+            rel = output_cfg.get("targets", {}).get("anywhere")
+            if not rel:
+                continue
+            lines = [
+                line.strip()
+                for line in (ROOT / rel).read_text(encoding="utf-8").splitlines()[:25]
+                if line.strip() and not line.strip().startswith("#")
+            ]
+            self.assertIn(f"name = {output_cfg['name']}", lines, f"{rel} missing name header")
+            if output_cfg.get("routing") == 1:
+                actual_direct.add(key)
+                self.assertIn("routing = 1", lines, f"{rel} missing routing = 1 header")
+            else:
+                self.assertFalse(any(line.startswith("routing =") for line in lines), f"{rel} had unexpected routing header")
+        self.assertEqual(expected_direct, actual_direct)
+
+
 if __name__ == "__main__":
     unittest.main()

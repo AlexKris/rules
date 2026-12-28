@@ -2,6 +2,7 @@
 # DESCRIPTION: RFC private and special-use IP CIDR routing overlay
 # ROUTING: 1
 # COUNT: 11
+name = LAN IP
 routing = 1
 
 0, 0.0.0.0/8

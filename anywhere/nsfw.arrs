@@ -3,6 +3,7 @@
 # COUNT: 6512
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-porn
 # SKIPPED_REGEXP: 140
+name = NSFW
 
 2, 18comic-god.cc
 2, 18comic-god.club

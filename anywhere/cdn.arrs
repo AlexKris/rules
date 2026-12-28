@@ -3,6 +3,7 @@
 # COUNT: 4364
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/cdn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf
+name = CDN
 
 2, 0x0.st
 2, eep.io

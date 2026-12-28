@@ -8,6 +8,7 @@
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/niconico
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tver
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/radiko
+name = Stream JP
 
 2, dmm.com
 2, hulu.jp

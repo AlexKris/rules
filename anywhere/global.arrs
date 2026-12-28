@@ -7,6 +7,7 @@
 # SOURCE: https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt
 # SKIPPED_IP: 1
 # SKIPPED_REGEXP: 159
+name = Global
 
 2, ac
 2, ai

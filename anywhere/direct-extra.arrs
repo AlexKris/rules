@@ -2,6 +2,7 @@
 # DESCRIPTION: Priority direct carve-outs and infrastructure overlay
 # ROUTING: 1
 # COUNT: 27
+name = Direct Extra
 routing = 1
 
 2, cache.video.iqiyi.com

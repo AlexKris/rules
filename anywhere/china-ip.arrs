@@ -3,6 +3,7 @@
 # ROUTING: 1
 # COUNT: 4109
 # SOURCE: https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt
+name = China IP
 routing = 1
 
 0, 1.1.8.0/24

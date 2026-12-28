@@ -2,6 +2,7 @@
 # DESCRIPTION: United States stream services routing overlay based on SukkaW Stream rules
 # COUNT: 39
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_us.conf
+name = Stream US
 
 2, fox.com
 2, hulu.tv

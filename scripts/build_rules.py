@@ -1005,6 +1005,7 @@ def write_anywhere(
         header.append(f"# SOURCE: {source_url}")
     for skipped_type, count in sorted(skipped.items()):
         header.append(f"# SKIPPED_{skipped_type}: {count}")
+    header.append(f"name = {output_config['name']}")
     if "routing" in output_config:
         header.append(f"routing = {output_config['routing']}")
     header.append("")

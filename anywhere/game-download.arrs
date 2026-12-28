@@ -1,7 +1,10 @@
 # NAME: Game Download
 # DESCRIPTION: Game download CDN overlay based on SukkaW game-download rules
+# ROUTING: 1
 # COUNT: 52
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/game-download.conf
+name = Game Download
+routing = 1
 
 2, cdn.ea.com
 2, cdn.ubi.com

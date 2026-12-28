@@ -3,6 +3,7 @@
 # ROUTING: 1
 # COUNT: 60
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf
+name = LAN
 routing = 1
 
 2, lan

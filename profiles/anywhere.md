@@ -42,14 +42,14 @@ https://alexkris-rules.pages.dev/anywhere/global.arrs
 | 3 | `China IP` | `DIRECT`（首次导入自动预设） | 直连（中国大陆运营商纯 IPv4 网段） |
 | 4 | `AI` | `AIGC` 节点 / 链 | **家宽 / 原生干净 IP**，优选 **美 (`US`) / 日 (`JP`) / 台 (`TW`) / 新 (`SG`) / 英 (`UK`)**，避开香港 (`HK`) |
 | 5 | `Crypto` | `Crypto` 节点 / 链 | **台湾 (`TW`) 或 韩国 (`KR`)** 稳定节点；**严禁选香港 (`HK`)、美国 (`US`)、日本 (`JP`)、新加坡 (`SG`)**（币安/OKX/Bybit 对上述四地封锁 IP 或限制合约衍生品） |
-| 6 | `PayPal` | `DIRECT`（或固定美/港节点） | 国区/日常账单直连即可；美区风控敏感账号可绑定固定代理节点 |
+| 6 | `PayPal` | `DIRECT`（首次导入自动预设；可改绑美/港节点） | 国区/日常账单直连即可；美区风控敏感账号可改绑固定代理节点 |
 | 7 | `Stream JP` | `JP` 节点 / 链 | **日本 (`JP`)** 原生/解锁节点（覆盖 Abema、Niconico、TVer、Radiko 及日本正版 DMM / FANZA / DLsite） |
 | 8 | `NSFW` | `HK` 节点 / 链 | **香港 (`HK`)** 大带宽节点（覆盖 Hanime1、MissAV、Jable、18comic、E-Hentai、Pornhub 主站及视频/漫画 CDN；避开封锁此类站点的日本/新加坡/韩国与强年龄验证的英美节点） |
 | 9 | `Stream` | `GlobalMedia` 节点 / 链 | **港 (`HK`) / 台 (`TW`) / 新 (`SG`)** 解锁节点（覆盖 YouTube、Netflix、Disney+、Spotify、TikTok、Apple TV+ 等通用流媒体） |
 | 10 | `Telegram` | `Telegram` 节点 / 链 | **香港 (`HK`) 或 日本 (`JP`)** 低延迟节点（已合并 Telegram 域名与官方 IP CIDR） |
 | 11 | `Apple Proxy` | `PROXY`（默认主代理） | 默认代理节点（覆盖 Apple News、iCloud Private Relay `mask*.icloud.com`、Apple Developer 等非直连服务） |
 | 12 | `Apple` | `DIRECT`（首次导入自动预设） | 直连（统一合并 Apple CDN / CN / Services，保留 `statici.icloud.com` 与软件更新直连） |
-| 13 | `Game Download` | `DIRECT`（或大带宽 IDC 节点） | 默认直连跑满本地宽带；冷门资源慢时临时切大带宽低倍率节点 |
+| 13 | `Game Download` | `DIRECT`（首次导入自动预设；可改绑大带宽节点） | 默认直连跑满本地宽带；冷门资源慢时临时切大带宽低倍率节点 |
 | 14 | `Download` | `Download` / 大带宽 IDC 节点 | **港 (`HK`) / 台 (`TW`) / 日 (`JP`) / 新 (`SG`)** 大带宽、低倍率 IDC 节点（软件更新、GitHub Releases、HuggingFace 大文件等） |
 | 15 | `CDN` | `CDN` / 大带宽 IDC 节点 | **港 (`HK`) / 台 (`TW`) / 日 (`JP`) / 新 (`SG`)** 大带宽、低倍率 IDC 节点（Cloudflare / CloudFront / Fastly / jsDelivr 等海外静态资源与对象存储；构建时已自动剔除上方专用集与国内 CDN 冲突项） |
 | 16 | `Google` | `Google` / `PROXY` | 默认代理或固定低延迟节点 |

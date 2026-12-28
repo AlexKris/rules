@@ -2,6 +2,7 @@
 # DESCRIPTION: Taiwan stream services routing overlay based on SukkaW Stream rules
 # COUNT: 33
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_tw.conf
+name = Stream TW
 
 2, 4gtv.tv
 2, kktv.me

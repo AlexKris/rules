@@ -3,6 +3,7 @@
 # COUNT: 308
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream.conf
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tiktok
+name = Stream
 
 2, iq.com
 2, kfs.io

@@ -3,6 +3,7 @@
 # COUNT: 866
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google
 # SKIPPED_REGEXP: 2
+name = Google
 
 2, android
 2, android.com

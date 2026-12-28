@@ -1,7 +1,10 @@
 # NAME: PayPal
 # DESCRIPTION: PayPal routing overlay based on v2fly domain-list-community
+# ROUTING: 1
 # COUNT: 245
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/paypal
+name = PayPal
+routing = 1
 
 2, account-paypal.info
 2, account-paypal.net
