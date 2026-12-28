@@ -1,13 +1,9 @@
 # NAME: Google
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Google services routing overlay based on v2fly google, including YouTube; keep Stream above Google
-# RULES: 852
-# SKIPPED: 2
-# SKIPPED-TYPES: REGEXP=2
-# SOURCES:
-# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google
+# COUNT: 851
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google
+# SKIPPED_REGEXP: 2
 
-name = Google
 2, android
 2, android.com
 2, androidify.com
@@ -109,9 +105,8 @@ name = Google
 2, golang.net
 2, golang.org
 2, deepmind.com
-2, gemma.ai
-2, ai.dev
 2, ai.studio
+2, gemma.ai
 2, g.ai
 2, googleplay.com
 2, xn--ngstr-lra8j.com

@@ -1,10 +1,7 @@
 # NAME: Apple Proxy
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Apple domains that must not take the unified Apple direct route
-# RULES: 18
-# SKIPPED: 0
+# COUNT: 18
 
-name = Apple Proxy
 2, news-assets.apple.com
 2, events-live.apple.com
 2, events-delivery.apple.com

@@ -1,17 +1,13 @@
 # NAME: Apple
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Apple direct routing overlay
-# RULES: 68
-# SKIPPED: 8
-# SKIPPED-TYPES: PROCESS-NAME=8
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/apple_cdn.conf
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cdn.conf
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cn.conf
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf
-
-name = Apple
+# ROUTING: 1
+# COUNT: 68
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/apple_cdn.conf
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cdn.conf
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cn.conf
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf
 routing = 1
+
 2, s.mzstatic.com
 2, a1.mzstatic.com
 2, a2.mzstatic.com

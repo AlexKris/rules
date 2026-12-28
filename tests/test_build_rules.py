@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import sys
 import unittest
 from pathlib import Path
@@ -95,41 +96,77 @@ class SKKMarkerDetectionTests(unittest.TestCase):
         self.assertEqual([domain], [rule.value for rule in loaded["other"]])
 
 
-class RankedSourceTests(unittest.TestCase):
-    def test_keeps_only_ranked_sites_listed_by_the_source(self) -> None:
+class OwnSiteAndFirstPartyParserTests(unittest.TestCase):
+    def test_keep_own_site_preserves_multi_label_public_suffixes_and_drops_foreign_subdomains(self) -> None:
         config = {
             "source_marker_domains": [],
             "sources": {
-                "direct": {
-                    "kind": "domainset",
-                    "urls": ["https://example.com/direct.txt"],
-                    "keep_ranked": {"urls": ["https://example.com/top-1m.csv"]},
+                "china": {
+                    "kind": "dnsmasq",
+                    "urls": ["https://example.com/accelerated-domains.china.conf"],
+                    "keep_own_site": True,
                 }
             },
         }
-        lines = {
-            "direct": ["popular.com", ".cdn.popular.com", "obscure.com", "cn-node.apple.com"],
-            "direct.keep_ranked": ["1,apple.com", "2,popular.com\r", "3,unlisted.com"],
-        }
-
-        with patch.object(
-            build_rules,
-            "read_configured_lines",
-            side_effect=lambda source_id, _: lines[source_id],
-        ):
+        lines = [
+            "server=/tencentmeeting.com/114.114.114.114",
+            "server=/api.tencentmeeting.com/114.114.114.114",
+            "server=/bank.com.hk/114.114.114.114",
+            "server=/portal.bank.com.hk/114.114.114.114",
+            "server=/dsat.gov.mo/114.114.114.114",
+            "server=/cn.bing.com/114.114.114.114",
+            "server=/dl.google.com/114.114.114.114",
+        ]
+        with patch.object(build_rules, "read_configured_lines", return_value=lines):
             loaded, skipped = build_rules.load_source_rules(config)
 
-        self.assertEqual(["popular.com", "cdn.popular.com"], [rule.value for rule in loaded["direct"]])
-        self.assertEqual(2, skipped["direct"]["UNRANKED"])
+        self.assertEqual(
+            [
+                "tencentmeeting.com",
+                "api.tencentmeeting.com",
+                "bank.com.hk",
+                "portal.bank.com.hk",
+                "dsat.gov.mo",
+            ],
+            [rule.value for rule in loaded["china"]],
+        )
+        self.assertEqual(2, skipped["china"]["FOREIGN_SUBDOMAIN"])
+
+    def test_gfwlist_base64_decoder_respects_whitelist_exceptions(self) -> None:
+        raw_autoproxy = "\n".join([
+            "[AutoProxy 0.2.9]",
+            "! comment",
+            "||blocked.example.com",
+            "|https://sub.blocked.org/path?x=1",
+            "*.wild.net",
+            "@@||allowed.example.com",
+            "||allowed.example.com",
+            "1.2.3.4",
+            "/^https?:\\/\\/regex\\.only/",
+        ])
+        encoded = base64.b64encode(raw_autoproxy.encode("utf-8")).decode("ascii")
+        rules, skipped = build_rules.parse_gfwlist_lines([encoded[:20], encoded[20:]])
+
+        self.assertEqual(
+            [
+                ("DOMAIN-SUFFIX", "blocked.example.com"),
+                ("DOMAIN-SUFFIX", "sub.blocked.org"),
+                ("DOMAIN-SUFFIX", "wild.net"),
+            ],
+            [rule.key for rule in rules],
+        )
+        self.assertEqual(1, skipped["IP"])
+        self.assertEqual(1, skipped["REGEXP"])
 
 
-class ListedRuleFilterTests(unittest.TestCase):
-    def test_drops_listed_domains_and_their_subdomains_but_keeps_parents(self) -> None:
+class ListedAndExcludedRuleFilterTests(unittest.TestCase):
+    def test_drops_listed_domains_wildcards_and_subdomains_but_keeps_parents(self) -> None:
         rules = [
             build_rules.Rule("DOMAIN-SUFFIX", "cn"),
             build_rules.Rule("DOMAIN-SUFFIX", "mi.com"),
             build_rules.Rule("DOMAIN-SUFFIX", "broker.com"),
             build_rules.Rule("DOMAIN", "api.broker.com"),
+            build_rules.Rule("DOMAIN-WILDCARD", "cdn-?.broker.com"),
             build_rules.Rule("DOMAIN-KEYWORD", "broker"),
         ]
         listed = [
@@ -142,6 +179,25 @@ class ListedRuleFilterTests(unittest.TestCase):
 
         self.assertEqual(
             [("DOMAIN-SUFFIX", "cn"), ("DOMAIN-SUFFIX", "mi.com"), ("DOMAIN-KEYWORD", "broker")],
+            [rule.key for rule in kept],
+        )
+
+    def test_exclude_blocks_subdomains_by_default_and_supports_typed_exact_excludes(self) -> None:
+        rules = [
+            build_rules.Rule("DOMAIN-SUFFIX", "hf.co"),
+            build_rules.Rule("DOMAIN", "cdn.hf.co"),
+            build_rules.Rule("DOMAIN-SUFFIX", "foo.in.th"),
+            build_rules.Rule("DOMAIN-WILDCARD", "qhimgs?.com"),
+            build_rules.Rule("DOMAIN-SUFFIX", "qhimgs7.com"),
+            build_rules.Rule("DOMAIN", "exact.only.org"),
+            build_rules.Rule("DOMAIN", "sub.exact.only.org"),
+        ]
+        kept = build_rules.drop_excluded_rules(
+            rules,
+            ["hf.co", "in.th", "DOMAIN-WILDCARD,qhimgs?.com", "DOMAIN,exact.only.org"],
+        )
+        self.assertEqual(
+            [("DOMAIN-SUFFIX", "qhimgs7.com"), ("DOMAIN", "sub.exact.only.org")],
             [rule.key for rule in kept],
         )
 
@@ -166,6 +222,34 @@ class ListedRuleFilterTests(unittest.TestCase):
         self.assertEqual([("DOMAIN-SUFFIX", "cdn.hf.co")], [rule.key for rule in rules])
 
 
+class IpAndModuleHelperTests(unittest.TestCase):
+    def test_collapse_ip_rules_merges_adjacent_cidrs_and_guards_china_ip(self) -> None:
+        rules = [
+            build_rules.Rule("IP-CIDR", "91.108.8.0/22"),
+            build_rules.Rule("IP-CIDR", "91.108.12.0/22"),
+            build_rules.Rule("IP-CIDR6", "2001:b28:f23c::/48"),
+            build_rules.Rule("IP-CIDR6", "2001:b28:f23d::/48"),
+        ]
+        self.assertEqual(
+            [("IP-CIDR", "91.108.8.0/21"), ("IP-CIDR6", "2001:b28:f23c::/47")],
+            [rule.key for rule in build_rules.collapse_ip_rules(rules)],
+        )
+        with self.assertRaises(ValueError):
+            build_rules.validate_china_ip_disjoint([build_rules.Rule("IP-CIDR", "104.16.1.0/24")])
+
+    def test_surge_always_real_ip_patterns_expand_domain_suffixes(self) -> None:
+        rules = [
+            build_rules.Rule("DOMAIN", "captive.apple.com"),
+            build_rules.Rule("DOMAIN-SUFFIX", "3gppnetwork.org"),
+            build_rules.Rule("DOMAIN-WILDCARD", "xbox.*.microsoft.com"),
+            build_rules.Rule("DOMAIN-REGEX", r"^stun\."),
+        ]
+        self.assertEqual(
+            ["captive.apple.com", "3gppnetwork.org", "*.3gppnetwork.org", "xbox.*.microsoft.com", "stun.*"],
+            build_rules.surge_always_real_ip_patterns(rules),
+        )
+
+
 class MihomoWildcardTests(unittest.TestCase):
     def test_partial_label_wildcards_move_from_domain_mrs_to_classical_regex(self) -> None:
         rules = [
@@ -184,6 +268,72 @@ class MihomoWildcardTests(unittest.TestCase):
             ["DOMAIN-KEYWORD,keyword", "DOMAIN-REGEX,^download.*\\.mediafire\\.com$"],
             build_rules.mihomo_classical_lines(rules),
         )
+
+
+class DirectProcessDecouplingTests(unittest.TestCase):
+    def test_direct_is_pure_domain_and_direct_process_compiles_for_all_desktop_clients(self) -> None:
+        import json
+        import re
+        import subprocess
+        import tempfile
+
+        for rel in ("plain/non-ip/direct.txt", "surge/non-ip/direct.conf", "loon/non-ip/direct.list"):
+            lines = (ROOT / rel).read_text(encoding="utf-8").splitlines()
+            self.assertFalse(
+                any(line.startswith(("PROCESS-NAME,", "PROCESS-PATH-REGEX,", "USER-AGENT,")) for line in lines),
+                f"{rel} still contains process/client rules",
+            )
+
+        for plain_file in (ROOT / "plain").rglob("*.txt"):
+            if plain_file.name == "direct-process.txt":
+                continue
+            self.assertFalse(
+                any(line.startswith(("PROCESS-NAME,", "PROCESS-PATH-REGEX,")) for line in plain_file.read_text(encoding="utf-8").splitlines()),
+                f"{plain_file.relative_to(ROOT)} unexpectedly leaked process rules",
+            )
+        for cl_file in (ROOT / "mihomo/classical").glob("*.list"):
+            if cl_file.name == "direct-process.list":
+                continue
+            self.assertFalse(
+                any(line.startswith(("PROCESS-NAME,", "PROCESS-PATH-REGEX,")) for line in cl_file.read_text(encoding="utf-8").splitlines()),
+                f"{cl_file.relative_to(ROOT)} unexpectedly leaked process rules",
+            )
+
+        self.assertFalse((ROOT / "mihomo/non-ip/direct-process.mrs").exists())
+        surge_proc = (ROOT / "surge/non-ip/direct-process.conf").read_text(encoding="utf-8").splitlines()
+        self.assertTrue(all(line.startswith("PROCESS-NAME,") and not line.lower().endswith(".exe") for line in surge_proc))
+        self.assertIn("PROCESS-NAME,qBittorrent", surge_proc)
+        self.assertIn("PROCESS-NAME,Stash", surge_proc)
+        self.assertIn("PROCESS-NAME,Nutstore", surge_proc)
+
+        mihomo_proc = (ROOT / "mihomo/classical/direct-process.list").read_text(encoding="utf-8").splitlines()
+        self.assertIn("PROCESS-NAME,qBittorrent", mihomo_proc)
+        self.assertEqual(1, sum(line.startswith("PROCESS-PATH-REGEX,") for line in mihomo_proc))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_json = Path(tmp) / "direct-process.json"
+            subprocess.run(
+                ["sing-box", "rule-set", "decompile", "-o", str(out_json), str(ROOT / "sing-box/non-ip/direct-process.srs")],
+                check=True,
+            )
+            decompiled = json.loads(out_json.read_text(encoding="utf-8"))
+        self.assertEqual(2, len(decompiled["rules"]))
+        self.assertIn("qBittorrent", decompiled["rules"][0]["process_name"])
+        regex_val = decompiled["rules"][1]["process_path_regex"]
+        pattern = re.compile(regex_val[0] if isinstance(regex_val, list) else regex_val)
+        for win_hit in (
+            r"C:\Program Files (x86)\Netease\UU\UUService.exe",
+            r"D:\qBittorrent\qBittorrent.exe",
+            r"C:\Program Files\Nutstore\NutstoreClient.exe",
+            "UU.EXE",
+        ):
+            self.assertIsNotNone(pattern.search(win_hit), win_hit)
+        for win_miss in (
+            r"C:\Users\uu\Chrome\chrome.exe",
+            r"C:\App\Telegram.exe",
+            r"C:\App\myuu.exe",
+        ):
+            self.assertIsNone(pattern.search(win_miss), win_miss)
 
 
 if __name__ == "__main__":

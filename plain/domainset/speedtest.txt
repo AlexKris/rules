@@ -1291,7 +1291,6 @@ DOMAIN,speedtest.oit.duke.edu
 DOMAIN,speedtest.okencore.com
 DOMAIN-SUFFIX,speedtest.ozarksgo.net
 DOMAIN,speedtest.p1.mhn.cloud
-DOMAIN,speedtest.paulannes.fr
 DOMAIN,speedtest.pemtelco.com
 DOMAIN,speedtest.pineland.net
 DOMAIN,speedtest.pingless.com
@@ -1602,7 +1601,6 @@ DOMAIN,speedtest2.digimobil.es
 DOMAIN,speedtest2.il.mycci.net
 DOMAIN,speedtest2.openfiber.it
 DOMAIN,speedtest2.pa.mycci.net
-DOMAIN,speedtest2.poohslab.xyz
 DOMAIN,speedtest3nl.quickqc.nl
 DOMAIN,speedtest4.digimobil.es
 DOMAIN,speedtest5.fybercom.net
@@ -3182,7 +3180,6 @@ DOMAIN,speedtest.isplinkdigital.com.br
 DOMAIN,speedtest.japanettelecom.com.br
 DOMAIN,speedtest.joshicommunication.in
 DOMAIN,speedtest.kc2.everfastfiber.com
-DOMAIN,speedtest.makscommunications.in
 DOMAIN,speedtest.peariverbroadband.com
 DOMAIN,speedtest.pinguimtelecom.net.br
 DOMAIN,speedtest.saidnettelecom.com.br

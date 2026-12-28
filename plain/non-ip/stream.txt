@@ -54,7 +54,6 @@ DOMAIN-SUFFIX,bbci.co.uk
 DOMAIN-SUFFIX,dazndn.com
 DOMAIN-SUFFIX,deezer.com
 DOMAIN-SUFFIX,dssott.com
-DOMAIN-SUFFIX,fanfox.net
 DOMAIN-SUFFIX,foxdcg.com
 DOMAIN-SUFFIX,happyon.jp
 DOMAIN-SUFFIX,hbomax.com
@@ -88,8 +87,6 @@ DOMAIN-SUFFIX,nflximg.com
 DOMAIN-SUFFIX,nflximg.net
 DOMAIN-SUFFIX,overcast.fm
 DOMAIN-SUFFIX,pandora.com
-DOMAIN-SUFFIX,phprcdn.com
-DOMAIN-SUFFIX,pornhub.com
 DOMAIN-SUFFIX,spotify.com
 DOMAIN-SUFFIX,tiktokv.com
 DOMAIN-SUFFIX,tiktokw.com
@@ -189,7 +186,6 @@ DOMAIN-SUFFIX,tvlicensing.co.uk
 DOMAIN-SUFFIX,youtubegaming.com
 DOMAIN,hamifans.emome.net
 DOMAIN-SUFFIX,intl-rcd.iqiyi.com
-DOMAIN-SUFFIX,pornhubpremium.com
 DOMAIN-SUFFIX,psg.cdn.hgc.com.hk
 DOMAIN-SUFFIX,spotifynewsroom.jp
 DOMAIN,ana.video.friday.tw

@@ -1,14 +1,10 @@
 # NAME: LAN
-# GENERATED-FOR: Anywhere Routing Rule Set
-# DESCRIPTION: LAN routing overlay based on SukkaW LAN domain and IP rules
-# RULES: 60
-# SKIPPED: 0
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/lan.conf
-
-name = LAN
+# DESCRIPTION: LAN routing overlay based on LAN domain and RFC private IP rules
+# ROUTING: 1
+# COUNT: 60
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf
 routing = 1
+
 2, lan
 2, home
 2, local

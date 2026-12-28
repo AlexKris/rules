@@ -7,13 +7,54 @@
     "this_rule_set_is_made_by_sukkaw.skk.moe",
     "7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe"
   ],
-  "sing_box_mirrors": {
-    "geosite/geosite-private.srs": {
-      "path": ".upstream/sing-geosite/geosite-private.srs",
-      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-private.srs"
-    }
-  },
   "sources": {
+    "gfwlist": {
+      "kind": "gfwlist",
+      "paths": [
+        ".upstream/gfwlist/gfwlist.txt"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
+      ]
+    },
+    "v2fly-not-cn": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "geolocation-!cn",
+        "category-cryptocurrency"
+      ],
+      "collect_attr": "!cn",
+      "exclude_attrs": [
+        "cn"
+      ]
+    },
+    "v2fly-cn-tagged": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [],
+      "collect_attr": "cn",
+      "exclude_attrs": [
+        "!cn",
+        "ads"
+      ]
+    },
+    "dnsmasq-china": {
+      "kind": "dnsmasq",
+      "paths": [
+        ".upstream/dnsmasq-china-list/accelerated-domains.china.conf"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
+      ],
+      "keep_own_site": true,
+      "exclude_listed_by": [
+        "v2fly-not-cn",
+        "gfwlist"
+      ]
+    },
     "apple-cdn-domainset": {
       "kind": "domainset",
       "paths": [
@@ -59,6 +100,24 @@
         "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/speedtest.conf"
       ]
     },
+    "cdn-domainset": {
+      "kind": "domainset",
+      "paths": [
+        ".upstream/skk/List/domainset/cdn.conf"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/cdn.conf"
+      ]
+    },
+    "cdn-non-ip": {
+      "kind": "non-ip",
+      "paths": [
+        ".upstream/skk/List/non_ip/cdn.conf"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf"
+      ]
+    },
     "download-domainset": {
       "kind": "domainset",
       "paths": [
@@ -66,15 +125,6 @@
       ],
       "urls": [
         "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/download.conf"
-      ]
-    },
-    "game-download-domainset": {
-      "kind": "domainset",
-      "paths": [
-        ".upstream/skk/List/domainset/game-download.conf"
-      ],
-      "urls": [
-        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/game-download.conf"
       ]
     },
     "download-non-ip": {
@@ -86,6 +136,15 @@
         "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/download.conf"
       ]
     },
+    "game-download-domainset": {
+      "kind": "domainset",
+      "paths": [
+        ".upstream/skk/List/domainset/game-download.conf"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/game-download.conf"
+      ]
+    },
     "domestic": {
       "kind": "non-ip",
       "paths": [
@@ -95,6 +154,15 @@
         "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic.conf"
       ]
     },
+    "domestic-cdn": {
+      "kind": "non-ip",
+      "paths": [
+        ".upstream/skk/List/non_ip/domestic_cdn.conf"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic_cdn.conf"
+      ]
+    },
     "direct": {
       "kind": "non-ip",
       "paths": [
@@ -102,6 +170,64 @@
       ],
       "urls": [
         "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/direct.conf"
+      ]
+    },
+    "direct-process": {
+      "kind": "inline",
+      "rules": [
+        "PROCESS-NAME,Stash",
+        "PROCESS-NAME,ClashX",
+        "PROCESS-NAME,clash",
+        "PROCESS-NAME,v2ray",
+        "PROCESS-NAME,xray",
+        "PROCESS-NAME,ss-local",
+        "PROCESS-NAME,trojan",
+        "PROCESS-NAME,trojan-go",
+        "PROCESS-NAME,privoxy",
+        "PROCESS-NAME,cloudflared",
+        "PROCESS-NAME,UUBooster",
+        "PROCESS-NAME,aria2c",
+        "PROCESS-NAME,fdm",
+        "PROCESS-NAME,Folx",
+        "PROCESS-NAME,NetTransport",
+        "PROCESS-NAME,Thunder",
+        "PROCESS-NAME,ThunderVIP",
+        "PROCESS-NAME,DownloadService",
+        "PROCESS-NAME,Transmission",
+        "PROCESS-NAME,transmission-daemon",
+        "PROCESS-NAME,transmission-qt",
+        "PROCESS-NAME,uTorrent",
+        "PROCESS-NAME,WebTorrent",
+        "PROCESS-NAME,WebTorrent Helper",
+        "PROCESS-NAME,qbittorrent",
+        "PROCESS-NAME,qBittorrent",
+        "PROCESS-NAME,qbittorrent-nox",
+        "PROCESS-NAME,BitComet",
+        "PROCESS-NAME,amuled",
+        "PROCESS-NAME,BaiduNetdisk_mac",
+        "PROCESS-NAME,LocalSend",
+        "PROCESS-NAME,Nutstore",
+        "PROCESS-NAME,tailscaled",
+        "PROCESS-NAME,parsecd",
+        "PROCESS-NAME,SunloginClient_Desktop",
+        "PROCESS-NAME,SunloginClient_Helper",
+        "PROCESS-NAME,Logi Options",
+        "PROCESS-NAME,Logi Options Daemon",
+        "PROCESS-NAME,iperf3-darwin",
+        "PROCESS-PATH-REGEX,(?i)(?:^|[\\\\/])(?:Netease[\\\\/]UU[\\\\/].+|v2ray|xray|clash|ss-local|trojan|trojan-go|privoxy|cloudflared|uu|uuservice|uu_terminal|uuwebsocketsvr|uu_game_client|uu_helper|uubooster|aria2c|fdm|nettransport|thunder|thundervip|downloadsdkserver|transmission|transmission-qt|transmission-daemon|utorrent|webtorrent|qbittorrent|qbittorrent-nox|bitcomet|bitcomet_x64|amule|baidunetdisk|localsend_app|nutstore|nutstoreclient|tailscaled|parsecd|sunloginclient)\\.exe$"
+      ]
+    },
+    "skk-global": {
+      "kind": "non-ip",
+      "paths": [
+        ".upstream/skk/List/non_ip/global.conf"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+      ],
+      "drop_rule_types": [
+        "DOMAIN-KEYWORD",
+        "USER-AGENT"
       ]
     },
     "lan": {
@@ -114,21 +240,54 @@
       ]
     },
     "lan-ip-cidr": {
-      "kind": "ip",
-      "paths": [
-        ".upstream/skk/List/ip/lan.conf"
-      ],
-      "urls": [
-        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/lan.conf"
+      "kind": "inline",
+      "rules": [
+        "IP-CIDR,0.0.0.0/8",
+        "IP-CIDR,10.0.0.0/8",
+        "IP-CIDR,100.64.0.0/10",
+        "IP-CIDR,127.0.0.0/8",
+        "IP-CIDR,169.254.0.0/16",
+        "IP-CIDR,172.16.0.0/12",
+        "IP-CIDR,192.168.0.0/16",
+        "IP-CIDR,224.0.0.0/4",
+        "IP-CIDR6,::1/128",
+        "IP-CIDR6,fc00::/7",
+        "IP-CIDR6,fe80::/10"
       ]
     },
     "china-ip-cidr": {
       "kind": "ip",
       "paths": [
-        ".upstream/skk/List/ip/china_ip.conf"
+        ".upstream/china-operator-ip/china.txt"
       ],
       "urls": [
-        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/china_ip.conf"
+        "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt"
+      ]
+    },
+    "telegram-ip-cidr": {
+      "kind": "ip",
+      "paths": [
+        ".upstream/telegram/cidr.txt"
+      ],
+      "urls": [
+        "https://core.telegram.org/resources/cidr.txt"
+      ]
+    },
+    "v2fly-private": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "private"
+      ],
+      "allow_regexp": true
+    },
+    "v2fly-private-domains": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "private"
       ]
     },
     "ai-v2fly": {
@@ -137,6 +296,41 @@
       "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
       "lists": [
         "category-ai-!cn"
+      ]
+    },
+    "crypto-v2fly": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "category-cryptocurrency"
+      ]
+    },
+    "nsfw-v2fly": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "category-porn"
+      ],
+      "exclude_attrs": [
+        "ads"
+      ]
+    },
+    "stream-jp-v2fly": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "dmm",
+        "dlsite",
+        "abema",
+        "niconico",
+        "tver",
+        "radiko"
+      ],
+      "exclude_attrs": [
+        "ads"
       ]
     },
     "google": {
@@ -153,32 +347,6 @@
       "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
       "lists": [
         "cn"
-      ]
-    },
-    "loyalsoldier-direct": {
-      "kind": "domainset",
-      "paths": [
-        ".upstream/loyalsoldier-surge-rules/direct.txt"
-      ],
-      "urls": [
-        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt"
-      ],
-      "keep_ranked": {
-        "paths": [
-          ".upstream/tranco/top-1m.csv"
-        ],
-        "urls": [
-          "https://tranco-list.eu/download/4672X/1000000"
-        ]
-      }
-    },
-    "loyalsoldier-gfw": {
-      "kind": "domainset",
-      "paths": [
-        ".upstream/loyalsoldier-surge-rules/gfw.txt"
-      ],
-      "urls": [
-        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/gfw.txt"
       ]
     },
     "stream": {
@@ -253,15 +421,6 @@
         "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/telegram.conf"
       ]
     },
-    "telegram-ip-cidr": {
-      "kind": "ip",
-      "paths": [
-        ".upstream/skk/List/ip/telegram.conf"
-      ],
-      "urls": [
-        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/telegram.conf"
-      ]
-    },
     "paypal": {
       "kind": "v2fly",
       "local_dir": ".upstream/v2fly/data",
@@ -286,6 +445,155 @@
       "urls": [
         "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/microsoft_cdn.conf"
       ]
+    },
+    "v2fly-dns-ali": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "alibaba"
+      ],
+      "exclude_attrs": [
+        "!cn",
+        "ads"
+      ]
+    },
+    "v2fly-dns-doh-pub": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "tencent",
+        "bilibili",
+        "xiaomi"
+      ],
+      "exclude_attrs": [
+        "!cn",
+        "ads"
+      ]
+    },
+    "v2fly-dns-bytedance": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "bytedance"
+      ],
+      "exclude_attrs": [
+        "!cn",
+        "ads"
+      ]
+    },
+    "v2fly-dns-baidu": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "baidu"
+      ],
+      "exclude_attrs": [
+        "!cn",
+        "ads"
+      ]
+    },
+    "v2fly-dns-qihoo360": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "qihoo360"
+      ],
+      "exclude_attrs": [
+        "!cn",
+        "ads"
+      ]
+    },
+    "realip": {
+      "kind": "inline",
+      "rules": [
+        "DOMAIN,dns.msftncsi.com",
+        "DOMAIN-SUFFIX,msftconnecttest.com",
+        "DOMAIN-SUFFIX,msftncsi.com",
+        "DOMAIN,captive.apple.com",
+        "DOMAIN,stun.l.google.com",
+        "DOMAIN,stun.syncthing.net",
+        "DOMAIN,lens.l.google.com",
+        "DOMAIN,na.b.g-tun.com",
+        "DOMAIN-REGEX,^stun\\.",
+        "DOMAIN-SUFFIX,srv.nintendo.net",
+        "DOMAIN-SUFFIX,cdn.nintendo.net",
+        "DOMAIN-SUFFIX,stun.playstation.net",
+        "DOMAIN-WILDCARD,xbox.*.microsoft.com",
+        "DOMAIN-SUFFIX,xboxlive.com",
+        "DOMAIN-SUFFIX,turn.twilio.com",
+        "DOMAIN-SUFFIX,stun.twilio.com",
+        "DOMAIN,lancache.steamcontent.com",
+        "DOMAIN-SUFFIX,steamserver.net",
+        "DOMAIN-SUFFIX,steampowered.com",
+        "DOMAIN-SUFFIX,ea.com",
+        "DOMAIN,eaassets-a.akamaihd.net",
+        "DOMAIN-SUFFIX,battle.net",
+        "DOMAIN-SUFFIX,battlenet.com",
+        "DOMAIN-SUFFIX,battlenet.com.cn",
+        "DOMAIN-SUFFIX,blizzard.com",
+        "DOMAIN-SUFFIX,blzstatic.cn",
+        "DOMAIN-SUFFIX,mihoyo.com",
+        "DOMAIN-SUFFIX,yuanshen.com",
+        "DOMAIN-SUFFIX,bh3.com",
+        "DOMAIN-SUFFIX,bhsr.com",
+        "DOMAIN-SUFFIX,juequling.com",
+        "DOMAIN-SUFFIX,hygxbgd.com",
+        "DOMAIN-SUFFIX,miyoushe.com",
+        "DOMAIN-SUFFIX,mhyurl.cn",
+        "DOMAIN-SUFFIX,hoyoverse.com",
+        "DOMAIN-SUFFIX,hoyolab.com",
+        "DOMAIN-SUFFIX,genshinimpact.com",
+        "DOMAIN-SUFFIX,honkaistarrail.com",
+        "DOMAIN-SUFFIX,honkaiimpact3.com",
+        "DOMAIN-SUFFIX,zenlesszonezero.com",
+        "DOMAIN-SUFFIX,kurogame.com",
+        "DOMAIN-SUFFIX,kurogames.com",
+        "DOMAIN-SUFFIX,kurobbs.com",
+        "DOMAIN-SUFFIX,aki-game.com",
+        "DOMAIN-SUFFIX,aki-game2.com",
+        "DOMAIN-SUFFIX,kurogames-global.com",
+        "DOMAIN-SUFFIX,kurogame.xyz",
+        "DOMAIN-SUFFIX,kurogame.net",
+        "DOMAIN-SUFFIX,kurogames.net",
+        "DOMAIN-SUFFIX,aki-game.net",
+        "DOMAIN-SUFFIX,aki-game2.net",
+        "DOMAIN-SUFFIX,wegame.com.cn",
+        "DOMAIN,game.163.com",
+        "DOMAIN-SUFFIX,uu.163.com",
+        "DOMAIN-SUFFIX,gcloudcs.com",
+        "DOMAIN-SUFFIX,gcloudsdk.com",
+        "DOMAIN-SUFFIX,oray.com",
+        "DOMAIN-SUFFIX,orayimg.com",
+        "DOMAIN-SUFFIX,3gppnetwork.org",
+        "DOMAIN,localhost.ptlogin2.qq.com",
+        "DOMAIN,localhost.sec.qq.com",
+        "DOMAIN-WILDCARD,localhost.*.weixin.qq.com",
+        "DOMAIN-SUFFIX,ntp.org.cn",
+        "DOMAIN-SUFFIX,pool.ntp.org",
+        "DOMAIN,time.apple.com",
+        "DOMAIN,time-ios.apple.com",
+        "DOMAIN,time1.cloud.tencent.com",
+        "DOMAIN-SUFFIX,miwifi.com",
+        "DOMAIN-SUFFIX,market.xiaomi.com",
+        "DOMAIN,router.asus.com",
+        "DOMAIN,asusrouter.com",
+        "DOMAIN,www.asusrouter.com",
+        "DOMAIN,routerlogin.com",
+        "DOMAIN,www.routerlogin.com",
+        "DOMAIN,tplogin.cn",
+        "DOMAIN-SUFFIX,tplinkwifi.net",
+        "DOMAIN-SUFFIX,linksys.com",
+        "DOMAIN-SUFFIX,linksyssmartwifi.com",
+        "DOMAIN,local.adguard.org",
+        "DOMAIN,injections.adguard.org",
+        "DOMAIN,127.0.0.1.sslip.io",
+        "DOMAIN,127.atlas.skk.moe"
+      ]
     }
   },
   "outputs": {
@@ -304,7 +612,7 @@
         "DOMAIN-SUFFIX,time.apple.com"
       ],
       "exclude_listed_by": [
-        "loyalsoldier-gfw"
+        "gfwlist"
       ],
       "targets": {
         "anywhere": "anywhere/apple.arrs"
@@ -340,148 +648,38 @@
     "direct-extra": {
       "name": "Direct Extra",
       "routing": 1,
-      "description": "Additional direct routing overlay",
+      "description": "Priority direct carve-outs and infrastructure overlay",
       "rules": [
-        "DOMAIN-SUFFIX,servicewechat.com",
-        "DOMAIN-SUFFIX,wxgateway.com",
-        "DOMAIN-SUFFIX,videocc.net",
         "DOMAIN,cache.video.iqiyi.com",
         "DOMAIN-SUFFIX,ocsp.digicert.com",
         "DOMAIN-SUFFIX,cacerts.digicert.com",
         "DOMAIN-SUFFIX,crl3.digicert.com",
-        "DOMAIN-SUFFIX,kurogame.com",
-        "DOMAIN-SUFFIX,kurogames.com",
-        "DOMAIN-SUFFIX,kurobbs.com",
-        "DOMAIN-SUFFIX,aki-game.com",
-        "DOMAIN-SUFFIX,aki-game2.com",
-        "DOMAIN-SUFFIX,kurogames-global.com",
-        "DOMAIN-SUFFIX,kurogame.xyz",
-        "DOMAIN-SUFFIX,citic",
-        "DOMAIN-SUFFIX,citic.com",
-        "DOMAIN-SUFFIX,citic-wealth.com",
-        "DOMAIN-SUFFIX,citicaibank.com",
-        "DOMAIN-SUFFIX,citicbank.com",
-        "DOMAIN-SUFFIX,citicbank.net",
         "DOMAIN-SUFFIX,citicbank.org",
         "DOMAIN-SUFFIX,citicbankuser.com",
-        "DOMAIN-SUFFIX,citiccard.com",
-        "DOMAIN-SUFFIX,citicleasing.com",
-        "DOMAIN-SUFFIX,ecitic.com",
-        "DOMAIN-SUFFIX,ecitic.net",
-        "DOMAIN-SUFFIX,cncbinternational.com",
         "DOMAIN-SUFFIX,cncbic.com",
-        "DOMAIN-SUFFIX,cncbpc.com",
-        "DOMAIN-SUFFIX,chinaamc.com",
-        "DOMAIN-SUFFIX,clsa.com",
-        "DOMAIN-SUFFIX,citics.com",
         "DOMAIN-SUFFIX,citicsam.com",
-        "DOMAIN-SUFFIX,citicsf.com",
-        "DOMAIN-SUFFIX,citicsinfo.com",
-        "DOMAIN-SUFFIX,goldstone-investment.com",
-        "DOMAIN-SUFFIX,citiccapital.com",
-        "DOMAIN-SUFFIX,citiciam.com",
-        "DOMAIN-SUFFIX,citicifh.com",
-        "DOMAIN-SUFFIX,eciticcfc.com",
-        "DOMAIN-SUFFIX,abcchina.com",
         "DOMAIN,speedtest.bmcc.com.cn",
         "DOMAIN,ookla.speedtest.cnix.cn",
         "DOMAIN,cesu-hz.zjtelecom.com.cn",
         "DOMAIN,cesu-nb.zjtelecom.com.cn",
         "DOMAIN,speedtest-net.xjtlu.edu.cn",
         "DOMAIN,speedtest.dukekunshan.edu.cn",
+        "DOMAIN,csfw.fj.chinamobile.com",
+        "DOMAIN,cuscspeed.169ol.com",
+        "DOMAIN-SUFFIX,speedtest.jsinfo.net",
+        "DOMAIN,speedtest1.sc.chinamobile.com",
         "DOMAIN,cn.download.nvidia.com",
         "DOMAIN-SUFFIX,idms-apple.com.akadns.net",
         "DOMAIN,mirrors.aliyun.com",
         "DOMAIN,dl.wechat.com",
         "DOMAIN,bn.d.miui.com",
         "DOMAIN,cdnorg.d.miui.com",
-        "DOMAIN,csfw.fj.chinamobile.com",
-        "DOMAIN,cuscspeed.169ol.com",
-        "DOMAIN-SUFFIX,speedtest.jsinfo.net",
-        "DOMAIN,speedtest1.sc.chinamobile.com",
-        "DOMAIN-SUFFIX,qipiao.net",
-        "DOMAIN-SUFFIX,zhongpiaoyule.com",
-        "DOMAIN-SUFFIX,lzgame.top",
-        "DOMAIN-SUFFIX,hygxbgd.com",
+        "DOMAIN-SUFFIX,3gppnetwork.org",
         "DOMAIN-SUFFIX,msftconnecttest.com",
         "DOMAIN-SUFFIX,msftncsi.com"
       ],
       "targets": {
         "anywhere": "anywhere/direct-extra.arrs"
-      }
-    },
-    "game-download": {
-      "name": "Game Download",
-      "description": "Game download CDN overlay based on SukkaW game-download rules",
-      "sources": [
-        "game-download-domainset"
-      ],
-      "targets": {
-        "anywhere": "anywhere/game-download.arrs"
-      }
-    },
-    "lan": {
-      "name": "LAN",
-      "routing": 1,
-      "description": "LAN routing overlay based on SukkaW LAN domain and IP rules",
-      "sources": [
-        "lan",
-        "lan-ip-cidr"
-      ],
-      "targets": {
-        "anywhere": "anywhere/lan.arrs"
-      }
-    },
-    "lan-ip": {
-      "name": "LAN IP",
-      "routing": 1,
-      "description": "LAN IP CIDR routing overlay based on SukkaW LAN IP rules",
-      "sources": [
-        "lan-ip-cidr"
-      ],
-      "targets": {
-        "anywhere": "anywhere/lan-ip.arrs"
-      }
-    },
-    "china-ip": {
-      "name": "China IP",
-      "routing": 1,
-      "description": "China IP CIDR routing overlay based on SukkaW China IP rules",
-      "sources": [
-        "china-ip-cidr"
-      ],
-      "targets": {
-        "anywhere": "anywhere/china-ip.arrs"
-      }
-    },
-    "google": {
-      "name": "Google",
-      "description": "Google services routing overlay based on v2fly google, including YouTube; keep Stream above Google",
-      "sources": [
-        "google"
-      ],
-      "targets": {
-        "anywhere": "anywhere/google.arrs"
-      }
-    },
-    "cn-domain": {
-      "name": "CN Domain",
-      "routing": 1,
-      "description": "China domain direct fallback based on v2fly cn, the Tranco-ranked Loyalsoldier direct list, and SukkaW Domestic rules",
-      "sources": [
-        "cn-domain",
-        "loyalsoldier-direct",
-        "domestic"
-      ],
-      "exclude": [
-        "analytics.tiktok.com",
-        "in.th"
-      ],
-      "exclude_listed_by": [
-        "loyalsoldier-gfw"
-      ],
-      "targets": {
-        "anywhere": "anywhere/cn-domain.arrs"
       }
     },
     "ai": {
@@ -501,7 +699,7 @@
         "DOMAIN,anthropic.com.cdn.cloudflare.net",
         "DOMAIN,anthropic.auth0.com",
         "DOMAIN,anthropic-com.ghost.io",
-        "DOMAIN-KEYWORD,chatgpt-async-webps-prod",
+        "DOMAIN-SUFFIX,webpubsub.azure.com",
         "DOMAIN-SUFFIX,ai.com",
         "DOMAIN-SUFFIX,g.ai",
         "DOMAIN,antigravity.google.com",
@@ -533,28 +731,58 @@
         "anywhere": "anywhere/ai.arrs"
       }
     },
-    "download": {
-      "name": "Download",
-      "description": "Download and large file hosting overlay based on SukkaW Download rules",
+    "crypto": {
+      "name": "Crypto",
+      "description": "Cryptocurrency exchanges and Web3 services based on v2fly category-cryptocurrency",
       "sources": [
-        "download-domainset"
-      ],
-      "exclude_listed_by": [
-        "ai"
+        "crypto-v2fly"
       ],
       "targets": {
-        "anywhere": "anywhere/download.arrs"
+        "anywhere": "anywhere/crypto.arrs"
       }
     },
-    "telegram": {
-      "name": "Telegram",
-      "description": "Telegram routing overlay based on SukkaW Telegram domain and IP rules",
+    "paypal": {
+      "name": "PayPal",
+      "description": "PayPal routing overlay based on v2fly domain-list-community",
       "sources": [
-        "telegram",
-        "telegram-ip-cidr"
+        "paypal"
       ],
       "targets": {
-        "anywhere": "anywhere/telegram.arrs"
+        "anywhere": "anywhere/paypal.arrs"
+      }
+    },
+    "stream-jp": {
+      "name": "Stream JP",
+      "description": "Japan region-locked stream and digital content services (SKK Stream JP + v2fly DMM/DLsite/Abema/Niconico/TVer/Radiko)",
+      "sources": [
+        "stream-jp",
+        "stream-jp-v2fly"
+      ],
+      "targets": {
+        "anywhere": "anywhere/stream-jp.arrs"
+      }
+    },
+    "nsfw": {
+      "name": "NSFW",
+      "description": "Adult streaming and manga services (excluding Japan-only DMM/DLsite) routed to HK",
+      "sources": [
+        "nsfw-v2fly"
+      ],
+      "add": [
+        "DOMAIN-SUFFIX,hanime-cdn.com",
+        "DOMAIN-SUFFIX,1hanime.com",
+        "DOMAIN-SUFFIX,missav123.to",
+        "DOMAIN-SUFFIX,jmcomic-zzz.one",
+        "DOMAIN-SUFFIX,99avcdn.com",
+        "DOMAIN-SUFFIX,99avcdn.net",
+        "DOMAIN-SUFFIX,99avcdn.org",
+        "DOMAIN-SUFFIX,18girlssex.com"
+      ],
+      "exclude_listed_by": [
+        "stream-jp"
+      ],
+      "targets": {
+        "anywhere": "anywhere/nsfw.arrs"
       }
     },
     "stream": {
@@ -569,6 +797,9 @@
         "DOMAIN,hls-svod.itunes.apple.com",
         "DOMAIN-SUFFIX,ytimg.com",
         "DOMAIN-SUFFIX,youtu.be"
+      ],
+      "exclude_listed_by": [
+        "nsfw"
       ],
       "targets": {
         "anywhere": "anywhere/stream.arrs"
@@ -592,16 +823,6 @@
       ],
       "targets": {
         "anywhere": "anywhere/stream-tw.arrs"
-      }
-    },
-    "stream-jp": {
-      "name": "Stream JP",
-      "description": "Japan stream services routing overlay based on SukkaW Stream rules",
-      "sources": [
-        "stream-jp"
-      ],
-      "targets": {
-        "anywhere": "anywhere/stream-jp.arrs"
       }
     },
     "stream-us": {
@@ -634,54 +855,415 @@
         "anywhere": "anywhere/stream-eu.arrs"
       }
     },
+    "telegram": {
+      "name": "Telegram",
+      "description": "Telegram routing overlay based on SukkaW Telegram domain and official IP rules",
+      "sources": [
+        "telegram",
+        "telegram-ip-cidr"
+      ],
+      "add": [
+        "IP-CIDR,95.161.64.0/20",
+        "IP-CIDR,194.221.250.50/32"
+      ],
+      "targets": {
+        "anywhere": "anywhere/telegram.arrs"
+      }
+    },
     "telegram-ip": {
       "name": "Telegram IP",
-      "description": "Telegram IP CIDR routing overlay based on SukkaW Telegram rules",
+      "description": "Telegram official IP CIDR routing overlay",
       "sources": [
         "telegram-ip-cidr"
+      ],
+      "add": [
+        "IP-CIDR,95.161.64.0/20",
+        "IP-CIDR,194.221.250.50/32"
       ],
       "targets": {
         "anywhere": "anywhere/telegram-ip.arrs"
       }
     },
-    "paypal": {
-      "name": "PayPal",
-      "description": "PayPal routing overlay based on v2fly domain-list-community",
+    "game-download": {
+      "name": "Game Download",
+      "description": "Game download CDN overlay based on SukkaW game-download rules",
       "sources": [
-        "paypal"
+        "game-download-domainset"
       ],
       "targets": {
-        "anywhere": "anywhere/paypal.arrs"
+        "anywhere": "anywhere/game-download.arrs"
+      }
+    },
+    "download": {
+      "name": "Download",
+      "description": "Download and large file hosting overlay based on SukkaW Download rules",
+      "sources": [
+        "download-domainset"
+      ],
+      "exclude_listed_by": [
+        "ai"
+      ],
+      "targets": {
+        "anywhere": "anywhere/download.arrs"
+      }
+    },
+    "cdn": {
+      "name": "CDN",
+      "description": "Static asset and object storage CDN overlay for high-bandwidth IDC routing",
+      "sources": [
+        "cdn-domainset",
+        "cdn-non-ip"
+      ],
+      "exclude": [
+        "cn",
+        "time.apple.com",
+        "DOMAIN,time.akamai.com",
+        "ocsp.digicert.com",
+        "cacerts.digicert.com",
+        "crl3.digicert.com",
+        "pool.ntp.org",
+        "cdnstatic.tencentcs.com",
+        "els-cdn.com",
+        "sciencedirectassets.com",
+        "ustclug.org",
+        "flomoapp.com",
+        "b3log.org",
+        "pingcap.com",
+        "bblcdn.com",
+        "bblmw.com",
+        "appmifile.com",
+        "cdn2020.com",
+        "teo-rum.com",
+        "cloudcachetci.com",
+        "sunofbeaches.com",
+        "staticswin.com",
+        "ibruce.info",
+        "ioiox.com",
+        "ioiox.net",
+        "xjh.me",
+        "ltyears.com",
+        "quickcep.com",
+        "18girlssex.com",
+        "DOMAIN-KEYWORD,-assets.dmm.co.jp",
+        "DOMAIN-KEYWORD,-assets.worldsex.com",
+        "DOMAIN-KEYWORD,-cdn.eporner.com",
+        "DOMAIN-KEYWORD,-thumbs.pornhost.com",
+        "DOMAIN-KEYWORD,-thumbs.worldsex.com",
+        "DOMAIN-KEYWORD,99avcdn",
+        "DOMAIN-KEYWORD,cdn.adultempire.com",
+        "DOMAIN-WILDCARD,video-thumbnail2.fc2.com",
+        "DOMAIN-WILDCARD,video?-thumbnail?.fc2.com",
+        "DOMAIN-WILDCARD,vip-videoprem*-thumbnail?.fc2.com"
+      ],
+      "exclude_listed_by": [
+        "direct-extra",
+        "domestic",
+        "domestic-cdn",
+        "ai",
+        "crypto",
+        "paypal",
+        "stream-jp",
+        "nsfw",
+        "stream",
+        "telegram",
+        "apple-proxy",
+        "apple",
+        "game-download",
+        "download"
+      ],
+      "targets": {
+        "anywhere": "anywhere/cdn.arrs"
+      }
+    },
+    "google": {
+      "name": "Google",
+      "description": "Google services routing overlay based on v2fly google, including YouTube; keep Stream above Google",
+      "sources": [
+        "google"
+      ],
+      "targets": {
+        "anywhere": "anywhere/google.arrs"
+      }
+    },
+    "lan": {
+      "name": "LAN",
+      "routing": 1,
+      "description": "LAN routing overlay based on LAN domain and RFC private IP rules",
+      "sources": [
+        "lan",
+        "lan-ip-cidr"
+      ],
+      "targets": {
+        "anywhere": "anywhere/lan.arrs"
+      }
+    },
+    "lan-ip": {
+      "name": "LAN IP",
+      "routing": 1,
+      "description": "RFC private and special-use IP CIDR routing overlay",
+      "sources": [
+        "lan-ip-cidr"
+      ],
+      "targets": {
+        "anywhere": "anywhere/lan-ip.arrs"
+      }
+    },
+    "china-ip": {
+      "name": "China IP",
+      "routing": 1,
+      "description": "Mainland China operator IPv4 CIDR routing overlay",
+      "sources": [
+        "china-ip-cidr"
+      ],
+      "targets": {
+        "anywhere": "anywhere/china-ip.arrs"
+      }
+    },
+    "cn-domain": {
+      "name": "CN Domain",
+      "routing": 1,
+      "description": "Semantic mainland China domain direct set based on v2fly cn, cleaned dnsmasq-china-list, and SukkaW Domestic rules",
+      "sources": [
+        "cn-domain",
+        "v2fly-cn-tagged",
+        "dnsmasq-china",
+        "domestic",
+        "domestic-cdn"
+      ],
+      "add": [
+        "DOMAIN-SUFFIX,qhimgs7.com",
+        "DOMAIN-SUFFIX,qhimgs8.com",
+        "DOMAIN-SUFFIX,qhimgs9.com"
+      ],
+      "exclude": [
+        "DOMAIN-WILDCARD,qhimgs?.com",
+        "analytics.tiktok.com",
+        "in.th",
+        "wechat.com",
+        "myhuaweicloud.com",
+        "cdn20.com",
+        "kurogames-global.com",
+        "qiao-cn.com",
+        "htx.cc",
+        "huobi.io",
+        "okex.vip",
+        "akamai.com",
+        "ubnt.com",
+        "mediatek.com",
+        "coinall.ltd",
+        "lazcdn.com",
+        "slatic.net",
+        "moegirl.tw",
+        "edgeone.app",
+        "fanmingming.com",
+        "gitmirror.com"
+      ],
+      "exclude_listed_by": [
+        "gfwlist",
+        "crypto",
+        "nsfw",
+        "apple-proxy",
+        "apple",
+        "google"
+      ],
+      "targets": {
+        "anywhere": "anywhere/cn-domain.arrs"
+      }
+    },
+    "global": {
+      "name": "Global",
+      "description": "Overseas services and blocked domains overlay mutually exclusive with CN direct rules",
+      "sources": [
+        "skk-global",
+        "v2fly-not-cn",
+        "gfwlist"
+      ],
+      "add": [
+        "DOMAIN-SUFFIX,wechat.com",
+        "DOMAIN-SUFFIX,myhuaweicloud.com",
+        "DOMAIN-SUFFIX,cdn20.com",
+        "DOMAIN-SUFFIX,kurogames-global.com",
+        "DOMAIN-SUFFIX,pikpak.me",
+        "DOMAIN-SUFFIX,pikpakdrive.com",
+        "DOMAIN-SUFFIX,moegirl.tw",
+        "DOMAIN-SUFFIX,lazcdn.com",
+        "DOMAIN-SUFFIX,slatic.net",
+        "DOMAIN-SUFFIX,akamai.com",
+        "DOMAIN-SUFFIX,ubnt.com",
+        "DOMAIN-SUFFIX,browserleaks.com",
+        "DOMAIN-SUFFIX,browserleaks.org",
+        "DOMAIN-SUFFIX,ipleak.net"
+      ],
+      "exclude_listed_by": [
+        "direct-extra",
+        "apple",
+        "cn-domain"
+      ],
+      "targets": {
+        "anywhere": "anywhere/global.arrs"
       }
     }
   },
   "artifacts": {
     "domainset": {
+      "ai": {
+        "source": "ai",
+        "clients": [
+          "surge"
+        ]
+      },
+      "cn-domain": {
+        "source": "cn-domain",
+        "clients": [
+          "surge"
+        ]
+      },
+      "global": {
+        "source": "global",
+        "clients": [
+          "surge"
+        ]
+      },
+      "cdn": {
+        "sources": [
+          "cdn-domainset"
+        ],
+        "exclude": [
+          "cn",
+          "time.apple.com",
+          "DOMAIN,time.akamai.com",
+          "ocsp.digicert.com",
+          "cacerts.digicert.com",
+          "crl3.digicert.com",
+          "pool.ntp.org",
+          "cdnstatic.tencentcs.com",
+          "els-cdn.com",
+          "sciencedirectassets.com",
+          "ustclug.org",
+          "flomoapp.com",
+          "b3log.org",
+          "pingcap.com",
+          "bblcdn.com",
+          "bblmw.com",
+          "appmifile.com",
+          "cdn2020.com",
+          "teo-rum.com",
+          "cloudcachetci.com",
+          "sunofbeaches.com",
+          "staticswin.com",
+          "ibruce.info",
+          "ioiox.com",
+          "ioiox.net",
+          "xjh.me",
+          "ltyears.com",
+          "quickcep.com",
+          "18girlssex.com"
+        ],
+        "exclude_listed_by": [
+          "direct-extra",
+          "domestic",
+          "domestic-cdn",
+          "ai",
+          "crypto",
+          "paypal",
+          "stream-jp",
+          "nsfw",
+          "stream",
+          "telegram",
+          "apple-proxy",
+          "apple",
+          "game-download",
+          "download"
+        ],
+        "clients": [
+          "surge",
+          "loon"
+        ]
+      },
       "download": {
-        "source": "download-domainset"
+        "source": "download-domainset",
+        "exclude_listed_by": [
+          "ai"
+        ],
+        "clients": [
+          "surge",
+          "loon"
+        ]
       },
       "game-download": {
         "source": "game-download-domainset"
       },
       "speedtest": {
         "source": "speedtest-domainset"
+      },
+      "dns-ali": {
+        "source": "v2fly-dns-ali",
+        "exclude_listed_by": [
+          "gfwlist"
+        ],
+        "clients": [
+          "surge"
+        ]
+      },
+      "dns-doh-pub": {
+        "source": "v2fly-dns-doh-pub",
+        "exclude": [
+          "wechat.com"
+        ],
+        "exclude_listed_by": [
+          "gfwlist"
+        ],
+        "clients": [
+          "surge"
+        ]
+      },
+      "dns-bytedance": {
+        "source": "v2fly-dns-bytedance",
+        "exclude_listed_by": [
+          "gfwlist"
+        ],
+        "clients": [
+          "surge"
+        ]
+      },
+      "dns-baidu": {
+        "source": "v2fly-dns-baidu",
+        "exclude_listed_by": [
+          "gfwlist"
+        ],
+        "clients": [
+          "surge"
+        ]
+      },
+      "dns-qihoo360": {
+        "source": "v2fly-dns-qihoo360",
+        "exclude_listed_by": [
+          "gfwlist"
+        ],
+        "clients": [
+          "surge"
+        ]
+      },
+      "dns-system": {
+        "sources": [
+          "v2fly-private-domains",
+          "lan"
+        ],
+        "add": [
+          "DOMAIN,captive.apple.com",
+          "DOMAIN,connectivitycheck.platform.hicloud.com",
+          "DOMAIN-SUFFIX,msftconnecttest.com",
+          "DOMAIN-SUFFIX,msftncsi.com",
+          "DOMAIN,injections.adguard.org"
+        ],
+        "clients": [
+          "surge"
+        ]
       }
     },
     "non-ip": {
       "apple": {
-        "sources": [
-          "apple-cdn-domainset",
-          "apple-cdn-non-ip",
-          "apple-cn",
-          "apple-services"
-        ],
-        "add": [
-          "DOMAIN-SUFFIX,is1-ssl.mzstatic.com",
-          "DOMAIN-SUFFIX,time.apple.com"
-        ],
-        "exclude_listed_by": [
-          "loyalsoldier-gfw"
-        ]
+        "source": "apple"
       },
       "apple-proxy": {
         "source": "apple-proxy",
@@ -693,17 +1275,46 @@
         ]
       },
       "download": {
-        "source": "download-non-ip"
+        "sources": [
+          "download-domainset",
+          "download-non-ip"
+        ],
+        "exclude_listed_by": [
+          "ai"
+        ]
+      },
+      "cdn": {
+        "source": "cdn"
       },
       "direct": {
         "source": "direct",
-        "surge-client-rules": true
+        "drop_rule_types": [
+          "PROCESS-NAME",
+          "USER-AGENT"
+        ]
+      },
+      "direct-process": {
+        "source": "direct-process",
+        "process-rules": true,
+        "surge-client-rules": true,
+        "mihomo-domain": false,
+        "clients": [
+          "surge",
+          "mihomo",
+          "sing-box"
+        ]
       },
       "direct-extra": {
         "source": "direct-extra"
       },
       "ai": {
         "source": "ai"
+      },
+      "crypto": {
+        "source": "crypto"
+      },
+      "nsfw": {
+        "source": "nsfw"
       },
       "google": {
         "source": "google",
@@ -715,18 +1326,16 @@
         ]
       },
       "cn-domain": {
-        "sources": [
-          "cn-domain",
-          "loyalsoldier-direct",
-          "domestic"
-        ],
-        "exclude": [
-          "analytics.tiktok.com",
-          "in.th"
-        ],
-        "exclude_listed_by": [
-          "loyalsoldier-gfw"
-        ],
+        "source": "cn-domain",
+        "clients": [
+          "surge",
+          "loon",
+          "mihomo",
+          "sing-box"
+        ]
+      },
+      "global": {
+        "source": "global",
         "clients": [
           "surge",
           "loon",
@@ -745,6 +1354,9 @@
           "DOMAIN-SUFFIX,ytimg.com",
           "DOMAIN-SUFFIX,youtu.be"
         ],
+        "exclude_listed_by": [
+          "nsfw"
+        ],
         "surge-client-rules": true
       },
       "stream-hk": {
@@ -756,7 +1368,10 @@
         "surge-client-rules": true
       },
       "stream-jp": {
-        "source": "stream-jp",
+        "sources": [
+          "stream-jp",
+          "stream-jp-v2fly"
+        ],
         "surge-client-rules": true
       },
       "stream-us": {
@@ -772,13 +1387,31 @@
         "surge-client-rules": true
       },
       "telegram": {
-        "source": "telegram"
+        "source": "telegram",
+        "surge-client-rules": false
       },
       "paypal": {
         "source": "paypal"
       },
       "microsoft-cdn": {
         "source": "microsoft-cdn"
+      },
+      "realip": {
+        "source": "realip",
+        "mihomo-classical": false,
+        "clients": [
+          "mihomo",
+          "sing-box"
+        ]
+      },
+      "private": {
+        "source": "v2fly-private",
+        "clients": [
+          "sing-box"
+        ],
+        "extra_sing_box_paths": [
+          "sing-box/geosite/geosite-private.srs"
+        ]
       }
     },
     "ip": {
@@ -786,11 +1419,75 @@
         "source": "telegram-ip"
       },
       "lan-ip": {
-        "source": "lan-ip-cidr"
+        "source": "lan-ip-cidr",
+        "clients": [
+          "surge",
+          "loon",
+          "mihomo"
+        ]
       },
       "china-ip": {
         "source": "china-ip-cidr"
       }
+    }
+  },
+  "surge_modules": {
+    "realip": {
+      "kind": "always-real-ip",
+      "name": "Real IP Filter",
+      "description": "Exempt STUN, game consoles, PC/mobile games, VoWiFi, and local login domains from Surge Fake-IP.",
+      "path": "surge/module/realip.sgmodule",
+      "source": "realip",
+      "exclude": [
+        "msftconnecttest.com",
+        "msftncsi.com",
+        "DOMAIN,captive.apple.com",
+        "DOMAIN-REGEX,^stun\\.",
+        "miwifi.com",
+        "DOMAIN,local.adguard.org",
+        "DOMAIN,injections.adguard.org"
+      ]
+    },
+    "local-dns-mapping": {
+      "kind": "local-dns-mapping",
+      "name": "Local DNS Mapping",
+      "description": "Route mainland vendor domains to their authoritative DoH/DNS servers and LAN domains to system DNS.",
+      "path": "surge/module/local-dns-mapping.sgmodule",
+      "hosts": [
+        "dns.alidns.com = 223.5.5.5, 223.6.6.6",
+        "dot.pub = server:119.29.29.29",
+        "doh.pub = server:119.29.29.29",
+        "dns.pub = server:119.29.29.29",
+        "doh.360.cn = server:101.198.198.198",
+        "*.m2m = server:system",
+        "*.bogon = server:system"
+      ],
+      "domainsets": [
+        {
+          "url": "https://alexkris-rules.pages.dev/surge/domainset/dns-ali.conf",
+          "server": "https://dns.alidns.com/dns-query"
+        },
+        {
+          "url": "https://alexkris-rules.pages.dev/surge/domainset/dns-doh-pub.conf",
+          "server": "https://doh.pub/dns-query"
+        },
+        {
+          "url": "https://alexkris-rules.pages.dev/surge/domainset/dns-bytedance.conf",
+          "server": "180.184.2.2"
+        },
+        {
+          "url": "https://alexkris-rules.pages.dev/surge/domainset/dns-baidu.conf",
+          "server": "180.76.76.76"
+        },
+        {
+          "url": "https://alexkris-rules.pages.dev/surge/domainset/dns-qihoo360.conf",
+          "server": "https://doh.360.cn/dns-query"
+        },
+        {
+          "url": "https://alexkris-rules.pages.dev/surge/domainset/dns-system.conf",
+          "server": "system"
+        }
+      ]
     }
   }
 }

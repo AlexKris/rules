@@ -18,18 +18,22 @@ PROFILE_DOMAIN_ORDER = [
     ("direct-extra", ["plain/non-ip/direct-extra.txt"]),
     ("speedtest", ["plain/domainset/speedtest.txt"]),
     ("ai", ["plain/non-ip/ai.txt"]),
+    ("crypto", ["plain/non-ip/crypto.txt"]),
     ("paypal", ["plain/non-ip/paypal.txt"]),
     ("stream-jp", ["plain/non-ip/stream-jp.txt"]),
+    ("nsfw", ["plain/non-ip/nsfw.txt"]),
     ("stream", ["plain/non-ip/stream.txt"]),
     ("telegram", ["plain/non-ip/telegram.txt"]),
     ("apple-proxy", ["plain/non-ip/apple-proxy.txt"]),
     ("apple", ["plain/non-ip/apple.txt"]),
     ("microsoft-cdn", ["plain/non-ip/microsoft-cdn.txt"]),
     ("game-download", ["plain/domainset/game-download.txt"]),
-    ("download", ["plain/domainset/download.txt", "plain/non-ip/download.txt"]),
+    ("download", ["plain/non-ip/download.txt"]),
+    ("cdn", ["plain/non-ip/cdn.txt"]),
     ("google", ["plain/non-ip/google.txt"]),
     ("direct", ["plain/non-ip/direct.txt"]),
     ("cn-domain", ["plain/non-ip/cn-domain.txt"]),
+    ("global", ["plain/non-ip/global.txt"]),
 ]
 
 PROFILE_IP_ORDER = [
@@ -43,10 +47,12 @@ ANYWHERE_ORDER = [
     "lan",
     "china-ip",
     "ai",
+    "crypto",
     "paypal",
+    "stream-jp",
+    "nsfw",
     "stream-hk",
     "stream-tw",
-    "stream-jp",
     "stream-us",
     "stream-kr",
     "stream-eu",
@@ -56,8 +62,10 @@ ANYWHERE_ORDER = [
     "apple",
     "game-download",
     "download",
+    "cdn",
     "google",
     "cn-domain",
+    "global",
 ]
 
 
@@ -80,6 +88,8 @@ class PlainMatcher:
                     self.keywords.append(value)
                 elif rule_type == "DOMAIN-WILDCARD":
                     self.wildcards.append(re.compile(build_rules.wildcard_to_domain_regex(value)))
+                elif rule_type == "DOMAIN-REGEX":
+                    self.wildcards.append(re.compile(value))
 
     def matches(self, domain: str) -> bool:
         if domain in self.exact or domain in self.suffix:
@@ -89,7 +99,7 @@ class PlainMatcher:
             return True
         if any(keyword in domain for keyword in self.keywords):
             return True
-        return any(pattern.match(domain) for pattern in self.wildcards)
+        return any(pattern.search(domain) for pattern in self.wildcards)
 
 
 def load_ip_networks(rel: str) -> list[ipaddress.IPv4Network | ipaddress.IPv6Network]:
@@ -189,6 +199,25 @@ class RoutingAnchorTests(unittest.TestCase):
             expect = item.get("anywhere", item["expect"])
             with self.subTest(ip=ip, expect=expect):
                 self.assertEqual(self.anywhere.route_ip(ip), expect)
+
+    def test_cn_domain_and_global_are_mutually_exclusive(self) -> None:
+        cn_matcher = PlainMatcher(["plain/non-ip/cn-domain.txt"])
+        global_lines = (ROOT / "plain/non-ip/global.txt").read_text(encoding="utf-8").splitlines()
+        leaked = [
+            line.split(",", 1)[1]
+            for line in global_lines
+            if "," in line and cn_matcher.matches(line.split(",", 1)[1])
+        ]
+        self.assertEqual([], leaked[:20])
+
+    def test_cn_domain_and_ai_are_pure_domainset_rules(self) -> None:
+        for rel in ("plain/non-ip/cn-domain.txt", "plain/non-ip/ai.txt", "plain/non-ip/global.txt"):
+            bad = [
+                line
+                for line in (ROOT / rel).read_text(encoding="utf-8").splitlines()
+                if line.strip() and not line.startswith(("DOMAIN,", "DOMAIN-SUFFIX,"))
+            ]
+            self.assertEqual([], bad, f"{rel} contains non-domainset rules: {bad[:5]}")
 
 
 if __name__ == "__main__":

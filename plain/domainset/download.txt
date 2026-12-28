@@ -621,7 +621,6 @@ DOMAIN,dl.vibeisland.app
 DOMAIN,dlcdnets.asus.com
 DOMAIN,download.cnet.com
 DOMAIN,download.gimp.org
-DOMAIN,download.manus.im
 DOMAIN,download.xbox.com
 DOMAIN-SUFFIX,fastly.docker.com
 DOMAIN-SUFFIX,files.ghostty.org
@@ -849,6 +848,7 @@ DOMAIN,mirror.wonchan.net
 DOMAIN,mirror.xtom.com.hk
 DOMAIN,mirror.yuki.net.uk
 DOMAIN,mirror2.krfoss.org
+DOMAIN,mirrors.aliyun.com
 DOMAIN,mirrors.bloomu.edu
 DOMAIN,mirrors.coreix.net
 DOMAIN-SUFFIX,mirrors.dotsrc.org
@@ -922,7 +922,6 @@ DOMAIN,download.osmand.net
 DOMAIN,download.sketch.com
 DOMAIN,download.umbrel.com
 DOMAIN,download01.logi.com
-DOMAIN,downloads.claude.ai
 DOMAIN,downloads.x-wrt.com
 DOMAIN,downloads.xrite.com
 DOMAIN,filters.cdn.skk.moe
@@ -1017,7 +1016,6 @@ DOMAIN,packages.termux.dev
 DOMAIN,pubmirror.plutex.de
 DOMAIN,registry.gitlab.com
 DOMAIN,release.runcloud.io
-DOMAIN,releases.claude.com
 DOMAIN,replicate.npmjs.com
 DOMAIN,repo.extreme-ix.org
 DOMAIN-SUFFIX,s3-website.cloud.ru
@@ -1079,7 +1077,6 @@ DOMAIN,download.mersenne.ca
 DOMAIN,download.mozilla.org
 DOMAIN,download.nektony.com
 DOMAIN,download.nodecdn.net
-DOMAIN,downloads.cursor.com
 DOMAIN,espejito.fder.edu.uy
 DOMAIN,fosszone.csd.auth.gr
 DOMAIN,ftp.gtlib.gatech.edu
@@ -1465,7 +1462,6 @@ DOMAIN,mirrorbits.lineageos.org
 DOMAIN,mirrors.gethosted.online
 DOMAIN,mirrors.ocf.berkeley.edu
 DOMAIN,ota-cache1.googlezip.net
-DOMAIN,persistent.oaistatic.com
 DOMAIN,pkg.cloudflareclient.com
 DOMAIN,planet.openstreetmap.org
 DOMAIN,playwright.azureedge.net

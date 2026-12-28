@@ -1,13 +1,9 @@
 # NAME: LAN IP
-# GENERATED-FOR: Anywhere Routing Rule Set
-# DESCRIPTION: LAN IP CIDR routing overlay based on SukkaW LAN IP rules
-# RULES: 11
-# SKIPPED: 0
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/lan.conf
-
-name = LAN IP
+# DESCRIPTION: RFC private and special-use IP CIDR routing overlay
+# ROUTING: 1
+# COUNT: 11
 routing = 1
+
 0, 0.0.0.0/8
 0, 10.0.0.0/8
 0, 100.64.0.0/10

@@ -1,13 +1,8 @@
 # NAME: Stream US
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: United States stream services routing overlay based on SukkaW Stream rules
-# RULES: 39
-# SKIPPED: 10
-# SKIPPED-TYPES: PROCESS-NAME=1, USER-AGENT=9
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_us.conf
+# COUNT: 39
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_us.conf
 
-name = Stream US
 2, fox.com
 2, hulu.tv
 2, hulu.us

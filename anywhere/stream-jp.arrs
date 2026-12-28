@@ -1,20 +1,20 @@
 # NAME: Stream JP
-# GENERATED-FOR: Anywhere Routing Rule Set
-# DESCRIPTION: Japan stream services routing overlay based on SukkaW Stream rules
-# RULES: 25
-# SKIPPED: 2
-# SKIPPED-TYPES: USER-AGENT=2
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_jp.conf
+# DESCRIPTION: Japan region-locked stream and digital content services (SKK Stream JP + v2fly DMM/DLsite/Abema/Niconico/TVer/Radiko)
+# COUNT: 61
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_jp.conf
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/dmm
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/dlsite
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/abema
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/niconico
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tver
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/radiko
 
-name = Stream JP
 2, dmm.com
 2, hulu.jp
 2, tver.jp
 2, abema.io
 2, abema.tv
 2, ameba.jp
-2, dmc.nico
 2, ameblo.jp
 2, dmm.co.jp
 2, socdm.com
@@ -33,3 +33,40 @@ name = Stream JP
 2, dokusho-ojikan.jp
 2, location-plus.nhk.jp
 2, ds-linear-abematv.akamaized.net
+2, dmmrex.com
+2, fanza.jp
+2, dmmapis.com
+2, api-p.videomarket.jp
+2, chobit.cc
+2, ci-en.jp
+2, ci-en.net
+2, dlaf.jp
+2, dlsite.com
+2, dlsite.com.tw
+2, dlsite.jp
+2, dlsitestudio.com
+2, nijiyome.jp
+2, triokini.com
+2, abematv.co.jp
+2, adx.promo
+2, bucketeer.jp
+2, abematv.akamaized.net
+2, ds-vod-abematv.akamaized.net
+2, linear-abematv.akamaized.net
+2, vod-abematv.akamaized.net
+2, nico
+2, nico.ms
+2, nicochannel.jp
+2, nicodic.jp
+2, nicomanga.jp
+2, niconico.com
+2, nicoseiga.jp
+2, nimg.jp
+2, simg.jp
+2, dogatch.jp
+2, gorin.jp
+2, screens-lab.jp
+2, tver.co.jp
+2, radiko-cf.com
+2, radiko.jp
+2, smartstream.ne.jp

@@ -1,13 +1,8 @@
 # NAME: Stream HK
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Hong Kong stream services routing overlay based on SukkaW Stream rules
-# RULES: 29
-# SKIPPED: 7
-# SKIPPED-TYPES: PROCESS-NAME=5, USER-AGENT=2
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_hk.conf
+# COUNT: 29
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_hk.conf
 
-name = Stream HK
 2, viu.tv
 2, tvb.com
 2, viu.com

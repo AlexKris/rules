@@ -1,6 +1,9 @@
 name: Build Rules
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: "30 20 * * *"
   workflow_dispatch:
@@ -44,36 +47,44 @@ jobs:
             data
           persist-credentials: false
 
-      - name: Checkout sing-box geosite mirror
+      - name: Checkout dnsmasq-china-list
         uses: actions/checkout@v7
         with:
-          repository: SagerNet/sing-geosite
-          ref: rule-set
-          path: .upstream/sing-geosite
+          repository: felixonmars/dnsmasq-china-list
+          path: .upstream/dnsmasq-china-list
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /geosite-private.srs
+            /accelerated-domains.china.conf
           persist-credentials: false
 
-      - name: Checkout Loyalsoldier lists
+      - name: Checkout GFWList
         uses: actions/checkout@v7
         with:
-          repository: Loyalsoldier/surge-rules
-          ref: release
-          path: .upstream/loyalsoldier-surge-rules
+          repository: gfwlist/gfwlist
+          path: .upstream/gfwlist
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /direct.txt
-            /gfw.txt
+            /gfwlist.txt
           persist-credentials: false
 
-      - name: Download Tranco ranking
+      - name: Checkout China operator IP list
+        uses: actions/checkout@v7
+        with:
+          repository: gaoyifan/china-operator-ip
+          ref: ip-lists
+          path: .upstream/china-operator-ip
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /china.txt
+          persist-credentials: false
+
+      - name: Fetch official Telegram CIDR list
         shell: bash
         run: |
           set -euo pipefail
-          url="$(python3 -c 'import json; print(json.load(open("config/rules.json"))["sources"]["loyalsoldier-direct"]["keep_ranked"]["urls"][0])')"
-          mkdir -p .upstream/tranco
-          curl -fL --retry 3 -o .upstream/tranco/top-1m.csv "$url"
+          mkdir -p .upstream/telegram
+          curl -fL --retry 3 -o .upstream/telegram/cidr.txt https://core.telegram.org/resources/cidr.txt
+          [ -s .upstream/telegram/cidr.txt ]
 
       - name: Checkout profile tools
         uses: actions/checkout@v7
@@ -129,7 +140,10 @@ jobs:
           python3 -m py_compile scripts/build_mitm.py
           python3 -m py_compile scripts/build_site.py
           python3 -m py_compile scripts/check_rules_guard.py
-          python3 -m unittest discover -s tests
+          python3 -m unittest discover -s tests -p 'test_build_rules.py'
+          python3 -m unittest discover -s tests -p 'test_redundant_rules.py'
+          python3 -m unittest discover -s tests -p 'test_rules_guard.py'
+          python3 -m unittest discover -s tests -p 'test_sing_box_mirrors.py'
 
       - name: Validate profile tool scripts
         shell: bash
@@ -160,7 +174,7 @@ jobs:
 
       - name: Check routing anchors and shrink guard
         run: |
-          python3 -m unittest tests.test_routing_anchors tests.test_google_ai_scope
+          python3 -m unittest discover -s tests
           python3 scripts/check_rules_guard.py --check-shrink --audit
 
       - name: Validate sing-box rule sets

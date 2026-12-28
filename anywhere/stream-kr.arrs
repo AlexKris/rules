@@ -1,12 +1,7 @@
 # NAME: Stream KR
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Korea stream services routing overlay based on SukkaW Stream rules
-# RULES: 2
-# SKIPPED: 1
-# SKIPPED-TYPES: USER-AGENT=1
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_kr.conf
+# COUNT: 2
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream_kr.conf
 
-name = Stream KR
 2, tv.naver.com
 2, smartmediarep.com

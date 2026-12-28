@@ -1,12 +1,8 @@
 # NAME: PayPal
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: PayPal routing overlay based on v2fly domain-list-community
-# RULES: 245
-# SKIPPED: 0
-# SOURCES:
-# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/paypal
+# COUNT: 245
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/paypal
 
-name = PayPal
 2, account-paypal.info
 2, account-paypal.net
 2, account-paypal.org

@@ -1,71 +1,33 @@
 # NAME: Direct Extra
-# GENERATED-FOR: Anywhere Routing Rule Set
-# DESCRIPTION: Additional direct routing overlay
-# RULES: 63
-# SKIPPED: 0
-
-name = Direct Extra
+# DESCRIPTION: Priority direct carve-outs and infrastructure overlay
+# ROUTING: 1
+# COUNT: 27
 routing = 1
-2, servicewechat.com
-2, wxgateway.com
-2, videocc.net
+
 2, cache.video.iqiyi.com
 2, ocsp.digicert.com
 2, cacerts.digicert.com
 2, crl3.digicert.com
-2, kurogame.com
-2, kurogames.com
-2, kurobbs.com
-2, aki-game.com
-2, aki-game2.com
-2, kurogames-global.com
-2, kurogame.xyz
-2, citic
-2, citic.com
-2, citic-wealth.com
-2, citicaibank.com
-2, citicbank.com
-2, citicbank.net
 2, citicbank.org
 2, citicbankuser.com
-2, citiccard.com
-2, citicleasing.com
-2, ecitic.com
-2, ecitic.net
-2, cncbinternational.com
 2, cncbic.com
-2, cncbpc.com
-2, chinaamc.com
-2, clsa.com
-2, citics.com
 2, citicsam.com
-2, citicsf.com
-2, citicsinfo.com
-2, goldstone-investment.com
-2, citiccapital.com
-2, citiciam.com
-2, citicifh.com
-2, eciticcfc.com
-2, abcchina.com
 2, speedtest.bmcc.com.cn
 2, ookla.speedtest.cnix.cn
 2, cesu-hz.zjtelecom.com.cn
 2, cesu-nb.zjtelecom.com.cn
 2, speedtest-net.xjtlu.edu.cn
 2, speedtest.dukekunshan.edu.cn
+2, csfw.fj.chinamobile.com
+2, cuscspeed.169ol.com
+2, speedtest.jsinfo.net
+2, speedtest1.sc.chinamobile.com
 2, cn.download.nvidia.com
 2, idms-apple.com.akadns.net
 2, mirrors.aliyun.com
 2, dl.wechat.com
 2, bn.d.miui.com
 2, cdnorg.d.miui.com
-2, csfw.fj.chinamobile.com
-2, cuscspeed.169ol.com
-2, speedtest.jsinfo.net
-2, speedtest1.sc.chinamobile.com
-2, qipiao.net
-2, zhongpiaoyule.com
-2, lzgame.top
-2, hygxbgd.com
+2, 3gppnetwork.org
 2, msftconnecttest.com
 2, msftncsi.com

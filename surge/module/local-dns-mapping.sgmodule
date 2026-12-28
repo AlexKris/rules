@@ -1,0 +1,17 @@
+#!name=Local DNS Mapping
+#!desc=Route mainland vendor domains to their authoritative DoH/DNS servers and LAN domains to system DNS.
+
+[Host]
+dns.alidns.com = 223.5.5.5, 223.6.6.6
+dot.pub = server:119.29.29.29
+doh.pub = server:119.29.29.29
+dns.pub = server:119.29.29.29
+doh.360.cn = server:101.198.198.198
+*.m2m = server:system
+*.bogon = server:system
+DOMAIN-SET:https://alexkris-rules.pages.dev/surge/domainset/dns-ali.conf = server:https://dns.alidns.com/dns-query
+DOMAIN-SET:https://alexkris-rules.pages.dev/surge/domainset/dns-doh-pub.conf = server:https://doh.pub/dns-query
+DOMAIN-SET:https://alexkris-rules.pages.dev/surge/domainset/dns-bytedance.conf = server:180.184.2.2
+DOMAIN-SET:https://alexkris-rules.pages.dev/surge/domainset/dns-baidu.conf = server:180.76.76.76
+DOMAIN-SET:https://alexkris-rules.pages.dev/surge/domainset/dns-qihoo360.conf = server:https://doh.360.cn/dns-query
+DOMAIN-SET:https://alexkris-rules.pages.dev/surge/domainset/dns-system.conf = server:system

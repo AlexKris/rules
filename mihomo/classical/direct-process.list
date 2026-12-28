@@ -1,0 +1,40 @@
+PROCESS-NAME,Stash
+PROCESS-NAME,ClashX
+PROCESS-NAME,clash
+PROCESS-NAME,v2ray
+PROCESS-NAME,xray
+PROCESS-NAME,ss-local
+PROCESS-NAME,trojan
+PROCESS-NAME,trojan-go
+PROCESS-NAME,privoxy
+PROCESS-NAME,cloudflared
+PROCESS-NAME,UUBooster
+PROCESS-NAME,aria2c
+PROCESS-NAME,fdm
+PROCESS-NAME,Folx
+PROCESS-NAME,NetTransport
+PROCESS-NAME,Thunder
+PROCESS-NAME,ThunderVIP
+PROCESS-NAME,DownloadService
+PROCESS-NAME,Transmission
+PROCESS-NAME,transmission-daemon
+PROCESS-NAME,transmission-qt
+PROCESS-NAME,uTorrent
+PROCESS-NAME,WebTorrent
+PROCESS-NAME,WebTorrent Helper
+PROCESS-NAME,qbittorrent
+PROCESS-NAME,qBittorrent
+PROCESS-NAME,qbittorrent-nox
+PROCESS-NAME,BitComet
+PROCESS-NAME,amuled
+PROCESS-NAME,BaiduNetdisk_mac
+PROCESS-NAME,LocalSend
+PROCESS-NAME,Nutstore
+PROCESS-NAME,tailscaled
+PROCESS-NAME,parsecd
+PROCESS-NAME,SunloginClient_Desktop
+PROCESS-NAME,SunloginClient_Helper
+PROCESS-NAME,Logi Options
+PROCESS-NAME,Logi Options Daemon
+PROCESS-NAME,iperf3-darwin
+PROCESS-PATH-REGEX,(?i)(?:^|[\\/])(?:Netease[\\/]UU[\\/].+|v2ray|xray|clash|ss-local|trojan|trojan-go|privoxy|cloudflared|uu|uuservice|uu_terminal|uuwebsocketsvr|uu_game_client|uu_helper|uubooster|aria2c|fdm|nettransport|thunder|thundervip|downloadsdkserver|transmission|transmission-qt|transmission-daemon|utorrent|webtorrent|qbittorrent|qbittorrent-nox|bitcomet|bitcomet_x64|amule|baidunetdisk|localsend_app|nutstore|nutstoreclient|tailscaled|parsecd|sunloginclient)\.exe$

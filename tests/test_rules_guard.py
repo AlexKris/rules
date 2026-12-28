@@ -17,6 +17,12 @@ class RulesGuardTests(unittest.TestCase):
         self.assertTrue(guard.check_shrink(baseline, {"non-ip/ai": []}))
         self.assertTrue(guard.check_shrink(baseline, {"non-ip/ai": ["DOMAIN-SUFFIX,openai.com"]}))
 
+    def test_min_count_floor_fails_when_below_minimum(self) -> None:
+        current = {"non-ip/cn-domain": ["DOMAIN-SUFFIX,cn"] * 10}
+        failures = guard.check_shrink({}, current, min_counts={"non-ip/cn-domain": 100})
+        self.assertEqual(1, len(failures))
+        self.assertIn("below minimum floor", failures[0])
+
     def test_large_uncovered_domain_shrink_fails(self) -> None:
         baseline = {"non-ip/cn-domain": [f"DOMAIN-SUFFIX,site{i}.com" for i in range(20)]}
         current = {"non-ip/cn-domain": [f"DOMAIN-SUFFIX,site{i}.com" for i in range(5)]}

@@ -1,14 +1,9 @@
 # NAME: Stream
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Stream services routing overlay based on SukkaW Stream rules and v2fly tiktok
-# RULES: 312
-# SKIPPED: 63
-# SKIPPED-TYPES: PROCESS-NAME=14, USER-AGENT=49
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream.conf
-# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tiktok
+# COUNT: 308
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream.conf
+# SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tiktok
 
-name = Stream
 2, iq.com
 2, kfs.io
 2, my5.tv
@@ -65,7 +60,6 @@ name = Stream
 2, dazndn.com
 2, deezer.com
 2, dssott.com
-2, fanfox.net
 2, foxdcg.com
 2, happyon.jp
 2, hbomax.com
@@ -99,8 +93,6 @@ name = Stream
 2, nflximg.net
 2, overcast.fm
 2, pandora.com
-2, phprcdn.com
-2, pornhub.com
 2, spotify.com
 2, tiktokv.com
 2, tiktokw.com
@@ -200,7 +192,6 @@ name = Stream
 2, youtubegaming.com
 2, hamifans.emome.net
 2, intl-rcd.iqiyi.com
-2, pornhubpremium.com
 2, psg.cdn.hgc.com.hk
 2, spotifynewsroom.jp
 2, ana.video.friday.tw

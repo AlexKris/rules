@@ -1,128 +1,51 @@
 # Surge Profile
 
-Rule sets are matched in profile order, so the sections below are listed in the
-order they must appear in `[Rule]`. Narrow overlays come first, broad
-broad direct fallbacks come last.
+规则集按 `[Rule]` 从上到下顺序匹配，精细专用规则在前、通用直连与海外全集在后。所有 IP 规则集每行均自带 `no-resolve`，未知域名绝不在本机触发 DNS 解析。
 
-There is no proxy-side fallback set: anything no set claims goes to `FINAL`,
-which is the proxy policy. Every IP rule file carries `no-resolve`, so an
-unmatched domain is never resolved locally.
-
-Direct Extra:
+## 推荐模块（自托管，零第三方运行时依赖）
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/direct-extra.conf,DIRECT,extended-matching
+https://alexkris-rules.pages.dev/surge/module/local-dns-mapping.sgmodule
+https://alexkris-rules.pages.dev/surge/module/realip.sgmodule
 ```
 
-`direct-extra` carries the Kuro and CITIC direct domains; no separate files exist.
+- `local-dns-mapping.sgmodule`：基于 `DOMAIN-SET` 将阿里、腾讯/B站/小米、字节、百度、360 纯国内域名定向到各自权威 DoH/DNS，局域网与路由器后台定向到 `server:system`。
+- `realip.sgmodule`：为 STUN、主机联机、PC/手游（米哈游/库洛/暴雪/Steam/EA）、VoWiFi（`3gppnetwork.org`）及 QQ/微信本地快捷登录豁免 Fake-IP。
 
-Speedtest:
-
-```ini
-DOMAIN-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/domainset/speedtest.conf,Speedtest,extended-matching
-```
-
-AI / PayPal:
+## `[Rule]` 推荐顺序
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/ai.conf,AI,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/paypal.conf,PayPal,extended-matching
-```
-
-Stream:
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/stream-hk.conf,MediaHK,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/stream-tw.conf,MediaTW,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/stream-jp.conf,MediaJP,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/stream-us.conf,MediaUS,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/stream-kr.conf,MediaKR,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/stream-eu.conf,MediaEU,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/stream.conf,Media,extended-matching
-```
-
-Telegram:
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/telegram.conf,Telegram,extended-matching
-```
-
-Apple:
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/apple-proxy.conf,Proxy,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/apple.conf,DIRECT,extended-matching
-```
-
-`apple-proxy` must come before `apple`. The unified `apple` set (one file; the
-SKK Apple CDN domainset is folded in) carries the broad `DOMAIN-SUFFIX,apple.com`,
-`icloud.com`, and `me.com` suffixes from SKK Apple Services, so anything not
-carved out ahead of it takes the direct route.
-Keep Stream before `apple-proxy` as well, so Apple TV+ playback stays on the
-Stream policy.
-
-Microsoft CDN / Download:
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/microsoft-cdn.conf,DIRECT,extended-matching
-DOMAIN-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/domainset/game-download.conf,GameDownload,extended-matching
-DOMAIN-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/domainset/download.conf,Download,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/download.conf,Download,extended-matching
-```
-
-Google:
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/google.conf,Google,extended-matching
-```
-
-Keep Stream before Google. The Google upstream includes YouTube, and Stream
-should own YouTube routing.
-
-Base direct:
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/direct.conf,DIRECT,extended-matching
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/non-ip/cn-domain.conf,DIRECT,extended-matching
-```
-
-`direct` is SKK Direct (LAN names, PT trackers, academic sites, downloader
-processes); it already contains every SKK LAN domain rule. `cn-domain` is the
-China domain fallback and already contains SKK Domestic.
-
-IP rules:
-
-```ini
+# Mac 桌面端置顶进程直连（iOS / tvOS 移动端无需此行）
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/direct-process.conf,DIRECT
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/direct-extra.conf,DIRECT,extended-matching
+DOMAIN-SET,https://alexkris-rules.pages.dev/surge/domainset/speedtest.conf,Speedtest,extended-matching
+DOMAIN-SET,https://alexkris-rules.pages.dev/surge/domainset/ai.conf,AIGC,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/crypto.conf,Crypto,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/paypal.conf,PayPal,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/stream-jp.conf,JP,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/nsfw.conf,HK,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/stream.conf,GlobalMedia,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/telegram.conf,Telegram,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/apple-proxy.conf,Proxy,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/apple.conf,DIRECT,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/microsoft-cdn.conf,MSCDN,extended-matching
+DOMAIN-SET,https://alexkris-rules.pages.dev/surge/domainset/game-download.conf,GameDownload,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/download.conf,Download,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/cdn.conf,CDN,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/google.conf,Google,extended-matching
+RULE-SET,https://alexkris-rules.pages.dev/surge/non-ip/direct.conf,DIRECT,extended-matching
+DOMAIN-SET,https://alexkris-rules.pages.dev/surge/domainset/cn-domain.conf,DIRECT,extended-matching
+DOMAIN-SET,https://alexkris-rules.pages.dev/surge/domainset/global.conf,Proxy,extended-matching
 IP-CIDR,17.0.0.0/8,DIRECT,no-resolve
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/telegram-ip.conf,Telegram,no-resolve
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/lan-ip.conf,DIRECT,no-resolve
-RULE-SET,https://raw.githubusercontent.com/AlexKris/rules/main/surge/ip/china-ip.conf,DIRECT,no-resolve
+RULE-SET,https://alexkris-rules.pages.dev/surge/ip/telegram-ip.conf,Telegram,no-resolve
+RULE-SET,https://alexkris-rules.pages.dev/surge/ip/lan-ip.conf,DIRECT,no-resolve
+RULE-SET,https://alexkris-rules.pages.dev/surge/ip/china-ip.conf,DIRECT,no-resolve
+FINAL,Final
 ```
 
-Keep non-IP rule sets before IP rule sets in profile order.
+## 顺序与兼容说明
 
-`IP-CIDR,17.0.0.0/8,DIRECT,no-resolve` must lead the IP section. iOS opens QUIC
-connections to iCloud and migrates them across the server pool; only the first
-packet carries an SNI, so the migrated paths reach the rule engine as bare IPs and
-match no domain rule. Without this line they fall through `china-ip` and `GEOIP,CN`
-to `FINAL` and land on a proxy policy. Surge's `block-quic` option defaults to
-`per-policy`, under which proxy policies block QUIC and DIRECT does not, so those
-paths are dropped and logged as `17.248.x.x:443 (Port Map)` / `QUIC-BLOCK`. This is
-`block-quic`, not `udp-policy-not-supported-behaviour`; the latter governs UDP that
-hits a policy without relay support and is unrelated here.
-
-The visible symptom is a half-completed iCloud account session: the Apple ID avatar
-does not render in iOS Settings and iCloud reports `家人共享信息不可用`. Global
-direct mode hides the bug because every path then matches DIRECT. `no-resolve` keeps
-the rule from claiming domain requests, which the Apple domain sets above already
-handle.
-
-Place this rule first in the IP section of every Surge-family and Mihomo profile
-(Surge, Shadowrocket, Loon, Mihomo, Stash), not just Surge. The sing-box template
-deliberately omits it; see the profile repository's `singbox/README.md`. `17.0.0.0/8` does not
-overlap `telegram-ip`, `lan-ip`, or `china-ip`, so its position among them is
-behaviourally free — but keep the order uniform across profiles so the sections stay
-diffable.
-
-Do not add private domains, private media services, proxy nodes, subscription
-URLs, or tokens to this repository.
+- `stream-jp` 排在 `nsfw` 之前：正版日本服务（DMM / FANZA / DLsite / Abema / Niconico / TVer / Radiko）优先走 `JP`，其余成人流媒体与对应视频 CDN 走 `nsfw -> HK`。
+- `apple-proxy` 排在 `apple` 之前，`stream` 排在 `apple-proxy` 与 `google` 之前。
+- `surge/non-ip/download.conf` 与 `surge/non-ip/cdn.conf` 已分别合并各自的 domainset 与 non-ip 规则（同时继续发布 `surge/domainset/{download,cdn}.conf` 兼容旧订阅）。
+- `IP-CIDR,17.0.0.0/8,DIRECT,no-resolve` 置于 IP 规则首位，避免 iOS iCloud 无 SNI 的 QUIC 连接迁移路径落入代理策略触发 `QUIC-BLOCK` 导致设置页头像或家人共享加载失败。

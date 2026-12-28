@@ -1,12 +1,8 @@
 # NAME: Download
-# GENERATED-FOR: Anywhere Routing Rule Set
 # DESCRIPTION: Download and large file hosting overlay based on SukkaW Download rules
-# RULES: 1965
-# SKIPPED: 0
-# SOURCES:
-# - https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/download.conf
+# COUNT: 1966
+# SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/download.conf
 
-name = Download
 2, gcr.io
 2, ghp.ci
 2, k8s.io
@@ -857,6 +853,7 @@ name = Download
 2, mirror.xtom.com.hk
 2, mirror.yuki.net.uk
 2, mirror2.krfoss.org
+2, mirrors.aliyun.com
 2, mirrors.bloomu.edu
 2, mirrors.coreix.net
 2, mirrors.dotsrc.org

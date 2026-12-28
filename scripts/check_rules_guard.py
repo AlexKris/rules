@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shrink guard and overlap/redundancy audit for generated rule sets."""
+"""Shrink guard, minimum-floor sanity check, and overlap/redundancy audit for generated rule sets."""
 
 from __future__ import annotations
 
@@ -15,8 +15,24 @@ PLAIN_ROOT = ROOT / "plain"
 DEFAULT_THRESHOLD = 0.15
 DEFAULT_MAX_UNCOVERED = 10
 
-# Sets sharing the same routing intent: a lost domain covered by a sibling set
-# in the same group is treated as absorbed rather than truly dropped.
+MIN_RULE_COUNTS: dict[str, int] = {
+    "domainset/speedtest": 2000,
+    "non-ip/ai": 150,
+    "non-ip/crypto": 150,
+    "non-ip/paypal": 150,
+    "non-ip/stream-jp": 40,
+    "non-ip/nsfw": 4000,
+    "non-ip/stream": 250,
+    "non-ip/download": 1500,
+    "non-ip/cdn": 3500,
+    "non-ip/google": 500,
+    "non-ip/direct-process": 30,
+    "non-ip/cn-domain": 80000,
+    "domainset/global": 15000,
+    "non-ip/global": 15000,
+    "ip/china-ip": 3000,
+}
+
 POLICY_GROUPS: dict[str, tuple[str, ...]] = {
     "direct": (
         "non-ip/direct-extra",
@@ -28,6 +44,10 @@ POLICY_GROUPS: dict[str, tuple[str, ...]] = {
         "domainset/game-download",
         "domainset/download",
         "non-ip/download",
+    ),
+    "cdn": (
+        "domainset/cdn",
+        "non-ip/cdn",
     ),
     "stream": (
         "non-ip/stream",
@@ -43,13 +63,17 @@ POLICY_GROUPS: dict[str, tuple[str, ...]] = {
 PROXY_AUDIT_SETS = (
     "domainset/speedtest",
     "non-ip/ai",
+    "non-ip/crypto",
     "non-ip/paypal",
     "non-ip/stream-jp",
+    "non-ip/nsfw",
     "non-ip/stream",
     "non-ip/telegram",
     "non-ip/apple-proxy",
-    "domainset/download",
+    "non-ip/download",
+    "non-ip/cdn",
     "non-ip/google",
+    "non-ip/global",
 )
 
 DIRECT_AUDIT_SETS = (
@@ -166,11 +190,27 @@ def uncovered_ip_losses(baseline_lines: list[str], current_lines: list[str]) -> 
     return uncovered
 
 
+def check_min_counts(
+    current: dict[str, list[str]],
+    min_counts: dict[str, int] = MIN_RULE_COUNTS,
+) -> list[str]:
+    failures: list[str] = []
+    for name, min_required in sorted(min_counts.items()):
+        if name not in current:
+            failures.append(f"{name}: required rule set missing (minimum {min_required})")
+            continue
+        actual = len(current[name])
+        if actual < min_required:
+            failures.append(f"{name}: has {actual} rules, below minimum floor {min_required}")
+    return failures
+
+
 def check_shrink(
     baseline: dict[str, list[str]],
     current: dict[str, list[str]],
     threshold: float = DEFAULT_THRESHOLD,
     max_uncovered: int = DEFAULT_MAX_UNCOVERED,
+    min_counts: dict[str, int] | None = None,
 ) -> list[str]:
     failures: list[str] = []
     if not current:
@@ -179,6 +219,9 @@ def check_shrink(
     for name, lines in sorted(current.items()):
         if not lines:
             failures.append(f"{name}: rule set is empty")
+
+    if min_counts is not None:
+        failures.extend(check_min_counts(current, min_counts))
 
     for name, base_lines in sorted(baseline.items()):
         if name not in current:
@@ -276,7 +319,13 @@ def main() -> int:
 
     if args.check_shrink:
         baseline = load_plain_from_git(ROOT, args.baseline_ref)
-        failures = check_shrink(baseline, current, args.threshold, args.max_uncovered)
+        failures = check_shrink(
+            baseline,
+            current,
+            args.threshold,
+            args.max_uncovered,
+            min_counts=MIN_RULE_COUNTS,
+        )
         if failures:
             print("check_rules_guard: shrink guard FAILED:", file=sys.stderr)
             for item in failures:
