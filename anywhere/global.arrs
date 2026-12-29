@@ -1,6 +1,6 @@
 # NAME: Global
 # DESCRIPTION: Overseas services and blocked domains overlay mutually exclusive with CN direct rules
-# COUNT: 21660
+# COUNT: 21662
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/geolocation-!cn
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-cryptocurrency
@@ -3051,6 +3051,7 @@ name = Global
 2, fragment.com
 2, graph.org
 2, quiz.directory
+2, stel.com
 2, t.me
 2, tdesktop.com
 2, telegram-cdn.org
@@ -6004,6 +6005,8 @@ name = Global
 2, rutracker.org
 2, rutracker.wiki
 2, rutrk.org
+2, v2ex.co
+2, v2ex.pro
 2, xda-cdn.com
 2, xda-developers.com
 2, xdaimages.com
@@ -6022,7 +6025,6 @@ name = Global
 2, safechat.com
 2, sis001.com
 2, spacebattles.com
-2, v2ex.co
 2, aboutfacebook.com
 2, accessfacebookfromschool.com
 2, acebooik.com

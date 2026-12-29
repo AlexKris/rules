@@ -3040,6 +3040,7 @@ DOMAIN-SUFFIX,contest.com
 DOMAIN-SUFFIX,fragment.com
 DOMAIN-SUFFIX,graph.org
 DOMAIN-SUFFIX,quiz.directory
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,tdesktop.com
 DOMAIN-SUFFIX,telegram-cdn.org
@@ -5993,6 +5994,8 @@ DOMAIN-SUFFIX,rutracker.net
 DOMAIN-SUFFIX,rutracker.org
 DOMAIN-SUFFIX,rutracker.wiki
 DOMAIN-SUFFIX,rutrk.org
+DOMAIN-SUFFIX,v2ex.co
+DOMAIN-SUFFIX,v2ex.pro
 DOMAIN-SUFFIX,xda-cdn.com
 DOMAIN-SUFFIX,xda-developers.com
 DOMAIN-SUFFIX,xdaimages.com
@@ -6011,7 +6014,6 @@ DOMAIN-SUFFIX,questionablequesting.com
 DOMAIN-SUFFIX,safechat.com
 DOMAIN-SUFFIX,sis001.com
 DOMAIN-SUFFIX,spacebattles.com
-DOMAIN-SUFFIX,v2ex.co
 DOMAIN-SUFFIX,aboutfacebook.com
 DOMAIN-SUFFIX,accessfacebookfromschool.com
 DOMAIN-SUFFIX,acebooik.com
