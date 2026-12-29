@@ -1,15 +1,20 @@
 {
   "domain_anchors": [
-    {"domain": "mirrors.aliyun.com", "expect": "direct-extra"},
-    {"domain": "dl.wechat.com", "expect": "direct-extra"},
-    {"domain": "bn.d.miui.com", "expect": "direct-extra"},
-    {"domain": "cn.download.nvidia.com", "expect": "direct-extra"},
-    {"domain": "cache.video.iqiyi.com", "expect": "direct-extra"},
-    {"domain": "ocsp.digicert.com", "expect": "direct-extra"},
-    {"domain": "msftconnecttest.com", "expect": "direct-extra"},
-    {"domain": "speedtest.bmcc.com.cn", "expect": "direct-extra"},
-    {"domain": "idms-apple.com.akadns.net", "expect": "direct-extra"},
-    {"domain": "3gppnetwork.org", "expect": "direct-extra"},
+    {"domain": "direct-extra.invalid", "expect": "direct-extra"},
+    {"domain": "mirrors.aliyun.com", "expect": "cn-domain"},
+    {"domain": "dl.wechat.com", "expect": "download"},
+    {"domain": "dldir1.qq.com", "expect": "cn-domain"},
+    {"domain": "bn.d.miui.com", "expect": "download"},
+    {"domain": "bigota.d.miui.com", "expect": "cn-domain"},
+    {"domain": "cn.download.nvidia.com", "expect": "download"},
+    {"domain": "cache.video.iqiyi.com", "expect": "cn-domain"},
+    {"domain": "ocsp.digicert.com", "expect": "cn-domain"},
+    {"domain": "msftconnecttest.com", "expect": "direct", "anywhere": "lan"},
+    {"domain": "speedtest.bmcc.com.cn", "expect": "cn-domain"},
+    {"domain": "speedtest.jsinfo.net", "expect": "cn-domain"},
+    {"domain": "speedtest.hk.chinamobile.com", "expect": "speedtest", "anywhere": "cn-domain"},
+    {"domain": "idms-apple.com.akadns.net", "expect": "apple"},
+    {"domain": "3gppnetwork.org", "expect": "direct", "anywhere": "lan"},
 
     {"domain": "www.speedtest.net", "expect": "speedtest", "anywhere": "global"},
 
@@ -21,6 +26,7 @@
     {"domain": "antigravity.google.com", "expect": "ai"},
     {"domain": "huggingface.co", "expect": "ai"},
     {"domain": "g.ai", "expect": "ai"},
+    {"domain": "z.ai", "expect": "ai"},
     {"domain": "kimi.ai", "expect": "ai"},
     {"domain": "moonshot.ai", "expect": "ai"},
     {"domain": "minimax.io", "expect": "ai"},
@@ -89,6 +95,8 @@
 
     {"domain": "cdn.jsdelivr.net", "expect": "cdn"},
     {"domain": "cdnjs.cloudflare.com", "expect": "cdn"},
+    {"domain": "static.b-cdn.net", "expect": "cdn"},
+    {"domain": "assets.kxcdn.com", "expect": "cdn"},
 
     {"domain": "www.google.com", "expect": "google"},
     {"domain": "accounts.google.com", "expect": "google"},
@@ -109,10 +117,16 @@
     {"domain": "tencentsuite.com", "expect": "cn-domain"},
     {"domain": "hygxbgd.com", "expect": "cn-domain"},
     {"domain": "kurogame.com", "expect": "cn-domain"},
-    {"domain": "jd.hk", "expect": "cn-domain"},
+    {"domain": "www.cncbic.com", "expect": "cn-domain"},
+    {"domain": "www.citicsam.com", "expect": "cn-domain"},
+    {"domain": "www.dji.com", "expect": "cn-domain"},
     {"domain": "douban.fm", "expect": "cn-domain"},
     {"domain": "example.cn", "expect": "cn-domain"},
 
+    {"domain": "jd.hk", "expect": "global"},
+    {"domain": "www.recaptcha.net", "expect": "google"},
+    {"domain": "www.didiglobal.com", "expect": "global"},
+    {"domain": "www.nanzao.com", "expect": "global"},
     {"domain": "futunn.com", "expect": "global"},
     {"domain": "www.moegirl.tw", "expect": "global"},
     {"domain": "time.akamai.com", "expect": "global"},
@@ -136,6 +150,7 @@
     {"domain": "pikpak.me", "expect": "global"},
 
     {"domain": "abercrombie.com", "expect": "final"},
+    {"domain": "random-overseas.top", "expect": "final"},
     {"domain": "example.org", "expect": "final"}
   ],
   "ip_anchors": [

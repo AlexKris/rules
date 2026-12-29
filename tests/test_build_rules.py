@@ -336,6 +336,23 @@ class DirectProcessDecouplingTests(unittest.TestCase):
             self.assertIsNone(pattern.search(win_miss), win_miss)
 
 
+    def test_empty_output_emits_rfc6761_invalid_sentinel(self) -> None:
+        rules, _ = build_rules.collect_output_rules(
+            "direct-extra",
+            {"rules": []},
+            {},
+            {},
+            set(),
+            {},
+        )
+        self.assertEqual([("DOMAIN", "direct-extra.invalid")], [rule.key for rule in rules])
+
+    def test_surge_ip_rule_lines_respect_no_resolve_flag(self) -> None:
+        rules = [build_rules.Rule("IP-CIDR", "223.5.5.0/24")]
+        self.assertEqual(["IP-CIDR,223.5.5.0/24,no-resolve"], build_rules.surge_ip_rule_lines(rules, no_resolve=True))
+        self.assertEqual(["IP-CIDR,223.5.5.0/24"], build_rules.surge_ip_rule_lines(rules, no_resolve=False))
+
+
 class AnywhereHeaderTests(unittest.TestCase):
     def test_anywhere_arrs_files_emit_name_and_direct_routing_headers(self) -> None:
         import json
@@ -348,6 +365,7 @@ class AnywhereHeaderTests(unittest.TestCase):
             "china-ip",
             "apple",
             "cn-domain",
+            "cn-domain-full",
             "paypal",
             "game-download",
         }

@@ -201,17 +201,24 @@ class RoutingAnchorTests(unittest.TestCase):
                 self.assertEqual(self.anywhere.route_ip(ip), expect)
 
     def test_cn_domain_and_global_are_mutually_exclusive(self) -> None:
-        cn_matcher = PlainMatcher(["plain/non-ip/cn-domain.txt"])
         global_lines = (ROOT / "plain/non-ip/global.txt").read_text(encoding="utf-8").splitlines()
-        leaked = [
-            line.split(",", 1)[1]
-            for line in global_lines
-            if "," in line and cn_matcher.matches(line.split(",", 1)[1])
-        ]
-        self.assertEqual([], leaked[:20])
+        for cn_rel in ("plain/non-ip/cn-domain.txt", "plain/non-ip/cn-domain-full.txt"):
+            cn_matcher = PlainMatcher([cn_rel])
+            leaked = [
+                line.split(",", 1)[1]
+                for line in global_lines
+                if "," in line and cn_matcher.matches(line.split(",", 1)[1])
+            ]
+            self.assertEqual([], leaked[:20], f"global leaked into {cn_rel}: {leaked[:20]}")
+            self.assertFalse(cn_matcher.matches("random-overseas.top"), f"{cn_rel} matched bare .top")
 
     def test_cn_domain_and_ai_are_pure_domainset_rules(self) -> None:
-        for rel in ("plain/non-ip/cn-domain.txt", "plain/non-ip/ai.txt", "plain/non-ip/global.txt"):
+        for rel in (
+            "plain/non-ip/cn-domain.txt",
+            "plain/non-ip/cn-domain-full.txt",
+            "plain/non-ip/ai.txt",
+            "plain/non-ip/global.txt",
+        ):
             bad = [
                 line
                 for line in (ROOT / rel).read_text(encoding="utf-8").splitlines()

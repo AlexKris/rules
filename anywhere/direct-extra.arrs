@@ -1,34 +1,8 @@
 # NAME: Direct Extra
-# DESCRIPTION: Priority direct carve-outs and infrastructure overlay
+# DESCRIPTION: User temporary direct scratchpad overlay
 # ROUTING: 1
-# COUNT: 27
+# COUNT: 1
 name = Direct Extra
 routing = 1
 
-2, cache.video.iqiyi.com
-2, ocsp.digicert.com
-2, cacerts.digicert.com
-2, crl3.digicert.com
-2, citicbank.org
-2, citicbankuser.com
-2, cncbic.com
-2, citicsam.com
-2, speedtest.bmcc.com.cn
-2, ookla.speedtest.cnix.cn
-2, cesu-hz.zjtelecom.com.cn
-2, cesu-nb.zjtelecom.com.cn
-2, speedtest-net.xjtlu.edu.cn
-2, speedtest.dukekunshan.edu.cn
-2, csfw.fj.chinamobile.com
-2, cuscspeed.169ol.com
-2, speedtest.jsinfo.net
-2, speedtest1.sc.chinamobile.com
-2, cn.download.nvidia.com
-2, idms-apple.com.akadns.net
-2, mirrors.aliyun.com
-2, dl.wechat.com
-2, bn.d.miui.com
-2, cdnorg.d.miui.com
-2, 3gppnetwork.org
-2, msftconnecttest.com
-2, msftncsi.com
+2, direct-extra.invalid

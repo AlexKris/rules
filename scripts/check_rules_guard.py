@@ -27,7 +27,10 @@ MIN_RULE_COUNTS: dict[str, int] = {
     "non-ip/cdn": 3500,
     "non-ip/google": 500,
     "non-ip/direct-process": 30,
-    "non-ip/cn-domain": 80000,
+    "domainset/cn-domain": 5500,
+    "non-ip/cn-domain": 5500,
+    "domainset/cn-domain-full": 80000,
+    "non-ip/cn-domain-full": 80000,
     "domainset/global": 15000,
     "non-ip/global": 15000,
     "ip/china-ip": 3000,
@@ -80,6 +83,7 @@ DIRECT_AUDIT_SETS = (
     "non-ip/apple",
     "non-ip/direct",
     "non-ip/cn-domain",
+    "non-ip/cn-domain-full",
 )
 
 

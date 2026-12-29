@@ -826,6 +826,11 @@ def load_source_rules(config: dict) -> tuple[dict[str, list[Rule]], dict[str, di
             rules, unranked = keep_ranked_rules(rules, ranked)
             skipped["UNRANKED"] = unranked
 
+        if source_config.get("drop_bare_tlds"):
+            bare_before = len(rules)
+            rules = [rule for rule in rules if "." in rule.value]
+            skipped["BARE_TLD"] = bare_before - len(rules)
+
         if source_config.get("keep_own_site"):
             rules, foreign_subdomains = keep_own_site_rules(rules)
             skipped["FOREIGN_SUBDOMAIN"] = foreign_subdomains
@@ -924,6 +929,8 @@ def collect_output_rules(
     rules = collapse_ip_rules(remove_redundant_domain_rules(rules))
     if output_id == "china-ip":
         validate_china_ip_disjoint(rules)
+    if not rules:
+        rules = [Rule("DOMAIN", f"{output_id}.invalid")]
 
     if len(rules) > MAX_RULES_PER_SET:
         raise ValueError(f"{output_id} has {len(rules)} rules, above Anywhere limit {MAX_RULES_PER_SET}")
@@ -1020,8 +1027,8 @@ def write_surge_non_ip(path: Path, rules: list[Rule], include_client_rules: bool
     write_text(path, surge_non_ip_rule_lines(rules, include_client_rules))
 
 
-def write_surge_ip(path: Path, rules: list[Rule]) -> None:
-    write_text(path, surge_ip_rule_lines(rules))
+def write_surge_ip(path: Path, rules: list[Rule], no_resolve: bool = True) -> None:
+    write_text(path, surge_ip_rule_lines(rules, no_resolve=no_resolve))
 
 
 def write_loon_domainset(path: Path, rules: list[Rule]) -> None:
@@ -1032,8 +1039,8 @@ def write_loon_non_ip(path: Path, rules: list[Rule], include_client_rules: bool 
     write_text(path, loon_non_ip_rule_lines(rules, include_client_rules))
 
 
-def write_loon_ip(path: Path, rules: list[Rule]) -> None:
-    write_text(path, surge_ip_rule_lines(rules))
+def write_loon_ip(path: Path, rules: list[Rule], no_resolve: bool = True) -> None:
+    write_text(path, surge_ip_rule_lines(rules, no_resolve=no_resolve))
 
 
 def domainset_rule_lines(rules: list[Rule]) -> list[str]:
@@ -1121,9 +1128,10 @@ def ip_rule_lines(rules: list[Rule]) -> list[str]:
     ]
 
 
-def surge_ip_rule_lines(rules: list[Rule]) -> list[str]:
+def surge_ip_rule_lines(rules: list[Rule], no_resolve: bool = True) -> list[str]:
+    suffix = ",no-resolve" if no_resolve else ""
     return [
-        f"{rule.rule_type},{rule.value},no-resolve"
+        f"{rule.rule_type},{rule.value}{suffix}"
         for rule in rules
         if rule.rule_type in {"IP-CIDR", "IP-CIDR6"}
     ]
@@ -1284,6 +1292,8 @@ def artifact_rules(
     rules = collapse_ip_rules(remove_redundant_domain_rules(rules))
     if artifact_id == "china-ip":
         validate_china_ip_disjoint(rules)
+    if not rules:
+        rules = [Rule("DOMAIN", f"{artifact_id}.invalid")]
     return rules
 
 
@@ -1421,12 +1431,13 @@ def write_generated_outputs(
     for name, artifact_config in config["artifacts"].get("ip", {}).items():
         rules = artifact_rules(name, artifact_config, config, source_rules, built_outputs)
         clients = artifact_clients(artifact_config)
+        no_resolve = artifact_config.get("no-resolve", True)
         plain_path = ROOT / "plain" / "ip" / f"{name}.txt"
         write_plain_ip(plain_path, rules)
         if "surge" in clients:
-            write_surge_ip(ROOT / "surge" / "ip" / f"{name}.conf", rules)
+            write_surge_ip(ROOT / "surge" / "ip" / f"{name}.conf", rules, no_resolve=no_resolve)
         if "loon" in clients:
-            write_loon_ip(ROOT / "loon" / "ip" / f"{name}.list", rules)
+            write_loon_ip(ROOT / "loon" / "ip" / f"{name}.list", rules, no_resolve=no_resolve)
         if "mihomo" in clients:
             write_mihomo_mrs(ROOT / "mihomo" / "ip" / f"{name}.mrs", plain_path, "ipcidr")
         if "sing-box" in clients:

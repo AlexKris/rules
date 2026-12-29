@@ -1,6 +1,6 @@
 # Surge Profile
 
-规则集按 `[Rule]` 从上到下顺序匹配，精细专用规则在前、通用直连与海外全集在后。所有 IP 规则集每行均自带 `no-resolve`，未知域名绝不在本机触发 DNS 解析。
+规则集按 `[Rule]` 从上到下顺序匹配，精细专用规则在前、通用直连与海外全集在后。`17.0.0.0/8` 与 `telegram-ip.conf` 保持 `no-resolve`；`lan-ip.conf` 与 `china-ip.conf` 允许在所有域名规则（含 ~2.16 万条 `global.conf`）均未命中时解析长尾域名，自动将大陆服务器 IP 的小众 `.com` 域名兜底直连。
 
 ## 推荐模块（自托管，零第三方运行时依赖）
 
@@ -38,8 +38,8 @@ DOMAIN-SET,https://alexkris-rules.pages.dev/surge/domainset/cn-domain.conf,DIREC
 DOMAIN-SET,https://alexkris-rules.pages.dev/surge/domainset/global.conf,Proxy,extended-matching
 IP-CIDR,17.0.0.0/8,DIRECT,no-resolve
 RULE-SET,https://alexkris-rules.pages.dev/surge/ip/telegram-ip.conf,Telegram,no-resolve
-RULE-SET,https://alexkris-rules.pages.dev/surge/ip/lan-ip.conf,DIRECT,no-resolve
-RULE-SET,https://alexkris-rules.pages.dev/surge/ip/china-ip.conf,DIRECT,no-resolve
+RULE-SET,https://alexkris-rules.pages.dev/surge/ip/lan-ip.conf,DIRECT
+RULE-SET,https://alexkris-rules.pages.dev/surge/ip/china-ip.conf,DIRECT
 FINAL,Final
 ```
 

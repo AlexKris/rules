@@ -250,6 +250,7 @@ DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN-SUFFIX,webpubsub.azure.com
 DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,z.ai
 DOMAIN,businessaicode.googleapis.com
 DOMAIN,businessaicode.us.rep.googleapis.com
 DOMAIN,businessaicode.eu.rep.googleapis.com

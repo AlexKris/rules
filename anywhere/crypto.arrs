@@ -1,6 +1,6 @@
 # NAME: Crypto
 # DESCRIPTION: Cryptocurrency exchanges and Web3 services based on v2fly category-cryptocurrency
-# COUNT: 248
+# COUNT: 249
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-cryptocurrency
 name = Crypto
 
@@ -223,6 +223,7 @@ name = Crypto
 2, mexc.com
 2, mexcsensors.com
 2, mytokenapi.com
+2, nano.org
 2, nodereal.io
 2, oasis.io
 2, onemoment.cc

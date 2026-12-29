@@ -1,6 +1,6 @@
 # NAME: AI
 # DESCRIPTION: AI services routing overlay based on v2fly domain-list-community with Claude and Google AI additions
-# COUNT: 266
+# COUNT: 267
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ai-!cn
 # SKIPPED_REGEXP: 1
 name = AI
@@ -257,6 +257,7 @@ name = AI
 2, anthropic-com.ghost.io
 2, webpubsub.azure.com
 2, ai.com
+2, z.ai
 2, businessaicode.googleapis.com
 2, businessaicode.us.rep.googleapis.com
 2, businessaicode.eu.rep.googleapis.com

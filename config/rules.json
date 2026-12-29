@@ -17,17 +17,48 @@
         "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
       ]
     },
+    "skk-global": {
+      "kind": "non-ip",
+      "paths": [
+        ".upstream/skk/List/non_ip/global.conf"
+      ],
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+      ],
+      "drop_rule_types": [
+        "DOMAIN-KEYWORD",
+        "USER-AGENT"
+      ]
+    },
+    "v2fly-tld-not-cn": {
+      "kind": "v2fly",
+      "local_dir": ".upstream/v2fly/data",
+      "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+      "lists": [
+        "tld-!cn"
+      ]
+    },
     "v2fly-not-cn": {
       "kind": "v2fly",
       "local_dir": ".upstream/v2fly/data",
       "base_url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
       "lists": [
-        "geolocation-!cn",
-        "category-cryptocurrency"
+        "bytedance-ai-!cn",
+        "category-ai-!cn",
+        "category-ai-chat-!cn",
+        "category-browser-!cn",
+        "category-cdn-!cn",
+        "category-cryptocurrency",
+        "category-games-!cn",
+        "category-netdisk-!cn",
+        "category-scholar-!cn",
+        "category-social-media-!cn",
+        "geolocation-!cn"
       ],
       "collect_attr": "!cn",
       "exclude_attrs": [
-        "cn"
+        "cn",
+        "ads"
       ]
     },
     "v2fly-cn-tagged": {
@@ -49,10 +80,80 @@
       "urls": [
         "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
       ],
+      "drop_bare_tlds": true,
       "keep_own_site": true,
+      "exclude": [
+        "hk",
+        "tw",
+        "mo",
+        "008.bet",
+        "011.com",
+        "0149.com",
+        "2kxs.org",
+        "3uww.com",
+        "5345.com",
+        "70.cc",
+        "848.tv",
+        "85814.com",
+        "8890.com",
+        "90.cc",
+        "9193.com",
+        "92wx.com",
+        "95081.com",
+        "9873.com",
+        "9966.com",
+        "aidusk.com",
+        "airasia.com",
+        "bianlei.com",
+        "biqushu.com",
+        "booktxt.net",
+        "busytrade.com",
+        "cupfox.com",
+        "dalipan.com",
+        "duanzhihu.com",
+        "dy2018.com",
+        "dytt789.com",
+        "dytt89.com",
+        "eeyy.com",
+        "galaxymacau.com",
+        "galstars.net",
+        "gaze.run",
+        "gzfc.net",
+        "hao5.net",
+        "hhh885.com",
+        "jd.hk",
+        "jinse.com",
+        "k8.com",
+        "kaiyun.com",
+        "kenshu.cc",
+        "liewen.cc",
+        "lingyi.org",
+        "liugejava.com",
+        "liuhanyu.com",
+        "maxreader.net",
+        "mysinablog.com",
+        "nanzao.com",
+        "netbirds.com",
+        "nvpuse.com",
+        "nvpuwo.com",
+        "ozxw.com",
+        "sanjiuxs.com",
+        "snail.com",
+        "talk853.com",
+        "thaicn.com",
+        "wenxuesk.com",
+        "wujie.net",
+        "xiu8.com",
+        "xs9999.com",
+        "xsjtxt.com",
+        "yamibo.com",
+        "yanghengjun.com"
+      ],
       "exclude_listed_by": [
         "v2fly-not-cn",
-        "gfwlist"
+        "v2fly-tld-not-cn",
+        "gfwlist",
+        "skk-global"
       ]
     },
     "apple-cdn-domainset": {
@@ -215,19 +316,6 @@
         "PROCESS-NAME,Logi Options Daemon",
         "PROCESS-NAME,iperf3-darwin",
         "PROCESS-PATH-REGEX,(?i)(?:^|[\\\\/])(?:Netease[\\\\/]UU[\\\\/].+|v2ray|xray|clash|ss-local|trojan|trojan-go|privoxy|cloudflared|uu|uuservice|uu_terminal|uuwebsocketsvr|uu_game_client|uu_helper|uubooster|aria2c|fdm|nettransport|thunder|thundervip|downloadsdkserver|transmission|transmission-qt|transmission-daemon|utorrent|webtorrent|qbittorrent|qbittorrent-nox|bitcomet|bitcomet_x64|amule|baidunetdisk|localsend_app|nutstore|nutstoreclient|tailscaled|parsecd|sunloginclient)\\.exe$"
-      ]
-    },
-    "skk-global": {
-      "kind": "non-ip",
-      "paths": [
-        ".upstream/skk/List/non_ip/global.conf"
-      ],
-      "urls": [
-        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
-      ],
-      "drop_rule_types": [
-        "DOMAIN-KEYWORD",
-        "USER-AGENT"
       ]
     },
     "lan": {
@@ -609,7 +697,8 @@
       ],
       "add": [
         "DOMAIN-SUFFIX,is1-ssl.mzstatic.com",
-        "DOMAIN-SUFFIX,time.apple.com"
+        "DOMAIN-SUFFIX,time.apple.com",
+        "DOMAIN-SUFFIX,idms-apple.com.akadns.net"
       ],
       "exclude_listed_by": [
         "gfwlist"
@@ -648,36 +737,8 @@
     "direct-extra": {
       "name": "Direct Extra",
       "routing": 1,
-      "description": "Priority direct carve-outs and infrastructure overlay",
-      "rules": [
-        "DOMAIN,cache.video.iqiyi.com",
-        "DOMAIN-SUFFIX,ocsp.digicert.com",
-        "DOMAIN-SUFFIX,cacerts.digicert.com",
-        "DOMAIN-SUFFIX,crl3.digicert.com",
-        "DOMAIN-SUFFIX,citicbank.org",
-        "DOMAIN-SUFFIX,citicbankuser.com",
-        "DOMAIN-SUFFIX,cncbic.com",
-        "DOMAIN-SUFFIX,citicsam.com",
-        "DOMAIN,speedtest.bmcc.com.cn",
-        "DOMAIN,ookla.speedtest.cnix.cn",
-        "DOMAIN,cesu-hz.zjtelecom.com.cn",
-        "DOMAIN,cesu-nb.zjtelecom.com.cn",
-        "DOMAIN,speedtest-net.xjtlu.edu.cn",
-        "DOMAIN,speedtest.dukekunshan.edu.cn",
-        "DOMAIN,csfw.fj.chinamobile.com",
-        "DOMAIN,cuscspeed.169ol.com",
-        "DOMAIN-SUFFIX,speedtest.jsinfo.net",
-        "DOMAIN,speedtest1.sc.chinamobile.com",
-        "DOMAIN,cn.download.nvidia.com",
-        "DOMAIN-SUFFIX,idms-apple.com.akadns.net",
-        "DOMAIN,mirrors.aliyun.com",
-        "DOMAIN,dl.wechat.com",
-        "DOMAIN,bn.d.miui.com",
-        "DOMAIN,cdnorg.d.miui.com",
-        "DOMAIN-SUFFIX,3gppnetwork.org",
-        "DOMAIN-SUFFIX,msftconnecttest.com",
-        "DOMAIN-SUFFIX,msftncsi.com"
-      ],
+      "description": "User temporary direct scratchpad overlay",
+      "rules": [],
       "targets": {
         "anywhere": "anywhere/direct-extra.arrs"
       }
@@ -702,6 +763,7 @@
         "DOMAIN-SUFFIX,webpubsub.azure.com",
         "DOMAIN-SUFFIX,ai.com",
         "DOMAIN-SUFFIX,g.ai",
+        "DOMAIN-SUFFIX,z.ai",
         "DOMAIN,antigravity.google.com",
         "DOMAIN,businessaicode.googleapis.com",
         "DOMAIN,businessaicode.us.rep.googleapis.com",
@@ -798,6 +860,9 @@
         "DOMAIN,hls-svod.itunes.apple.com",
         "DOMAIN-SUFFIX,ytimg.com",
         "DOMAIN-SUFFIX,youtu.be"
+      ],
+      "exclude": [
+        "DOMAIN,cache.video.iqiyi.com"
       ],
       "exclude_listed_by": [
         "nsfw"
@@ -916,6 +981,20 @@
         "cdn-domainset",
         "cdn-non-ip"
       ],
+      "add": [
+        "DOMAIN-SUFFIX,b-cdn.net",
+        "DOMAIN-SUFFIX,cdn77.org",
+        "DOMAIN-SUFFIX,kxcdn.com",
+        "DOMAIN-SUFFIX,stackpathcdn.com",
+        "DOMAIN-SUFFIX,edgecastcdn.net",
+        "DOMAIN-SUFFIX,gcdn.co",
+        "DOMAIN-SUFFIX,cdnjs.com",
+        "DOMAIN-SUFFIX,jsdelivr.com",
+        "DOMAIN-SUFFIX,imgix.com",
+        "DOMAIN-SUFFIX,vrcdn.cloud",
+        "DOMAIN-SUFFIX,vrcdn.live",
+        "DOMAIN-SUFFIX,vrcdn.video"
+      ],
       "exclude": [
         "cn",
         "time.apple.com",
@@ -923,6 +1002,9 @@
         "ocsp.digicert.com",
         "cacerts.digicert.com",
         "crl3.digicert.com",
+        "msftconnecttest.com",
+        "msftncsi.com",
+        "3gppnetwork.org",
         "pool.ntp.org",
         "cdnstatic.tencentcs.com",
         "els-cdn.com",
@@ -995,6 +1077,11 @@
         "lan",
         "lan-ip-cidr"
       ],
+      "add": [
+        "DOMAIN-SUFFIX,3gppnetwork.org",
+        "DOMAIN-SUFFIX,msftconnecttest.com",
+        "DOMAIN-SUFFIX,msftncsi.com"
+      ],
       "targets": {
         "anywhere": "anywhere/lan.arrs"
       }
@@ -1024,21 +1111,62 @@
     "cn-domain": {
       "name": "CN Domain",
       "routing": 1,
-      "description": "Semantic mainland China domain direct set based on v2fly cn, cleaned dnsmasq-china-list, and SukkaW Domestic rules",
+      "description": "Curated mainland China domain direct set based on v2fly cn/@cn and SukkaW Domestic rules",
       "sources": [
         "cn-domain",
         "v2fly-cn-tagged",
-        "dnsmasq-china",
         "domestic",
         "domestic-cdn"
       ],
       "add": [
         "DOMAIN-SUFFIX,qhimgs7.com",
         "DOMAIN-SUFFIX,qhimgs8.com",
-        "DOMAIN-SUFFIX,qhimgs9.com"
+        "DOMAIN-SUFFIX,qhimgs9.com",
+        "DOMAIN-SUFFIX,ocsp.digicert.com",
+        "DOMAIN-SUFFIX,cacerts.digicert.com",
+        "DOMAIN-SUFFIX,crl3.digicert.com",
+        "DOMAIN-SUFFIX,cncbic.com",
+        "DOMAIN-SUFFIX,citicsam.com",
+        "DOMAIN-SUFFIX,tencentmeeting.com",
+        "DOMAIN-SUFFIX,wxworklive.com",
+        "DOMAIN-SUFFIX,tencentsuite.com",
+        "DOMAIN-SUFFIX,qmail.com",
+        "DOMAIN-SUFFIX,rtxapp.com",
+        "DOMAIN-SUFFIX,dji.com",
+        "DOMAIN-SUFFIX,djicdn.com",
+        "DOMAIN-SUFFIX,dji.net",
+        "DOMAIN-SUFFIX,djiops.com",
+        "DOMAIN-SUFFIX,djiservice.org",
+        "DOMAIN-SUFFIX,skypixel.com",
+        "DOMAIN-SUFFIX,lenovo.com",
+        "DOMAIN-SUFFIX,oneplus.com",
+        "DOMAIN-SUFFIX,tripcdn.com",
+        "DOMAIN-SUFFIX,cdnetworks.com",
+        "DOMAIN-SUFFIX,razerzone.com",
+        "DOMAIN-SUFFIX,ztedevices.com",
+        "DOMAIN-SUFFIX,huaweicloud-dns.net",
+        "DOMAIN-SUFFIX,huaweicloud-dns.org",
+        "DOMAIN-SUFFIX,cn.pool.ntp.org",
+        "DOMAIN-SUFFIX,jsinfo.net",
+        "DOMAIN-SUFFIX,unicomtest.com",
+        "DOMAIN-SUFFIX,shunicomtest.com",
+        "DOMAIN-SUFFIX,hygxbgd.com",
+        "DOMAIN-SUFFIX,gaoding.com",
+        "DOMAIN-SUFFIX,gaoding.art",
+        "DOMAIN-SUFFIX,flomoapp.com",
+        "DOMAIN-SUFFIX,mastergo.com",
+        "DOMAIN-SUFFIX,js.design",
+        "DOMAIN-SUFFIX,ustclug.org",
+        "DOMAIN,gs2.ww.prod.dl.playstation.net",
+        "DOMAIN,cn-ureca.galaxyappstore.com",
+        "DOMAIN,cn-ms.galaxyappstore.com",
+        "DOMAIN,cn.samsungapps.com"
       ],
       "exclude": [
         "DOMAIN-WILDCARD,qhimgs?.com",
+        "DOMAIN,cn.download.nvidia.com",
+        "DOMAIN,bn.d.miui.com",
+        "DOMAIN,cdnorg.d.miui.com",
         "analytics.tiktok.com",
         "in.th",
         "wechat.com",
@@ -1058,18 +1186,143 @@
         "moegirl.tw",
         "edgeone.app",
         "fanmingming.com",
-        "gitmirror.com"
+        "gitmirror.com",
+        "recaptcha.net",
+        "didiglobal.com",
+        "jd.hk",
+        "joybuy.es",
+        "rednotecdn.com",
+        "developer.microsoft.com",
+        "th.bing.com",
+        "z.ai",
+        "tidb.ai",
+        "nanzao.com",
+        "airasia.com",
+        "jinse.com"
       ],
       "exclude_listed_by": [
         "gfwlist",
+        "ai",
         "crypto",
+        "stream-jp",
         "nsfw",
+        "stream",
+        "telegram",
         "apple-proxy",
         "apple",
         "google"
       ],
       "targets": {
         "anywhere": "anywhere/cn-domain.arrs"
+      }
+    },
+    "cn-domain-full": {
+      "name": "CN Domain Full",
+      "routing": 1,
+      "description": "Full semantic mainland China domain direct set including strictly cleaned dnsmasq-china-list",
+      "sources": [
+        "cn-domain",
+        "v2fly-cn-tagged",
+        "dnsmasq-china",
+        "domestic",
+        "domestic-cdn"
+      ],
+      "add": [
+        "DOMAIN-SUFFIX,qhimgs7.com",
+        "DOMAIN-SUFFIX,qhimgs8.com",
+        "DOMAIN-SUFFIX,qhimgs9.com",
+        "DOMAIN-SUFFIX,ocsp.digicert.com",
+        "DOMAIN-SUFFIX,cacerts.digicert.com",
+        "DOMAIN-SUFFIX,crl3.digicert.com",
+        "DOMAIN-SUFFIX,cncbic.com",
+        "DOMAIN-SUFFIX,citicsam.com",
+        "DOMAIN-SUFFIX,tencentmeeting.com",
+        "DOMAIN-SUFFIX,wxworklive.com",
+        "DOMAIN-SUFFIX,tencentsuite.com",
+        "DOMAIN-SUFFIX,qmail.com",
+        "DOMAIN-SUFFIX,rtxapp.com",
+        "DOMAIN-SUFFIX,dji.com",
+        "DOMAIN-SUFFIX,djicdn.com",
+        "DOMAIN-SUFFIX,dji.net",
+        "DOMAIN-SUFFIX,djiops.com",
+        "DOMAIN-SUFFIX,djiservice.org",
+        "DOMAIN-SUFFIX,skypixel.com",
+        "DOMAIN-SUFFIX,lenovo.com",
+        "DOMAIN-SUFFIX,oneplus.com",
+        "DOMAIN-SUFFIX,tripcdn.com",
+        "DOMAIN-SUFFIX,cdnetworks.com",
+        "DOMAIN-SUFFIX,razerzone.com",
+        "DOMAIN-SUFFIX,ztedevices.com",
+        "DOMAIN-SUFFIX,huaweicloud-dns.net",
+        "DOMAIN-SUFFIX,huaweicloud-dns.org",
+        "DOMAIN-SUFFIX,cn.pool.ntp.org",
+        "DOMAIN-SUFFIX,jsinfo.net",
+        "DOMAIN-SUFFIX,unicomtest.com",
+        "DOMAIN-SUFFIX,shunicomtest.com",
+        "DOMAIN-SUFFIX,hygxbgd.com",
+        "DOMAIN-SUFFIX,gaoding.com",
+        "DOMAIN-SUFFIX,gaoding.art",
+        "DOMAIN-SUFFIX,flomoapp.com",
+        "DOMAIN-SUFFIX,mastergo.com",
+        "DOMAIN-SUFFIX,js.design",
+        "DOMAIN-SUFFIX,ustclug.org",
+        "DOMAIN,gs2.ww.prod.dl.playstation.net",
+        "DOMAIN,cn-ureca.galaxyappstore.com",
+        "DOMAIN,cn-ms.galaxyappstore.com",
+        "DOMAIN,cn.samsungapps.com"
+      ],
+      "exclude": [
+        "DOMAIN-WILDCARD,qhimgs?.com",
+        "DOMAIN,cn.download.nvidia.com",
+        "DOMAIN,bn.d.miui.com",
+        "DOMAIN,cdnorg.d.miui.com",
+        "analytics.tiktok.com",
+        "in.th",
+        "wechat.com",
+        "myhuaweicloud.com",
+        "cdn20.com",
+        "kurogames-global.com",
+        "qiao-cn.com",
+        "htx.cc",
+        "huobi.io",
+        "okex.vip",
+        "akamai.com",
+        "ubnt.com",
+        "mediatek.com",
+        "coinall.ltd",
+        "lazcdn.com",
+        "slatic.net",
+        "moegirl.tw",
+        "edgeone.app",
+        "fanmingming.com",
+        "gitmirror.com",
+        "recaptcha.net",
+        "didiglobal.com",
+        "jd.hk",
+        "joybuy.es",
+        "rednotecdn.com",
+        "developer.microsoft.com",
+        "th.bing.com",
+        "z.ai",
+        "tidb.ai",
+        "nanzao.com",
+        "airasia.com",
+        "jinse.com"
+      ],
+      "exclude_listed_by": [
+        "gfwlist",
+        "ai",
+        "crypto",
+        "stream-jp",
+        "nsfw",
+        "stream",
+        "telegram",
+        "apple-proxy",
+        "apple",
+        "google"
+      ],
+      "targets": {
+        "anywhere": "anywhere/cn-domain-full.arrs"
       }
     },
     "global": {
@@ -1094,12 +1347,23 @@
         "DOMAIN-SUFFIX,ubnt.com",
         "DOMAIN-SUFFIX,browserleaks.com",
         "DOMAIN-SUFFIX,browserleaks.org",
-        "DOMAIN-SUFFIX,ipleak.net"
+        "DOMAIN-SUFFIX,ipleak.net",
+        "DOMAIN-SUFFIX,recaptcha.net",
+        "DOMAIN-SUFFIX,didiglobal.com",
+        "DOMAIN-SUFFIX,jd.hk",
+        "DOMAIN-SUFFIX,joybuy.es",
+        "DOMAIN-SUFFIX,rednotecdn.com",
+        "DOMAIN-SUFFIX,developer.microsoft.com",
+        "DOMAIN-SUFFIX,nanzao.com",
+        "DOMAIN-SUFFIX,airasia.com",
+        "DOMAIN-SUFFIX,jinse.com",
+        "DOMAIN-SUFFIX,tidb.ai"
       ],
       "exclude_listed_by": [
         "direct-extra",
         "apple",
-        "cn-domain"
+        "lan",
+        "cn-domain-full"
       ],
       "targets": {
         "anywhere": "anywhere/global.arrs"
@@ -1120,6 +1384,12 @@
           "surge"
         ]
       },
+      "cn-domain-full": {
+        "source": "cn-domain-full",
+        "clients": [
+          "surge"
+        ]
+      },
       "global": {
         "source": "global",
         "clients": [
@@ -1130,6 +1400,20 @@
         "sources": [
           "cdn-domainset"
         ],
+        "add": [
+          "DOMAIN-SUFFIX,b-cdn.net",
+          "DOMAIN-SUFFIX,cdn77.org",
+          "DOMAIN-SUFFIX,kxcdn.com",
+          "DOMAIN-SUFFIX,stackpathcdn.com",
+          "DOMAIN-SUFFIX,edgecastcdn.net",
+          "DOMAIN-SUFFIX,gcdn.co",
+          "DOMAIN-SUFFIX,cdnjs.com",
+          "DOMAIN-SUFFIX,jsdelivr.com",
+          "DOMAIN-SUFFIX,imgix.com",
+          "DOMAIN-SUFFIX,vrcdn.cloud",
+          "DOMAIN-SUFFIX,vrcdn.live",
+          "DOMAIN-SUFFIX,vrcdn.video"
+        ],
         "exclude": [
           "cn",
           "time.apple.com",
@@ -1137,6 +1421,9 @@
           "ocsp.digicert.com",
           "cacerts.digicert.com",
           "crl3.digicert.com",
+          "msftconnecttest.com",
+          "msftncsi.com",
+          "3gppnetwork.org",
           "pool.ntp.org",
           "cdnstatic.tencentcs.com",
           "els-cdn.com",
@@ -1196,7 +1483,16 @@
         "source": "game-download-domainset"
       },
       "speedtest": {
-        "source": "speedtest-domainset"
+        "source": "speedtest-domainset",
+        "exclude": [
+          "cn",
+          "169ol.com",
+          "unicomtest.com",
+          "shunicomtest.com",
+          "speedtest.jsinfo.net",
+          "DOMAIN,csfw.fj.chinamobile.com",
+          "DOMAIN,speedtest1.sc.chinamobile.com"
+        ]
       },
       "dns-ali": {
         "source": "v2fly-dns-ali",
@@ -1290,6 +1586,11 @@
       },
       "direct": {
         "source": "direct",
+        "add": [
+          "DOMAIN-SUFFIX,3gppnetwork.org",
+          "DOMAIN-SUFFIX,msftconnecttest.com",
+          "DOMAIN-SUFFIX,msftncsi.com"
+        ],
         "drop_rule_types": [
           "PROCESS-NAME",
           "USER-AGENT"
@@ -1336,6 +1637,15 @@
           "sing-box"
         ]
       },
+      "cn-domain-full": {
+        "source": "cn-domain-full",
+        "clients": [
+          "surge",
+          "loon",
+          "mihomo",
+          "sing-box"
+        ]
+      },
       "global": {
         "source": "global",
         "clients": [
@@ -1355,6 +1665,9 @@
           "DOMAIN,hls-svod.itunes.apple.com",
           "DOMAIN-SUFFIX,ytimg.com",
           "DOMAIN-SUFFIX,youtu.be"
+        ],
+        "exclude": [
+          "DOMAIN,cache.video.iqiyi.com"
         ],
         "exclude_listed_by": [
           "nsfw"
@@ -1418,10 +1731,12 @@
     },
     "ip": {
       "telegram-ip": {
-        "source": "telegram-ip"
+        "source": "telegram-ip",
+        "no-resolve": true
       },
       "lan-ip": {
         "source": "lan-ip-cidr",
+        "no-resolve": false,
         "clients": [
           "surge",
           "loon",
@@ -1429,7 +1744,8 @@
         ]
       },
       "china-ip": {
-        "source": "china-ip-cidr"
+        "source": "china-ip-cidr",
+        "no-resolve": false
       }
     }
   },

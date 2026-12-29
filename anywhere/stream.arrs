@@ -1,6 +1,6 @@
 # NAME: Stream
 # DESCRIPTION: Stream services routing overlay based on SukkaW Stream rules and v2fly tiktok
-# COUNT: 308
+# COUNT: 307
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/stream.conf
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tiktok
 name = Stream
@@ -209,7 +209,6 @@ name = Stream
 2, youtube-nocookie.com
 2, youtubeeducation.com
 2, amazonprimevideos.com
-2, cache.video.iqiyi.com
 2, apm-misaka.biliapi.net
 2, players.brightcove.net
 2, spotify-everywhere.com

@@ -24,13 +24,13 @@ first-party upstream checkouts (.upstream/) / explicit local rules in config/rul
 `outputs` controls Anywhere `.arrs` files (and serves as reusable named rule sets for `artifacts`). `artifacts` controls Surge, Loon, Mihomo, and sing-box outputs. `surge_modules` generates self-hosted `.sgmodule` files (`realip.sgmodule` and `local-dns-mapping.sgmodule`).
 
 Profile order (top to bottom):
-`direct-extra` > `speedtest` > `ai` > `crypto` > `paypal` > `stream-jp` > `nsfw` > `stream` > `telegram` > `apple-proxy` > `apple` > `microsoft-cdn` > `game-download` > `download` > `cdn` > `google` > `direct` > `cn-domain` > `global` > IP rules (`no-resolve`) > `FINAL`.
+`direct-extra` > `speedtest` > `ai` > `crypto` > `paypal` > `stream-jp` > `nsfw` > `stream` > `telegram` > `apple-proxy` > `apple` > `microsoft-cdn` > `game-download` > `download` > `cdn` > `google` > `direct` > `cn-domain` > `global` > IP rules (`telegram-ip` `no-resolve`; `lan-ip` / `china-ip` resolve fallback) > `FINAL`.
 
 Core generated groups:
 
-- `direct-extra`: top-priority direct carve-outs that pre-empt earlier proxy sets (mainland speedtest/download mirrors, DigiCert OCSP/CRL, `cache.video.iqiyi.com`, `idms-apple.com.akadns.net`, VoWiFi `3gppnetwork.org`, OS connectivity checks).
-- `speedtest`: SKK Speedtest domainset.
-- `ai`: v2fly `category-ai-!cn` plus Claude/Anthropic, `webpubsub.azure.com` (covering ChatGPT & Copilot Azure Web PubSub), `ai.com`, `g.ai`, and exact Google AI / Antigravity service hosts. Pure `DOMAIN`/`DOMAIN-SUFFIX` (no `DOMAIN-KEYWORD`, no `mihomo/classical/ai.list`); also published as `surge/domainset/ai.conf`.
+- `direct-extra`: user temporary direct scratchpad overlay (empty by default, emitting RFC 6761 `DOMAIN,direct-extra.invalid` so compilers never receive an empty rule set).
+- `speedtest`: SKK Speedtest domainset (excluding mainland China speedtest hosts).
+- `ai`: v2fly `category-ai-!cn` plus Claude/Anthropic, `webpubsub.azure.com` (covering ChatGPT & Copilot Azure Web PubSub), `ai.com`, `g.ai`, `z.ai`, and exact Google AI / Antigravity service hosts. Pure `DOMAIN`/`DOMAIN-SUFFIX` (no `DOMAIN-KEYWORD`, no `mihomo/classical/ai.list`); also published as `surge/domainset/ai.conf`.
 - `crypto`: v2fly `category-cryptocurrency`, routed to `Crypto` (`TW` / `KR`) to avoid exchange IP blocks in US/HK/JP/SG.
 - `paypal`: v2fly `paypal`.
 - `stream-jp`: SKK Stream JP fused with v2fly `dmm` (including `dmm-porn` / `fanza.jp`), `dlsite`, `abema`, `niconico`, `tver`, and `radiko` (`@ads` excluded), routed to `JP`.
@@ -42,10 +42,12 @@ Core generated groups:
 - `game-download` & `download`: `non-ip/download` merges `download-domainset` + `download-non-ip` (excluding `ai`) so Mihomo and sing-box load a single domain binary (`surge/domainset/download.conf` remains published for compatibility).
 - `cdn`: SKK `cdn-domainset` + `cdn-non-ip` for high-bandwidth IDC routing (`CDN`), excluding `.cn`, `domestic`, `domestic-cdn`, certificate/NTP infrastructure, and all higher-priority proxy/direct sets (`direct-extra`, `ai`, `crypto`, `paypal`, `stream-jp`, `nsfw`, `stream`, `telegram`, `apple-proxy`, `apple`, `game-download`, `download`) so Anywhere's deepest-suffix matcher matches sequential profiles.
 - `google`: v2fly `google` (keep `stream` and `ai` above `google`).
-- `direct`: SKK Direct pure domain rules (LAN names, PT trackers, academic sites; desktop `PROCESS-NAME` rules decoupled into `direct-process`).
-- `cn-domain`: semantic mainland China domain set (~108k pure `DOMAIN`/`DOMAIN-SUFFIX` rules; also published as `surge/domainset/cn-domain.conf`) built from v2fly `cn`, global v2fly `@cn` tags, first-party `felixonmars/dnsmasq-china-list` (filtered by multi-label public suffix `keep_own_site` + `v2fly-not-cn` + `gfwlist`), and SKK `domestic` + `domestic_cdn`, with `qhimgs?.com` expanded to `qhimgs0..9.com` and overseas leaks excluded.
-- `global`: comprehensive overseas & blocked domain set (~21.6k pure `DOMAIN`/`DOMAIN-SUFFIX` rules; also published as `surge/domainset/global.conf`) built from SKK `global` (keywords stripped), v2fly `geolocation-!cn` + global `@!cn` tags + `category-cryptocurrency`, and first-party `gfwlist/gfwlist`, guaranteed 100% mutually exclusive with `cn-domain`, `direct-extra`, and `apple`.
-- `lan` / `lan-ip` / `china-ip`: self-maintained RFC private CIDRs (`lan-ip`, omitted for sing-box which uses `ip_is_private`) and first-party `gaoyifan/china-operator-ip` IPv4 CIDRs (`china-ip`, validated disjoint from private/Cloudflare/Telegram CIDRs).
+- `direct`: SKK Direct pure domain rules plus VoWiFi `3gppnetwork.org` and OS connectivity checks (`msftconnecttest.com`, `msftncsi.com`); desktop `PROCESS-NAME` rules are decoupled into `direct-process`.
+- `cn-domain` & `cn-domain-full`:
+  - `cn-domain`: lean, curated mainland China domain set (~6.7k non-`.cn` corporate/app root domains + `.cn`, ~92 KB `surge/domainset/cn-domain.conf` for tvOS-safe background validation) built from v2fly `cn`, global v2fly `@cn` tags, SKK `domestic` + `domestic_cdn`, DigiCert OCSP/CRL, and verified mainland enterprise roots, with `qhimgs?.com` expanded to `qhimgs0..9.com` and overseas leaks excluded.
+  - `cn-domain-full`: optional full semantic mainland China domain set (~107k pure `DOMAIN`/`DOMAIN-SUFFIX` rules; also published as `surge/domainset/cn-domain-full.conf`) adding `felixonmars/dnsmasq-china-list` filtered by `drop_bare_tlds` (preventing bare `.top`/`.wang` leaks), multi-label public suffix `keep_own_site`, `v2fly-not-cn`, `v2fly-tld-not-cn` + `hk`/`tw`/`mo`, `skk-global`, `gfwlist`, and offshore gambling/piracy exclusions.
+- `global`: comprehensive overseas & blocked domain set (~21.6k pure `DOMAIN`/`DOMAIN-SUFFIX` rules; also published as `surge/domainset/global.conf`) built from SKK `global` (keywords stripped), all v2fly `*-!cn` service categories + global `@!cn` tags + `category-cryptocurrency`, and first-party `gfwlist/gfwlist`, guaranteed 100% mutually exclusive with both `cn-domain` and `cn-domain-full`, `direct-extra`, `lan`, and `apple`.
+- `lan` / `lan-ip` / `china-ip`: self-maintained RFC private CIDRs (`lan-ip`, omitted for sing-box which uses `ip_is_private`) and first-party `gaoyifan/china-operator-ip` IPv4 CIDRs (`china-ip`, validated disjoint from private/Cloudflare/Telegram CIDRs; Surge/Loon `lan-ip` and `china-ip` omit per-line `no-resolve` so `[Rule]` controls fallback resolution).
 - Support artifacts:
   - `direct-process`: unified desktop direct process rule set (downloaders, BT clients, remote desktop, mesh VPN, proxy cores) compiled to `surge/non-ip/direct-process.conf`, `mihomo/classical/direct-process.list`, and `sing-box/non-ip/direct-process.srs` (placed at the very top of desktop profiles only; omitted from mobile profiles).
   - `realip`: unified Fake-IP exemption list compiled to `mihomo/non-ip/realip.mrs`, `sing-box/non-ip/realip.srs`, and `surge/module/realip.sgmodule`.

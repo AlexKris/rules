@@ -1,6 +1,6 @@
 # NAME: CDN
 # DESCRIPTION: Static asset and object storage CDN overlay for high-bandwidth IDC routing
-# COUNT: 4364
+# COUNT: 4348
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/cdn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf
 name = CDN
@@ -769,7 +769,6 @@ name = CDN
 2, 52netflix.com
 2, a.fireside.fm
 2, a.klaviyo.com
-2, a7s.imgix.com
 2, abcnewsfe.com
 2, adkit.9pub.io
 2, alphafish.top
@@ -1025,7 +1024,6 @@ name = CDN
 2, a5.behance.net
 2, abc-cdn.net.au
 2, adguardcdn.com
-2, ajax.cdnjs.com
 2, algolianet.com
 2, ampproject.org
 2, anpoimages.com
@@ -1354,7 +1352,6 @@ name = CDN
 2, bundle.5gtb.com
 2, bundle.9gtb.com
 2, bundles.npr.org
-2, c-bin.b-cdn.net
 2, c10.patreon.com
 2, c11.patreon.com
 2, c13.patreon.com
@@ -1801,7 +1798,6 @@ name = CDN
 2, img.cf.47news.jp
 2, img.connatix.com
 2, img.informer.com
-2, img.jsdelivr.com
 2, img.kbhgames.com
 2, img.moviefap.com
 2, img.novipnoad.ca
@@ -1878,7 +1874,6 @@ name = CDN
 2, pressablecdn.com
 2, pub.creaders.net
 2, publicsuffix.org
-2, r34xyz.b-cdn.net
 2, redditstatic.com
 2, res.sooplive.com
 2, s0.wordpress.com
@@ -2069,7 +2064,6 @@ name = CDN
 2, cdn5.edgedatg.com
 2, cdn6.edgedatg.com
 2, cdnl.moviefap.com
-2, cdntube.b-cdn.net
 2, cfvod.kaltura.com
 2, chesscomfiles.com
 2, cloudfront.net.in
@@ -2081,12 +2075,9 @@ name = CDN
 2, crl.usertrust.com
 2, crt.usertrust.com
 2, csp.microsoft.com
-2, data.jsdelivr.com
 2, devrum.uptime.com
-2, dh-site.b-cdn.net
 2, digikeyassets.com
 2, discourse-cdn.com
-2, divhunt.b-cdn.net
 2, dropboxstatic.com
 2, dz2cdn1.dzone.com
 2, e.calibermind.com
@@ -2096,7 +2087,6 @@ name = CDN
 2, embedr.flickr.com
 2, envato-static.com
 2, eomd1.fembeqq.xyz
-2, error.c.cdn77.org
 2, f.hubspotfree.net
 2, fast.chameleon.io
 2, favicon.pirsch.io
@@ -2113,7 +2103,6 @@ name = CDN
 2, gadgets360cdn.com
 2, gamesgamescdn.com
 2, gannett-cdn.ex.co
-2, gearbox.imgix.com
 2, gitlab-static.net
 2, hawky.pcgamer.com
 2, highwinds-cdn.com
@@ -2267,7 +2256,6 @@ name = CDN
 2, tiles1.planet.com
 2, tiles2.planet.com
 2, tiles3.planet.com
-2, todoist.b-cdn.net
 2, tools.refokus.com
 2, transcend-cdn.com
 2, travel-assets.com
@@ -2445,11 +2433,9 @@ name = CDN
 2, js-eu1.hubspot.com
 2, js.createsend1.com
 2, js.usemessages.com
-2, jsdelivr.b-cdn.net
 2, kc-usercontent.com
 2, licensebuttons.net
 2, link.storjshare.io
-2, linuxiac.b-cdn.net
 2, logos.composio.dev
 2, maps.wikimedia.org
 2, maptile.osmand.net
@@ -2469,7 +2455,6 @@ name = CDN
 2, mediadecathlon.com
 2, medias.meow.social
 2, metric.gstatic.com
-2, mintlify.b-cdn.net
 2, mma.prnewswire.com
 2, msftauthimages.net
 2, nel.cloudflare.com
@@ -2992,7 +2977,6 @@ name = CDN
 2, fonts1.unidays.world
 2, gateway.pinata.cloud
 2, googleadservices.com
-2, groundnews.b-cdn.net
 2, gstatic.olympics.com
 2, hsbrowserreports.com
 2, hscollectedforms.net
@@ -3133,7 +3117,6 @@ name = CDN
 2, video.giroditalia.it
 2, vodvideo.cbsnews.com
 2, vpncdn.protonweb.com
-2, wandi-6402.kxcdn.com
 2, web-assets.ifttt.com
 2, webassets.linear.app
 2, widget.datablocks.se
@@ -3438,7 +3421,6 @@ name = CDN
 2, demotiles.maplibre.org
 2, design-system.yext.com
 2, designsystem.brevo.com
-2, divhunt-site.b-cdn.net
 2, embed.culturalspot.org
 2, eu-proxy.startpage.com
 2, experience-ap.piano.io
@@ -3564,7 +3546,6 @@ name = CDN
 2, trustless-gateway.link
 2, uploads.codesandbox.io
 2, usercontent.google.com
-2, vg-bunny-cdn.b-cdn.net
 2, vte-eu.readspeaker.com
 2, w-corp-staticblitz.com
 2, weather.istatmenus.app
@@ -3640,7 +3621,6 @@ name = CDN
 2, files.buildwithfern.com
 2, files.thehackernews.com
 2, frontend.floatplane.com
-2, hentaiworldtv.b-cdn.net
 2, image-stgus.samsung.com
 2, imagizer.imageshack.com
 2, img.api.tryprofound.com
@@ -3950,8 +3930,6 @@ name = CDN
 2, trekcdnprod.azureedge.net
 2, tuf-repo-cdn.sigstore.dev
 2, ubistatic2-a.akamaihd.net
-2, vz-2222604c-50b.b-cdn.net
-2, vz-c0fe498e-5ab.b-cdn.net
 2, web-assets.esetstatic.com
 2, widgets.media.weather.com
 2, ww2-secure.justanswer.com
@@ -4010,7 +3988,6 @@ name = CDN
 2, runkit-packages-static.com
 2, screenshots.codesandbox.io
 2, sdk-static.loyaltylion.net
-2, searchanise-ef84.kxcdn.com
 2, sf-ibf-sg.larksuitecdn.com
 2, sf-ibf-va.larksuitecdn.com
 2, share-assets.fe.garmin.com
@@ -4031,7 +4008,6 @@ name = CDN
 2, ui-cdn.digitalocean-ui.com
 2, user-images.trustpilot.com
 2, user-uploads.perchance.org
-2, wikiwandv2-19431.kxcdn.com
 2, antiqua-ux-cdn.monotype.com
 2, app-static-prod.posthog.com
 2, article-image-ix.nikkei.com
@@ -4204,7 +4180,6 @@ name = CDN
 2, cdn.quickemailverification.com
 2, cdn.rex.contents.rakuten.co.jp
 2, config.extension.grammarly.com
-2, customer-first-focus.b-cdn.net
 2, dev.visualwebsiteoptimizer.com
 2, edgeassetservice.azureedge.net
 2, firebaselogging.googleapis.com
@@ -4236,7 +4211,6 @@ name = CDN
 2, android-safebrowsing.google.com
 2, bookface-static.ycombinator.com
 2, brand-assets.cne.ngc.nvidia.com
-2, bunnycdn-video-assets.b-cdn.net
 2, cdn-resize-prod-com.500px.cloud
 2, cdn-widgetsrepository.yotpo.com
 2, cdn.playersupport.riotgames.com
@@ -4247,7 +4221,6 @@ name = CDN
 2, files.mastodon.ktachibana.party
 2, hhhhhhome86227170.wordpress.com
 2, media-central.indianexpress.com
-2, panel-production-libs.b-cdn.net
 2, resources-cache.prod.sketch.com
 2, sg-thumbnail-drive.mypikpak.com
 2, static-assets-1.truthsocial.com
@@ -4287,7 +4260,6 @@ name = CDN
 2, styleguide-assets.shannons.com.au
 2, tomshardware-data.community.forum
 2, unsubscribe-imgs.leavemealone.com
-2, ahrefscomscreenshot-3b70.kxcdn.com
 2, assets.brightspot.abebooks.a2z.com
 2, categoriespages-cdn.trustpilot.net
 2, cdn-a.sonyentertainmentnetwork.com
@@ -4369,3 +4341,15 @@ name = CDN
 3, static.trustpilot.com
 3, vod-adaptive.akamaized.net
 3, web-assets.zendesk
+2, b-cdn.net
+2, cdn77.org
+2, kxcdn.com
+2, stackpathcdn.com
+2, edgecastcdn.net
+2, gcdn.co
+2, cdnjs.com
+2, jsdelivr.com
+2, imgix.com
+2, vrcdn.cloud
+2, vrcdn.live
+2, vrcdn.video

@@ -202,7 +202,6 @@ DOMAIN-SUFFIX,spotifyforbrands.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtubeeducation.com
 DOMAIN-SUFFIX,amazonprimevideos.com
-DOMAIN,cache.video.iqiyi.com
 DOMAIN,apm-misaka.biliapi.net
 DOMAIN,players.brightcove.net
 DOMAIN-SUFFIX,spotify-everywhere.com

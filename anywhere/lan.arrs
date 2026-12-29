@@ -1,7 +1,7 @@
 # NAME: LAN
 # DESCRIPTION: LAN routing overlay based on LAN domain and RFC private IP rules
 # ROUTING: 1
-# COUNT: 60
+# COUNT: 63
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf
 name = LAN
 routing = 1
@@ -55,6 +55,9 @@ routing = 1
 2, huaweimobilewifi.com
 2, instant.arubanetworks.com
 2, setmeup.arubanetworks.com
+2, 3gppnetwork.org
+2, msftconnecttest.com
+2, msftncsi.com
 0, 0.0.0.0/8
 0, 10.0.0.0/8
 0, 100.64.0.0/10

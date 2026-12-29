@@ -1,6 +1,6 @@
 # Anywhere Profile (Anywhere 2.5+)
 
-> **版本要求**：`cn-domain.arrs` 包含约 10.8 万条清洗后的国内域名规则，要求 **Anywhere 2.5 及以上版本**（单规则集上限 200,000 条；旧版上限为 100,000 条）。
+> **规则集说明**：默认 `cn-domain.arrs` 为高纯度日常精简国内集（约 6,700 条非 `.cn` 企业/应用根域名 + `.cn` 全覆盖，体积轻快）；另提供全量严洗版 `cn-domain-full.arrs`（约 10.7 万条，要求 Anywhere 2.5+），可按需二选一。
 
 ## 1. 推荐导入顺序（Routing 列表从上到下）
 
@@ -37,9 +37,9 @@ https://alexkris-rules.pages.dev/anywhere/global.arrs
 
 | 顺序 | 规则集 | 推荐动作 / 策略链 | 节点地区与线路选用建议 |
 | :--- | :--- | :--- | :--- |
-| 1 | `Direct Extra` | `DIRECT`（首次导入自动预设） | 直连（覆盖国内下载/测速置顶豁免、DigiCert OCSP、VoWiFi `3gppnetwork.org` 等） |
-| 2 | `LAN` | `DIRECT`（首次导入自动预设） | 直连（合并局域网域名与 RFC 私网 IP 段） |
-| 3 | `China IP` | `DIRECT`（首次导入自动预设） | 直连（中国大陆运营商纯 IPv4 网段） |
+| 1 | `Direct Extra` | `DIRECT`（首次导入自动预设） | 直连（个人抓包临时补充直连槽位，默认留空仅含 `.invalid` 占位符） |
+| 2 | `LAN` | `DIRECT`（首次导入自动预设） | 直连（合并局域网域名、VoWiFi `3gppnetwork.org`、系统连通性探测与 RFC 私网 IP 段） |
+| 3 | `China IP` | `DIRECT`（首次导入自动预设） | 直连（中国大陆运营商纯 IPv4 网段，配合关闭 `Prevent DNS Leak` 自动兜底未收录长尾国内 `.com` 域名） |
 | 4 | `AI` | `AIGC` 节点 / 链 | **家宽 / 原生干净 IP**，优选 **美 (`US`) / 日 (`JP`) / 台 (`TW`) / 新 (`SG`) / 英 (`UK`)**，避开香港 (`HK`) |
 | 5 | `Crypto` | `Crypto` 节点 / 链 | **台湾 (`TW`) 或 韩国 (`KR`)** 稳定节点；**严禁选香港 (`HK`)、美国 (`US`)、日本 (`JP`)、新加坡 (`SG`)**（币安/OKX/Bybit 对上述四地封锁 IP 或限制合约衍生品） |
 | 6 | `PayPal` | `DIRECT`（首次导入自动预设；可改绑美/港节点） | 国区/日常账单直连即可；美区风控敏感账号可改绑固定代理节点 |
@@ -53,8 +53,8 @@ https://alexkris-rules.pages.dev/anywhere/global.arrs
 | 14 | `Download` | `Download` / 大带宽 IDC 节点 | **港 (`HK`) / 台 (`TW`) / 日 (`JP`) / 新 (`SG`)** 大带宽、低倍率 IDC 节点（软件更新、GitHub Releases、HuggingFace 大文件等） |
 | 15 | `CDN` | `CDN` / 大带宽 IDC 节点 | **港 (`HK`) / 台 (`TW`) / 日 (`JP`) / 新 (`SG`)** 大带宽、低倍率 IDC 节点（Cloudflare / CloudFront / Fastly / jsDelivr 等海外静态资源与对象存储；构建时已自动剔除上方专用集与国内 CDN 冲突项） |
 | 16 | `Google` | `Google` / `PROXY` | 默认代理或固定低延迟节点 |
-| 17 | `CN Domain` | `DIRECT`（首次导入自动预设） | 直连（~10.8 万条语义清洗国内域名，与 `Global` 100% 双向互斥） |
-| 18 | `Global` | `PROXY`（默认主代理） | **香港 (`HK`) 或 台湾 (`TW`)** 低延迟主力节点（~2.16 万条常见海外站点、中资出海与 GFW 被墙域名；即使将默认兜底临时切为直连，已知海外服务依然稳定走代理） |
+| 17 | `CN Domain` | `DIRECT`（首次导入自动预设） | 直连（~6,700 条高纯度日常国内根域 + `.cn`，与 `Global` 100% 双向互斥；也可替换为全量严洗版 `cn-domain-full.arrs`） |
+| 18 | `Global` | `PROXY`（默认主代理） | **香港 (`HK`) 或 台湾 (`TW`)** 低延迟主力节点（~2.16 万条常见海外站点、中资出海与 GFW 被墙域名；即使关闭 `Prevent DNS Leak` 做 `China IP` 兜底，已知海外与被墙服务也提前命中本集，绝不在本机发起 DNS 解析） |
 
 ---
 
@@ -84,6 +84,6 @@ https://alexkris-rules.pages.dev/anywhere/mitm/youtube-enhance-anywhere.amrs
 ## 5. Anywhere App 全局设置建议
 
 - **内置服务（Built-in Services）全部保持 `Default`**：一旦给内置服务（如 YouTube、ChatGPT、Google、Netflix）指定了非 `Default` 策略，它会进入高于自定义规则集的 `Built-in` 层，强行覆盖你的自定义规则集。保持 `Default` 即可让自定义规则集完全掌管分流。
-- **开启 `Prevent DNS Leak`**：开启后未命中任何域名规则的未知域名不会触发本机系统 DNS 解析去匹配 `China IP`，直接走默认代理出口（与 Surge / Mihomo / sing-box 的 `no-resolve` 全静态零泄漏模型完全一致）。
+- **关闭 `Prevent DNS Leak`（启用 `China IP` 长尾直连兜底）**：上方 ~2.16 万条 `Global` 与各专用代理集已提前接管所有常见海外与 GFW 被墙域名（不会在本地解析）；关闭 `Prevent DNS Leak` 后，仅对未命中任何域名规则的生僻长尾域名（如线下餐饮小程序、小众票务 `.com`）触发解析并匹配 `China IP -> DIRECT`，解析为非大陆 IP 则继续走默认代理出口。若使用 `cn-domain-full.arrs` 且追求极致零本地解析，也可开启 `Prevent DNS Leak`。
 - **关闭 `Country Bypass`**：`CN Domain` + `China IP` 已完整覆盖国内直连，无需叠加不可审计的内置国家绕行表。
 - **`Synthetic Addressing`（Fake-IP）排除列表保持留空**：仅当遇到极个别校验真实 IP 的联机游戏/VoWiFi 应用异常时按需添加后缀。

@@ -143,8 +143,9 @@ DOMAIN-SUFFIX,tplinkplclogin.net
 DOMAIN-SUFFIX,tplinkrepeater.net
 DOMAIN,console.gl-inet.com
 DOMAIN-SUFFIX,huaweimobilewifi.com
-DOMAIN,captive.apple.com
-DOMAIN,connectivitycheck.platform.hicloud.com
+DOMAIN-SUFFIX,3gppnetwork.org
 DOMAIN-SUFFIX,msftconnecttest.com
 DOMAIN-SUFFIX,msftncsi.com
+DOMAIN,captive.apple.com
+DOMAIN,connectivitycheck.platform.hicloud.com
 DOMAIN,injections.adguard.org

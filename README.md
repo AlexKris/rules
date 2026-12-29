@@ -23,7 +23,7 @@ Detailed per-client profile guides:
 | Order | Rule Set | Target Policy | Purpose |
 | :--- | :--- | :--- | :--- |
 | 0 *(Desktop)* | `direct-process` | `DIRECT` | Desktop-only BT/HTTP downloaders, remote desktop, mesh VPN, and proxy core processes |
-| 1 | `direct-extra` | `DIRECT` | Mainland download/speedtest carve-outs, DigiCert OCSP/CRL, VoWiFi `3gppnetwork.org`, connectivity checks |
+| 1 | `direct-extra` | `DIRECT` | User temporary direct scratchpad overlay (empty by default, `.invalid` sentinel) |
 | 2 | `speedtest` | `Speedtest` | Speedtest websites and global test servers |
 | 3 | `ai` | `AIGC` | OpenAI / Claude / Gemini / Antigravity (clean residential US/JP/TW/SG/UK nodes) |
 | 4 | `crypto` | `Crypto` | Cryptocurrency exchanges & Web3 (`TW` / `KR` nodes; avoids US/HK/JP/SG IP restrictions) |
@@ -39,10 +39,10 @@ Detailed per-client profile guides:
 | 14 | `download` | `Download` | Software updates, registries, HuggingFace bulk hosts (merged domain + wildcard set) |
 | 15 | `cdn` | `CDN` | Static assets & object storage CDNs for high-bandwidth, low-multiplier IDC nodes |
 | 16 | `google` | `Google` | Google services |
-| 17 | `direct` | `DIRECT` | LAN hostnames, PT trackers, academic portals |
-| 18 | `cn-domain` | `DIRECT` | ~108k semantic mainland China domains (100% pure `DOMAIN`/`DOMAIN-SUFFIX`, mutually exclusive with `global`) |
-| 19 | `global` | `Proxy` | ~21.6k overseas services, Chinese overseas businesses (`@!cn`), and GFW-blocked domains |
-| 20 | `telegram-ip` / `lan-ip` / `china-ip` | `Telegram` / `DIRECT` | Literal-IP CIDR rules (`no-resolve`, zero local DNS leak) |
+| 17 | `direct` | `DIRECT` | LAN hostnames, VoWiFi `3gppnetwork.org`, OS connectivity checks, PT trackers, academic portals |
+| 18 | `cn-domain` | `DIRECT` | ~6.7k curated mainland China root domains + `.cn` (~92 KB Surge `DOMAIN-SET`, tvOS-safe; ~107k strictly cleaned `cn-domain-full` also published) |
+| 19 | `global` | `Proxy` | ~21.6k overseas services, Chinese overseas businesses (`*-!cn` / `@!cn`), and GFW-blocked domains (100% disjoint from `cn-domain` & `cn-domain-full`) |
+| 20 | `telegram-ip` / `lan-ip` / `china-ip` | `Telegram` / `DIRECT` | `telegram-ip` (`no-resolve`), plus `lan-ip` / `china-ip` fallback resolution for unlisted long-tail mainland domains |
 
 ## Support Artifacts (Process, Fake-IP & DNS)
 
