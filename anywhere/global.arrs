@@ -1,6 +1,6 @@
 # NAME: Global
 # DESCRIPTION: Overseas services and blocked domains overlay mutually exclusive with CN direct rules
-# COUNT: 21701
+# COUNT: 21703
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bytedance-ai-!cn
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ai-!cn
@@ -1341,6 +1341,7 @@ name = Global
 2, perplexity.com
 2, poe.com
 2, poecdn.net
+2, suno.com
 2, codeium.com
 2, codeiumdata.com
 2, windsurf.build
@@ -1360,7 +1361,6 @@ name = Global
 2, lovable.app
 2, lovable.dev
 2, lovableproject.com
-2, suno.com
 2, v0.app
 2, v0.dev
 2, agentclientprotocol.com
@@ -17997,6 +17997,7 @@ name = Global
 2, cosmosdb.net
 2, devopsms.com
 2, gotcosmos.com
+2, int-azure-api.net
 2, management-azure-devices-int.net
 2, management-azure-devices.net
 2, microsoftazuread-sso.com
@@ -18247,6 +18248,7 @@ name = Global
 2, vsallin.net
 2, what-fan.net
 2, windows-int.net
+2, windows-ppe.net
 2, windows.com
 2, windowscommunity.net
 2, windowsmarketplace.com

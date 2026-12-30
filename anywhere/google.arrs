@@ -1,6 +1,6 @@
 # NAME: Google
 # DESCRIPTION: Google services routing overlay based on v2fly google, including YouTube; keep Stream above Google
-# COUNT: 866
+# COUNT: 867
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google
 # SKIPPED_REGEXP: 2
 name = Google
@@ -110,6 +110,7 @@ name = Google
 2, ai.dev
 2, ai.studio
 2, g.ai
+2, google.ai
 2, googleplay.com
 2, xn--ngstr-lra8j.com
 2, charlestonroadregistry.com

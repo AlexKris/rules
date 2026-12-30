@@ -75,6 +75,8 @@ DOMAIN-SUFFIX,oss-cn-wulanchabu.aliyuncs.com
 DOMAIN-SUFFIX,oss-cn-zhangjiakou.aliyuncs.com
 DOMAIN-SUFFIX,oss-enet.aliyuncs.com
 DOMAIN-SUFFIX,registry.aliyuncs.com
+DOMAIN-SUFFIX,cn-beijing.maas.aliyuncs.com
+DOMAIN-SUFFIX,dashscope.aliyuncs.com
 DOMAIN-SUFFIX,alipan.com
 DOMAIN-SUFFIX,aliyundrive.cloud
 DOMAIN-SUFFIX,aliyundrive.com

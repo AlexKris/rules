@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # DESCRIPTION: Curated mainland China domain direct set based on v2fly cn/@cn and SukkaW Domestic rules
 # ROUTING: 1
-# COUNT: 6706
+# COUNT: 6723
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic_cdn.conf
@@ -920,6 +920,14 @@ routing = 1
 2, 1958xy.com
 2, 51zmt.top
 2, 6rooms.com
+2, allsaints.group
+2, allsaints.site
+2, allsaints.tv
+2, allsaintsm.com
+2, allsaintsmusic.com
+2, asofme.com
+2, asofone.com
+2, asofone.xyz
 2, b612kaji.com
 2, kajicam.com
 2, baofeng.com
@@ -2498,6 +2506,7 @@ routing = 1
 2, 96225.com
 2, acftu.org
 2, bigdatacq.com
+2, cddyjy.com
 2, cqdcg.com
 2, cqyyxc.com
 2, digitalcnzz.com
@@ -2860,6 +2869,7 @@ routing = 1
 2, tapnow.top
 2, qianwen.com
 2, qianwenai.com
+2, qianwenaiapi.com
 2, tongyi.com
 2, antafu.com
 2, antaq.com
@@ -3214,6 +3224,7 @@ routing = 1
 2, caoliao.net
 2, clewm.net
 2, cli.im
+2, cgsan.com
 2, choiceform.com
 2, chuimg.com
 2, xiachufang.com
@@ -3589,6 +3600,7 @@ routing = 1
 2, baiducontent.com
 2, baidupcs.com
 2, baidustatic.com
+2, baiduyijian.com
 2, baiduyuncdn.com
 2, baiduyuncdn.net
 2, baifae.com
@@ -3596,6 +3608,7 @@ routing = 1
 2, bce-cdn.com
 2, bce-cdn.net
 2, bcebos.com
+2, bcehost.com
 2, bcelive.com
 2, bdcloudapi.com
 2, bdimg.com
@@ -3606,6 +3619,7 @@ routing = 1
 2, bdydns.com
 2, bdydns.net
 2, chuanke.com
+2, cysuo.com
 2, dlnel.com
 2, dlnel.org
 2, duapp.com
@@ -4852,6 +4866,7 @@ routing = 1
 2, tencentcloudapi.com
 2, tencentcloudclub.com
 2, tencentcloudcr.com
+2, tencentcloudmaas.com
 2, tencentcloudmarket.com
 2, tencentcloudns.com
 2, tencentcloudsec.com
@@ -4867,6 +4882,7 @@ routing = 1
 2, tencentelasticsearch.com
 2, tencentid.com
 2, tencentidentity.com
+2, tencentmaas.com
 2, tencentproxy.com
 2, tencentrio.com
 2, tencenttid.com
@@ -6248,6 +6264,7 @@ routing = 1
 2, yinhang123.net
 2, yinyuetai.com
 2, yinzhaowang.com
+2, yiqiaigc.com
 2, yiqifa.com
 2, yiqifa.org
 2, yitaifang.com

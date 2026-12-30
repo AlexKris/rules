@@ -1,6 +1,6 @@
 # NAME: AI
 # DESCRIPTION: AI services routing overlay based on v2fly domain-list-community with Claude and Google AI additions
-# COUNT: 267
+# COUNT: 268
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ai-!cn
 # SKIPPED_REGEXP: 1
 name = AI
@@ -83,6 +83,7 @@ name = AI
 2, appsgenaiserver-pa.clients6.google.com
 2, appsgenaiserver-pa.googleapis.com
 2, g.ai
+2, google.ai
 2, cloudaicompanion.googleapis.com
 2, cloudcode-pa.googleapis.com
 2, daily-cloudcode-pa.googleapis.com
@@ -167,6 +168,8 @@ name = AI
 2, pplx-res.cloudinary.com
 2, poe.com
 2, poecdn.net
+2, suno.ai
+2, suno.com
 2, codeium.com
 2, codeiumdata.com
 2, windsurf.build
@@ -202,8 +205,6 @@ name = AI
 2, lovable.app
 2, lovable.dev
 2, lovableproject.com
-2, suno.ai
-2, suno.com
 2, v0.app
 2, v0.dev
 2, agentclientprotocol.com
