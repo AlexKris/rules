@@ -143,6 +143,7 @@ DOMAIN-SUFFIX,ucfly.com
 DOMAIN-SUFFIX,ucweb.com
 DOMAIN-SUFFIX,uczzd.cn
 DOMAIN-SUFFIX,cnzz.com
+DOMAIN-SUFFIX,effirst.com
 DOMAIN-SUFFIX,mobmore.com
 DOMAIN-SUFFIX,puata.info
 DOMAIN-SUFFIX,shujupie.com

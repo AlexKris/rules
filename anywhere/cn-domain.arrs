@@ -1,7 +1,7 @@
 # NAME: CN Domain
 # DESCRIPTION: Curated mainland China domain direct set based on v2fly cn/@cn and SukkaW Domestic rules
 # ROUTING: 1
-# COUNT: 6723
+# COUNT: 6725
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/cn
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/domestic_cdn.conf
@@ -2495,6 +2495,7 @@ routing = 1
 2, miaoshou.net
 2, miaoshoucdn.com
 2, mingxuan.store
+2, ngarihealth.com
 2, phirda.com
 2, sxyygh.com
 2, wenwo.com
@@ -3414,6 +3415,7 @@ routing = 1
 2, ucfly.com
 2, ucweb.com
 2, cnzz.com
+2, effirst.com
 2, mobmore.com
 2, puata.info
 2, shujupie.com

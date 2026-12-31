@@ -1,6 +1,6 @@
 # NAME: NSFW
 # DESCRIPTION: Adult streaming and manga services (excluding Japan-only DMM/DLsite) routed to HK
-# COUNT: 6512
+# COUNT: 6513
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-porn
 # SKIPPED_REGEXP: 140
 name = NSFW
@@ -4125,6 +4125,7 @@ name = NSFW
 2, nudelive.com
 2, nudematurewomenpics.com
 2, nudemilfporn.com
+2, nudeov.com
 2, nudes7.com
 2, nudespree.com
 2, nudeteen.org

@@ -2484,6 +2484,7 @@ DOMAIN-SUFFIX,mfk.com
 DOMAIN-SUFFIX,miaoshou.net
 DOMAIN-SUFFIX,miaoshoucdn.com
 DOMAIN-SUFFIX,mingxuan.store
+DOMAIN-SUFFIX,ngarihealth.com
 DOMAIN-SUFFIX,phirda.com
 DOMAIN-SUFFIX,sxyygh.com
 DOMAIN-SUFFIX,wenwo.com
@@ -3403,6 +3404,7 @@ DOMAIN-SUFFIX,uc123.com
 DOMAIN-SUFFIX,ucfly.com
 DOMAIN-SUFFIX,ucweb.com
 DOMAIN-SUFFIX,cnzz.com
+DOMAIN-SUFFIX,effirst.com
 DOMAIN-SUFFIX,mobmore.com
 DOMAIN-SUFFIX,puata.info
 DOMAIN-SUFFIX,shujupie.com

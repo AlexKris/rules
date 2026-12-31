@@ -1,6 +1,6 @@
 # NAME: CDN
 # DESCRIPTION: Static asset and object storage CDN overlay for high-bandwidth IDC routing
-# COUNT: 4348
+# COUNT: 4349
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/cdn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf
 name = CDN
@@ -2852,6 +2852,7 @@ name = CDN
 2, ui.powerreviews.com
 2, updates2.signal.org
 2, use.fortawesome.com
+2, watch.tableplus.com
 2, web-assets.waze.com
 2, web-sdk.eyefitu.com
 2, webobjects2.cdw.com

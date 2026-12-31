@@ -1,6 +1,6 @@
 # NAME: Global
 # DESCRIPTION: Overseas services and blocked domains overlay mutually exclusive with CN direct rules
-# COUNT: 21703
+# COUNT: 21707
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bytedance-ai-!cn
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ai-!cn
@@ -1768,6 +1768,7 @@ name = Global
 2, worldseriesofwarzone.com
 2, blizzardgearstore.com
 2, blz-contentstack.com
+2, blzstatic.com
 2, diablo.com
 2, diablo3.com
 2, diablo4.com
@@ -11490,6 +11491,7 @@ name = Global
 2, nudelive.com
 2, nudematurewomenpics.com
 2, nudemilfporn.com
+2, nudeov.com
 2, nudes7.com
 2, nudespree.com
 2, nudeteen.org
@@ -13988,6 +13990,7 @@ name = Global
 2, cloudlatex.io
 2, overleaf.com
 2, originlab.com
+2, scriptcat.org
 2, xiaomiflash.com
 2, linguee.com
 2, collinsdictionary.com
@@ -14458,6 +14461,7 @@ name = Global
 2, plasma-mobile.org
 2, postgresql.org
 2, postman.com
+2, protobuf.dev
 2, putty.org
 2, r-project.org
 2, raspberrypi.org
@@ -14916,6 +14920,7 @@ name = Global
 2, googlefiber.com
 2, googlefiber.net
 2, googlefinland.com
+2, googlegroups.com
 2, googlemail.com
 2, googlemaps.com
 2, googlepagecreator.com
@@ -19684,7 +19689,6 @@ name = Global
 2, google.tk
 2, googleartproject.com
 2, googlechinawebmaster.com
-2, googlegroups.com
 2, googlehosted.com
 2, googleideas.com
 2, googleinsidesearch.com

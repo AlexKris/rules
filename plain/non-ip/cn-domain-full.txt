@@ -2479,6 +2479,7 @@ DOMAIN-SUFFIX,mfk.com
 DOMAIN-SUFFIX,miaoshou.net
 DOMAIN-SUFFIX,miaoshoucdn.com
 DOMAIN-SUFFIX,mingxuan.store
+DOMAIN-SUFFIX,ngarihealth.com
 DOMAIN-SUFFIX,phirda.com
 DOMAIN-SUFFIX,sxyygh.com
 DOMAIN-SUFFIX,wenwo.com
@@ -3396,6 +3397,7 @@ DOMAIN-SUFFIX,uc123.com
 DOMAIN-SUFFIX,ucfly.com
 DOMAIN-SUFFIX,ucweb.com
 DOMAIN-SUFFIX,cnzz.com
+DOMAIN-SUFFIX,effirst.com
 DOMAIN-SUFFIX,mobmore.com
 DOMAIN-SUFFIX,puata.info
 DOMAIN-SUFFIX,shujupie.com
@@ -34256,7 +34258,6 @@ DOMAIN-SUFFIX,efengqing.com
 DOMAIN-SUFFIX,efesco.com
 DOMAIN-SUFFIX,eff-soft.com
 DOMAIN-SUFFIX,effapp.com
-DOMAIN-SUFFIX,effirst.com
 DOMAIN-SUFFIX,efglobal-gy.com
 DOMAIN-SUFFIX,efindtravel.com
 DOMAIN-SUFFIX,efivestar.com
@@ -67490,7 +67491,6 @@ DOMAIN-SUFFIX,ngaacdn.com
 DOMAIN-SUFFIX,ngaacdn.net
 DOMAIN-SUFFIX,ngaagslb.com
 DOMAIN-SUFFIX,ngaagslb.net
-DOMAIN-SUFFIX,ngarihealth.com
 DOMAIN-SUFFIX,ngc-marine.com
 DOMAIN-SUFFIX,ngcgears.com
 DOMAIN-SUFFIX,ngctransmission.com
