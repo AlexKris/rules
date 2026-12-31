@@ -1,6 +1,6 @@
 # NAME: Global
 # DESCRIPTION: Overseas services and blocked domains overlay mutually exclusive with CN direct rules
-# COUNT: 21707
+# COUNT: 21708
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bytedance-ai-!cn
 # SOURCE: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ai-!cn
@@ -19347,6 +19347,7 @@ name = Global
 2, vivoglobal.com
 2, rednote.com
 2, rednotecdn.com
+2, xiaomiauto.com
 2, youku.tv
 2, youkuplay.com
 2, ptwxz.com
