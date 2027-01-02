@@ -1,7 +1,7 @@
 # NAME: China IP
 # DESCRIPTION: Mainland China operator IPv4 CIDR routing overlay
 # ROUTING: 1
-# COUNT: 4102
+# COUNT: 4106
 # SOURCE: https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt
 name = China IP
 routing = 1
@@ -4046,6 +4046,10 @@ routing = 1
 0, 223.122.20.0/22
 0, 223.122.26.0/23
 0, 223.122.29.0/24
+0, 223.123.50.0/23
+0, 223.123.52.0/23
+0, 223.123.68.0/23
+0, 223.123.122.0/23
 0, 223.123.176.0/22
 0, 223.123.180.0/23
 0, 223.123.182.0/24

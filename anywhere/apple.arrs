@@ -1,7 +1,7 @@
 # NAME: Apple
 # DESCRIPTION: Apple direct routing overlay
 # ROUTING: 1
-# COUNT: 69
+# COUNT: 73
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/apple_cdn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cdn.conf
 # SOURCE: https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cn.conf
@@ -78,3 +78,7 @@ routing = 1
 2, push-apple.com.akadns.net
 2, idms-apple.com.akadns.net
 0, 17.0.0.0/8
+1, 2403:300:a42::/48
+1, 2403:300:a51::/48
+1, 2620:149:a44::/48
+1, 2a01:b740:a42::/48
